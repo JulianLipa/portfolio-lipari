@@ -1,0 +1,112 @@
+# Estilos
+
+Guía de los estilos compartidos del portfolio. La fuente de verdad es
+`app/globals.css`; los componentes usan utilidades de Tailwind sobre estos tokens.
+
+## Tokens de color
+
+Definidos en `:root` y redefinidos en `:root[data-theme="dark"]`. En Tailwind se
+usan como `text-(--negro)`, `bg-(--surface)`, `border-(--gris)`, etc.
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--negro` | `#212121` | `#f2f2f2` | Texto principal, bordes en hover/activo |
+| `--gris` | `#cfcfcf` | `#4b4b4f` | Texto secundario, bordes en reposo |
+| `--azul` | `#0000ff` | `#0000ff` | Acento (nombre, links de marca) |
+| `--bg` | `#ffffff` | `#121212` | Fondo del body |
+| `--surface` | `#ffffff` | `#1c1c1e` | Paneles, cards, chips |
+| `--surface-muted` | `#f3f3f3` | `#232326` | Placeholder de imágenes, código inline |
+| `--error` | `#d92d20` | `#f97066` | Errores de validación, número bajo el mínimo |
+| `--success` | `#16a34a` | `#4ade80` | Confirmaciones, contador completo |
+| `--shadow-color` | `rgba(0,0,0,.2)` | `rgba(0,0,0,.6)` | Sombra de paneles |
+| `--tooltip-bg` / `--tooltip-fg` | invertidos respecto al tema | | Tooltip |
+
+El tema se guarda en `localStorage` y se aplica antes del primer render con un
+script inline en `layout.js` (`data-theme` en `<html>`).
+
+## Tipografía
+
+- `.titulo` — Stack Sans Headline (Google Fonts). Títulos y nombre.
+- `.txt` — 42dot Sans (local, `--font-42dot-sans`). Todo el texto corrido.
+
+Todo el sistema, con ejemplos vivos, está en la ruta `/es/ui-kit`.
+
+Escala usada: `text-4xl` (h1 / nombre), `text-2xl` (h2 de sección), `text-xl`
+(h3 de card, bajada del proyecto), `text-sm` (chips), `text-[.85em]` (tags).
+
+## Superficies
+
+| Clase | Comportamiento |
+| --- | --- |
+| `.panel` | Card flotante siempre (padding 2rem, radio 1.5rem, sombra). |
+| `.slide-panel` | Card en móvil (una por slide del carrusel); plana desde `sm`. |
+| `.panel-sm` | Plana en móvil; card desde `sm` (envuelve las slides apiladas). |
+
+Las tres comparten el mismo bloque base en `globals.css`; cambiar el aspecto de
+los paneles se hace ahí una sola vez. Breakpoint: `40rem` (= `sm` de Tailwind).
+
+### Card de proyecto
+
+`ProjectCard` (`components/molecules/ProjectCard.jsx`): imagen 16:9, título
+(`.titulo text-xl`) y tags (`.txt text-[.85em] text-(--gris)`), con borde
+`--gris` que pasa a `--negro` en hover (solo `sm+`). Se usa en el carrusel de la
+home y en "Otros proyectos" de cada proyecto; no crear variantes. El ancho
+(100% en móvil, 60% de la fila desde `sm`) lo define `ProjectCardItem`, no la card.
+Catálogo completo de componentes en [COMPONENTS.md](COMPONENTS.md).
+
+### Controles de formulario
+
+Clases en `components/atoms/formStyles.js`: `fieldClass` (inputs y textarea:
+`rounded-xl`, borde `--gris` → `--negro` en hover/foco) y `choiceChipClass`
+(chips de opción sobre un `<input type="radio" class="peer sr-only">`; el
+estado checked usa `peer-checked:`). Labels como `<span class="inline-block
+self-start">` para poder animarlos sin tocar el layout. Contador de caracteres:
+número en `--error` (o `--success` al cumplir el mínimo) y `/N` en `--gris`
+(`--success` al cumplir).
+
+### Botones
+
+Pastillas `rounded-full`, borde 1px. Primario: `bg-(--negro) text-(--surface)`.
+Secundario: borde `--gris` → `--negro` en hover. Texto con `RollText` dentro de
+un elemento `roll-host`. Deshabilitado: `opacity-40 cursor-not-allowed`.
+
+## Interacción
+
+- `.focus-ring` — anillo de foco por teclado (2px de separación + 2px `--negro`).
+  Usar en todo control interactivo propio (chips, botones de ícono).
+- Transiciones: `duration-300 ease-out` para color/borde/opacidad; `duration-500`
+  con `cubic-bezier(0.22, 1, 0.36, 1)` para movimiento (colapso, entrada).
+- Hover solo en `sm+` (`sm:hover:`) para no dejar estados pegados en táctil.
+
+## Scrollbars
+
+Solo hay dos tipos; no escribir estilos de scrollbar a mano en los componentes.
+
+| Clase | Uso |
+| --- | --- |
+| `.scroll-thin` | Región con scroll vertical visible: barra fina en `--gris`. La caja se extiende 1rem hacia el padding del contenedor (`margin-right: -1rem; padding-right: 1rem`, sin cambiar el layout neto) y reserva el gutter (`scrollbar-gutter: stable`), así la barra queda en ese padding y nunca se superpone al contenido ni mueve nada al aparecer. El contenedor necesita al menos 1rem de padding a la derecha (los paneles tienen 2rem). |
+| `.no-scrollbar` | Scrollea pero sin barra visible: carruseles, filas de chips, listas horizontales. |
+
+## Animaciones
+
+| Clase | Dónde | Qué hace |
+| --- | --- | --- |
+| `.animate-char-sweep` | `TransitionText` | Cada carácter entra con blur + subida. |
+| `.animate-page-enter` | `app/template.js` | Fade + subida de 1rem al cambiar de ruta. |
+| `.animate-label-shake` | `ContactView` | Vibración horizontal lenta (1,2 s × 2) del label de un campo inválido; solo `transform`, no mueve el layout. Reiniciar cambiando la `key` del elemento. |
+| `.roll-host` / `.roll-char` | `RollText`, `TransitionText` | Rodillo por carácter en hover: `.roll-host:hover` desplaza `.roll-char-inner` (0,7 s, retardo escalonado por carácter) y su `::after` (`data-char`) entra desde abajo. Solo `(hover: hover)` y `sm+`. |
+| `Confetti` (componente) | `ContactView`, `/ui-kit` | Canvas a pantalla completa, ~3,5 s. |
+| `Collapse` (componente) | `IntroPanel` | Altura 0↔contenido con `grid-template-rows`. |
+
+Todas respetan `prefers-reduced-motion` donde son keyframes.
+
+## Layout
+
+- `AppShell` (en `layout.js`) aloja el `IntroPanel` persistente: columna
+  `1fr` a la izquierda y contenido `2fr` a la derecha desde `sm`.
+- `SlideCarousel` es el carrusel horizontal de móvil (snap + puntos en el
+  header); en desktop apila los slides. Lo usan la home y las páginas de proyecto.
+- `/ui-kit` renderiza sin `IntroPanel` (`AppShell` lo omite en esa ruta).
+- `/contacto` mantiene el `IntroPanel` sin la foto.
+- Datos de proyecto en `app/data/proyectos.js`; textos de UI en
+  `app/i18n/translations.js` (es/en).

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const DEFAULT_WORDS = [
   "las metas de tu negocio",
@@ -23,6 +23,25 @@ export default function RotatingWords({
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [height, setHeight] = useState(0);
+  const itemRefs = useRef([]);
+
+  const measure = () => {
+    const current = itemRefs.current[index];
+    if (!current) return;
+    setOffset(current.offsetTop);
+    setHeight(current.offsetHeight);
+  };
+
+  useLayoutEffect(() => {
+    measure();
+  }, [index, words]);
+
+  useEffect(() => {
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [index]);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -59,7 +78,9 @@ export default function RotatingWords({
   }, [animate]);
 
   return (
-    <span className={`relative inline-block align-bottom ${className}`}>
+    <span
+      className={`relative inline-block align-bottom max-w-full ${className}`}
+    >
       {/* Static text for assistive tech and reduced-motion users: the
           animation below is decorative and hidden from the a11y tree. */}
       <span className={reducedMotion ? "" : "sr-only"}>
@@ -69,21 +90,30 @@ export default function RotatingWords({
       {!reducedMotion && (
         <span
           aria-hidden="true"
-          className="inline-block h-[1.2em] overflow-hidden align-bottom"
+          className="block overflow-hidden align-bottom"
+          style={{
+            height: height || undefined,
+            transition: animate
+              ? `height ${TRANSITION_MS}ms ease-in-out`
+              : "none",
+          }}
         >
           <span
             className={`flex flex-col ${
               animate ? "transition-transform ease-in-out" : ""
             }`}
             style={{
-              transform: `translateY(-${(index * 100) / items.length}%)`,
+              transform: `translateY(-${offset}px)`,
               transitionDuration: animate ? `${TRANSITION_MS}ms` : "0ms",
             }}
           >
             {items.map((word, i) => (
               <span
                 key={i}
-                className="h-[1.2em] leading-[1.2em] whitespace-nowrap"
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                className="leading-[1.2em] break-words"
               >
                 {word}
               </span>

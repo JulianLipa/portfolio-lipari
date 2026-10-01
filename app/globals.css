@@ -5,6 +5,36 @@
   --gris: #cfcfcf;
   --negro: #212121;
   --azul: #0000ff;
+  --error: #d92d20;
+  --success: #16a34a;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f3f3f3;
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --tooltip-bg: #212121;
+  --tooltip-fg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --gris: #4b4b4f;
+  --negro: #f2f2f2;
+  --azul: #0000ff;
+  --error: #f97066;
+  --success: #4ade80;
+  --bg: #121212;
+  --surface: #1c1c1e;
+  --surface-muted: #232326;
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --tooltip-bg: #f2f2f2;
+  --tooltip-fg: #121212;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--negro);
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
 }
 
 .titulo {
@@ -13,15 +43,101 @@
   font-style: normal;
 }
 
-.txt {
-  font-family: var(--font-42dot-sans), sans-serif;
+/* Emoji first: 42dot Sans can draw flag emoji as plain letters ("AR"), so emoji
+   code points are routed to the system color-emoji font (Apple Color Emoji on
+   Apple devices) before it. unicode-range keeps normal text on 42dot Sans. */
+@font-face {
+  font-family: "Emoji First";
+  src:
+    local("Apple Color Emoji"), local("Segoe UI Emoji"),
+    local("Noto Color Emoji");
+  unicode-range:
+    U+1F1E6-1F1FF, U+1F300-1FAFF, U+2600-27BF, U+2B50, U+2B55, U+2B1B-2B1C,
+    U+FE0F, U+200D, U+20E3;
 }
 
-.panel {
+.txt {
+  font-family: "Emoji First", var(--font-42dot-sans), sans-serif;
+}
+
+/* Surfaces — see STYLES.md.
+   .panel        always a floating card.
+   .slide-panel  a card on mobile (one per carousel slide), flat on desktop.
+   .panel-sm     flat on mobile, a card on desktop (wraps the stacked slides). */
+.panel,
+.slide-panel,
+.panel-sm {
   width: 100%;
   padding: 2rem;
   border-radius: 1.5rem;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  background-color: var(--surface);
+  box-shadow: 0 0 20px var(--shadow-color);
+  transition:
+    background-color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
+}
+
+@media (min-width: 40rem) {
+  .slide-panel {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .panel-sm {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* Keyboard focus ring shared by interactive controls. */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--negro);
+}
+
+/* Scrollbars — see STYLES.md.
+   .scroll-thin   vertical scroll region with a slim scrollbar. It grows 1rem
+                  into its parent's padding (net layout is unchanged) so the
+                  bar sits in that padding and never overlaps the content, and
+                  the gutter is reserved so nothing shifts when it appears.
+                  The parent needs at least 1rem of right padding.
+   .no-scrollbar  scrollable but with the bar hidden (carousels, chip rows). */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gris) transparent;
+  scrollbar-gutter: stable;
+  margin-right: -1rem;
+  padding-right: 1rem;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: var(--gris);
+  border-radius: 9999px;
 }
 
 @keyframes char-sweep {
@@ -41,8 +157,111 @@
   animation: char-sweep 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Slot-machine roll (RollText): the char slides up, its copy rises from below. */
+.roll-char {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: inherit;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+
+.roll-char-inner {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roll-char-inner::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.15em);
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  .roll-host:hover .roll-char-inner {
+    transform: translateY(calc(-100% - 0.15em));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-char-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-char-sweep {
+    animation: none;
+  }
+}
+
+:root[data-theme="dark"] .copy-icon {
+  filter: invert(1);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Emoji: Apple Color Emoji on Apple devices (system font; Apple's font is not
+   licensed for redistribution), sensible fallbacks elsewhere. */
+.cursor-tag {
+  font-family:
+    "Emoji First", var(--font-42dot-sans), "Apple Color Emoji",
+    "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  animation: tag-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tag-pop {
+  from {
+    transform: scale(0.85);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-tag {
+    animation: none;
+  }
+}
+
+@keyframes label-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-3px); }
+  35% { transform: translateX(3px); }
+  55% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.animate-label-shake {
+  animation: label-shake 1.2s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-label-shake {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
     animation: none;
   }
 }

@@ -3,6 +3,12 @@ import TransitionText from "./TransitionText";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 const PILL_RADIUS = 500;
+const BASE_PADDING_X = 16; // px-4
+// Joining chips drops the 8px gap and the 1px left border; the joined chips
+// grow by the same amount so the row keeps its total width.
+const JOIN_EXTRA = 9;
+const JOIN_EXTRA_RIGHT = Math.ceil(JOIN_EXTRA / 2);
+const JOIN_EXTRA_LEFT = JOIN_EXTRA - JOIN_EXTRA_RIGHT;
 
 export default function FilterChip({
   label,
@@ -21,19 +27,27 @@ export default function FilterChip({
     : t.projects.filterBy(label);
 
   return (
-    <Tooltip label={caption} className={`shrink-0 ${joinRight ? "mr-0" : "mr-2"}`}>
+    <Tooltip
+      label={caption}
+      className={`shrink-0 ${joinRight ? "mr-0" : "mr-2"}`}
+    >
       <button
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        style={{ borderRadius, borderLeftWidth: joinLeft ? 0 : undefined }}
-        className={`txt border hover:cursor-pointer px-4 py-1.5 text-sm transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--negro) focus-visible:ring-offset-2 ${
+        style={{
+          borderRadius,
+          borderLeftWidth: joinLeft ? 0 : undefined,
+          paddingLeft: BASE_PADDING_X + (joinLeft ? JOIN_EXTRA_LEFT : 0),
+          paddingRight: BASE_PADDING_X + (joinRight ? JOIN_EXTRA_RIGHT : 0),
+        }}
+        className={`roll-host txt border sm:hover:cursor-pointer py-1.5 text-sm transition-[background-color,border-color,border-radius,color] duration-300 ease-out focus-ring ${
           active
             ? "bg-(--gris) text-(--negro) border-(--negro)"
-            : "bg-white text-(--negro) border-(--gris) hover:border-(--negro)"
+            : "bg-(--surface) text-(--negro) border-(--gris) sm:hover:border-(--negro)"
         }`}
       >
-        <TransitionText text={label} charDelay={20} />
+        <TransitionText text={label} charDelay={30} />
       </button>
     </Tooltip>
   );

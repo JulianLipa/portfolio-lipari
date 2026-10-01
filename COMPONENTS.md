@@ -1,0 +1,107 @@
+# Componentes
+
+Catálogo de los componentes de `app/components` (Atomic Design). Para tokens,
+superficies, animaciones y reglas de estilo ver [STYLES.md](STYLES.md). Todos
+los textos vienen de `useLanguage()` (`app/i18n/translations.js`, es/en).
+
+El catálogo vivo y navegable está en la ruta `/es/ui-kit`.
+
+Convenciones: `sm:` = desde 640px (mobile-first); hover solo en `sm+`; todo
+control interactivo lleva `.focus-ring`.
+
+## Átomos (`atoms/`)
+
+| Componente | Props | Qué es / estilos |
+| --- | --- | --- |
+| `Tooltip` | `label`, `className` | Envuelve un control y expone `label` en `data-cursor-tip`: el hint en hover lo dibuja `CursorTag` (mismo estilo azul que sigue al mouse). Con foco de teclado (`:focus-visible`) o en táctil muestra la misma pastilla anclada bajo el control. |
+| `CursorTag` | — | Pastilla `#0445af` que sigue al mouse (lerp). Muestra los `data-cursor-tip` de los `Tooltip` (prioridad) y mensajes cortos por zona (`data-cursor="hero|tagline|cta|about|footer|projects|card|intro|form|photo"`, textos en `translations.cursor`, con emojis a veces). La foto tiene hotspots (`data/photoHotspots.js`: mate, laptop, monitor, gorra, buzo) y un easter egg de 5 clics. La primera vez por sesión muestra un aviso de cómo desactivarla. En el fondo del hero mezcla frases según la hora local (`lib/cursorTime.js`). Otros componentes pueden hacerlo hablar con `window.dispatchEvent(new CustomEvent("cursortag:say", { detail: { key } }))` (`key` = grupo de `translations.cursor`; lo usan `EmailCopy` → `copied` y el switch de Ajustes → `farewell`). Sobre el switch de Ajustes dice "No, por favor 🥺" y se despide antes de apagarse. Solo con mouse; se apaga desde Ajustes. Ver `prefs/CursorTagContext`. |
+| `MateCounter` | — | "Mates hoy: N 🧉" en el footer del hero: parte de un número verosímil según la hora y suma uno cada 1–2 min con la página visible; se guarda por día en `localStorage`. |
+| `GearIcon` | — | SVG 16px de tuerca. |
+| `IconButton` | `label`, `onClick`, `disabled`, `active` | Botón circular 40×40 con ícono, dentro de un `Tooltip`. Borde `--gris`; `--negro` si `active`. Disabled: `opacity-40`. |
+| `FilterChip` | `label`, `active`, `onClick`, `joinLeft`, `joinRight` | Pastilla de filtro (`text-sm`, borde 1px). Activa: `bg-(--gris)` + borde `--negro`. `joinLeft/Right` funden chips contiguos (sin gap, radios internos 0). |
+| `LanguageSwitcher` | — | Pastilla `ES / EN`; el idioma activo en `--azul`, el otro en `--gris`. Alterna con `toggleLang`. |
+| `ThemeSwitcher` | — | Botón circular con `SunIcon` / `MoonIcon`; alterna claro/oscuro con `useTheme`. |
+| `TransitionText` | `text`, `as`, `className`, `charDelay` | Texto que, al cambiar (p. ej. idioma), reanima carácter a carácter con `.animate-char-sweep`. Cada carácter también lleva la estructura de `RollText`, así que dentro de un `roll-host` rueda en hover (`FilterChip`). Expone el texto completo en `aria-label`. |
+| `RollText` | `text`, `charDelay` (30 ms), `className` | Efecto "tragamonedas" en hover: cada carácter sube y sale mientras su copia entra desde abajo. Se activa con la clase `roll-host` en el elemento hovereado (botón, link, card); solo con hover y desde `sm`. Texto completo en `sr-only`. Aplicado a todos los botones y links con texto, incluido `LanguageSwitcher`. |
+| `Confetti` | `fire` | Ráfaga de confeti a pantalla completa en un `<canvas>` (portal a `<body>`, `pointer-events-none`, ~3,5 s). Se dispara cuando `fire` cambia a un valor truthy (usar un contador). Sin dependencias; se omite con `prefers-reduced-motion`. |
+| `formStyles` (`formStyles.js`) | — | Clases compartidas de formulario: `fieldClass` (input/textarea) y `choiceChipClass` (chip de opción con `peer`). |
+| `Collapse` | `open`, `children` | Anima la altura 0↔contenido (`grid-template-rows`, 500 ms) y la opacidad; con `open=false` el contenido queda `inert`. |
+| `CloseIcon` | — | SVG 16px "X", `currentColor`, trazo 2. |
+| `ChevronIcon` | `direction` (`left`/`right`) | SVG 16px, `currentColor`, trazo 2. |
+| `CheckIcon` | `className` | SVG 15px, `currentColor`, trazo 3. |
+| `SunIcon`, `MoonIcon` | — | Íconos del `ThemeSwitcher`. |
+| `InlineScript` | `html` | `<script>` inline para el `<head>`; se usa para fijar el tema antes del primer render. |
+
+## Moléculas (`molecules/`)
+
+| Componente | Props | Qué es / estilos |
+| --- | --- | --- |
+| `ProjectCard` | `slug`, `title`, `tags`, `image` | Card de proyecto: link con borde `--gris` (→ `--negro` en hover), `rounded-2xl`, `overflow-hidden` (la imagen se recorta con la curva del borde, sin radio propio). Imagen 16:9, título `.titulo text-xl`, tags `.txt text-[.85em] text-(--gris)`. |
+| `ProjectCardItem` | igual que `ProjectCard` | `<li>` que dimensiona la card: ancho completo en móvil y **60%** de la fila desde `sm` (la siguiente card asoma), `snap-start`. Único lugar donde se define ese ancho. |
+| `DocumentCard` | `title`, `file`, `preview`, `image`, `wide` | Entregable PDF: preview (PNG de la primera página sobre fondo blanco), título `.titulo text-lg` y chip "PDF". Al hacer clic abre un modal a pantalla completa (`<dialog>` nativo: Esc, foco atrapado, click en el fondo cierra) con el PDF embebido (`<object>`) en desktop y, en móvil (donde los navegadores no embeben PDFs), la imagen en un `ZoomableImage`, link "Abrir en pestaña nueva" y botón de cerrar; bloquea el scroll del body mientras está abierto. `wide` = marco bajo para documentos muy apaisados. `preview` es la miniatura liviana de la card; `image` (opcional) es un render en alta resolución —6000 px de ancho— que se usa al hacer zoom en móvil, para que no se pixele. Se declara en `section.documents` de `data/proyectos.js`. |
+| `ZoomableImage` | `src`, `alt` | Imagen con zoom y pan **dentro de su propia caja**, sin hacer zoom al layout (`touch-action: none`): pinch, arrastre, rueda, doble toque (ajuste ↔ 3×) y botones +, − y "1:1". Parte ajustada a la caja, zoom máximo 8× y los bordes nunca dejan huecos. |
+| `ColorPalette` | `palettes` | Paleta como swatches en HTML (sin imágenes): por grupo (`title`), una grilla 2/3 columnas con muestra de color, nombre, rol y valor CSS. Se declara en `section.palettes` de `data/proyectos.js`. |
+| `UiKitCard` | `title`, `image`, `href` | Grupo de componentes del UI Kit en vivo: preview 4:3 (`object-cover`, con fondo neutro si la imagen falta), título y chip "UI Kit". Abre la sección del UI Kit en una pestaña nueva. Se declara en `section.uiKit` de `data/proyectos.js` (`url` + `items[{ title, image, anchor }]`); debajo va el botón "Ver UI Kit completo". |
+| `OtherProjects` | `currentSlug` | Título "Otros proyectos" + fila de `ProjectCardItem` con los demás proyectos (columna en móvil, fila con snap desde `sm`). |
+| `ProjectNav` | `project` | Navegación lateral del proyecto: un link por sección (`getAnchors`), scroll suave y resaltado del ítem activo (scroll-spy; el clic tiene prioridad 1 s). Activo `--negro`, resto `--gris`. |
+| `CarouselArrows` | `onPrev`, `onNext`, `canPrev`, `canNext`, `prevLabel`, `nextLabel` | Par de `IconButton` con chevrons; "siguiente" siempre resaltado. |
+| `EmailCopy` | `email` | Email + botón que copia al portapapeles (`CopyToggleIcon`); feedback 1,5 s y anuncio `aria-live`. Borde redondeado unificado entre texto y botón. |
+| `SettingsMenu` | — | Footer del `IntroPanel`: botón de tuerca que despliega (`Collapse`) modo oscuro, idioma y el switch del cartel que sigue al mouse. |
+| `CopyToggleIcon` | `copied` | Ícono copiar ↔ check con crossfade; `scale-105` en hover del grupo. Invertido en modo oscuro (`.copy-icon`). |
+| `RotatingWords` | `words`, `interval` (2200 ms), `className` | Palabra que rota verticalmente con bucle sin salto; respeta `prefers-reduced-motion` (queda fija). |
+| `TechStack` | `icons` (opcional) | Fila de íconos de herramientas (`public/icons/*.svg`) en cuadros 40×40 blancos con sombra, cada uno con `Tooltip`; entran con `.animate-char-sweep`. |
+
+## Organismos (`organisms/`)
+
+| Componente | Props | Qué es / estilos |
+| --- | --- | --- |
+| `AppShell` | `children` | Marco persistente en `layout.js`: `<main>` con padding 2rem; desde `sm`, grilla `1fr / 2fr` con el `IntroPanel` a la izquierda (sticky) y la página a la derecha. Deriva el proyecto activo de la URL. |
+| `IntroPanel` | `compact`, `contact`, `project`, `backHref` | Aside `.panel`: isologo, nombre, foto y bio. "Trabajemos juntos" es un `Link` a `/contacto`. Con `contact` (página de contacto) colapsa solo la foto y mantiene botones y bio; con `compact` (páginas de proyecto) colapsa foto y bio con `Collapse` y muestra título del proyecto + `ProjectNav`; el footer suma "Volver a proyectos" y los switchers. Scroll interno con bordes difuminados. |
+| `MobileHeader` | `center`, `onHome`, `homeHref`, `homeVisible` | Header móvil (`sm:hidden`): botón de inicio a la izquierda, `center` centrado de forma absoluta en la pantalla y switchers a la derecha. |
+| `SlideCarousel` | `slides`, `names`, `desktopClassName`, `homeHref`, `className` | Carrusel horizontal con snap en móvil + paginador (puntos `w-4` activo / `w-1.5` inactivo) en el `MobileHeader`; desde `sm` apila las slides según `desktopClassName`. `slides = [{ key, node, className, id }]`. |
+| `HomeCarousel` | — | Home: `SlideCarousel` con `HeroPanel`, `ProjectsCarousel` e `IntroPanel` (este último solo en móvil). |
+| `HeroPanel` | — | `.panel` con `TechStack`, frase con `RotatingWords`, `EmailCopy` y pie con ubicación y disponibilidad. |
+| `ProjectsCarousel` | — | `.panel` "Proyectos": `FilterChip`s por tag (arrastrables), `CarouselArrows` y la lista de `ProjectCardItem` (horizontal en desktop, vertical con snap en móvil, puntos verticales). |
+| `ContactView` | — | Página `/contacto`: `SlideCarousel` de una sola slide (sin paginador) con el formulario: nombre y apellido, mail, descripción (mín. 80 / máx. 2000, contador `n/80`: número rojo → todo verde al llegar) y presupuesto (chips: 300, 500, 1K, 2.5K, +5K U$D). `noValidate` + validación propia con `validateContact`: al fallar, el label del campo vibra y se pone rojo 3 s sin alterar el layout. Envía por `POST /api/contact`; al éxito, confeti + mensaje verde con tick. Campo honeypot oculto. |
+| `UiKitView` | — | Página `/ui-kit`: catálogo completo (color, tipografía, espaciado, superficies, botones, chips, formularios, cards, íconos, navegación, feedback, animaciones, accesibilidad). Usa los componentes reales. `AppShell` no renderiza el `IntroPanel` en esta ruta. |
+| `ProjectView` | `slug` | Página de proyecto: una slide por sección (`overview` + `sections` + "Otros proyectos" solo móvil). En desktop, panel único (`.panel-sm`) con todas las secciones y, debajo, un `.panel` aparte con `OtherProjects`. Soporta texto con `` `código` `` inline. |
+
+## Contextos y datos
+
+- `i18n/LanguageContext` — `useLanguage()` → `{ lang, toggleLang, localize, t }`. El idioma sale de la URL (`/es`, `/en`); `localize("/contacto")` devuelve la ruta con prefijo (usarla en todos los links internos). `toggleLang` cambia la URL con `history.replaceState` y guarda la cookie `language`.
+- `i18n/config` — `locales`, `defaultLocale`, `hasLocale`, `splitLocale`, `localizePath`.
+- `prefs/CursorTagContext` — `useCursorTagSetting()` → `{ enabled, setEnabled }`; persiste en `localStorage` (`cursorTag`). Si está apagado, `CursorTag` no se monta y los `Tooltip` solo aparecen con teclado/táctil.
+- `lib/seo` — copy y metadatos SEO por idioma, `pageMetadata`, `alternatesFor`, `personJsonLd`. Ver [SEO.md](SEO.md).
+- `theme/ThemeContext` — `useTheme()` → `{ theme, toggleTheme }`; persiste en `localStorage`.
+- `lib/contact.js` — reglas compartidas del formulario (front y back): constantes (`MIN_DESCRIPTION` 80, `MAX_DESCRIPTION` 2000, `MAX_NAME` 80, `MAX_EMAIL` 120, `BUDGETS`) y `validateContact(input)` → `{ values, invalid }`, que normaliza (NFKC), elimina caracteres de control / ancho cero / bidi y valida nombre, mail, descripción y presupuesto.
+- `data/proyectos.js` — estructura de cada proyecto (`slug`, `title`, `tags`, `image`, `oneLiner`, `role`, `stack`, `scope`, `description`, `sections[]` —cada una con `items[]` y, opcional, `documents[]`—, `links[]`) y helpers (`getProyectoBySlug`, `getAnchors`, `getAnchorLabel`).
+
+## Rutas
+
+- `/` — redirige (`proxy.js`) a `/es` o `/en`.
+- `/[lang]` — `HomeCarousel`.
+- `/[lang]/contacto` — `ContactView`.
+- `/[lang]/ui-kit` — `UiKitView` (documentación del sistema de diseño, sin `IntroPanel`).
+- `POST /api/contact` — `app/api/contact/route.js`: envía el mail con Resend. Ver "API de contacto" más abajo.
+- `/[lang]/proyectos/[slug]` — `ProjectView`. `app/template.js` anima la entrada del contenido en cada navegación.
+
+## API de contacto
+
+`POST /api/contact` (`app/api/contact/route.js`), body JSON
+`{ name, email, description, budget, website }`.
+
+Medidas de seguridad e higiene:
+
+- Solo mismo origen (cabecera `Origin` = `Host`, si no 403) y `Content-Type: application/json` (415).
+- Cuerpo máximo 10 KB (413) y JSON objeto válido (400).
+- Límite de 5 envíos por IP cada 10 min (429). Es en memoria por instancia; para un límite estricto en serverless usar un store compartido (Upstash / Vercel KV).
+- Honeypot `website`: si viene relleno responde `ok` sin enviar.
+- `validateContact` (`lib/contact.js`) re-valida y sanea todo: elimina caracteres de control (evita inyección de cabeceras), longitudes máximas, nombre solo letras/espacios/`.'-`, mail con regex estricta, presupuesto dentro de la lista.
+- El HTML del mail escapa todos los valores; el timeout hacia Resend es de 10 s; `reply_to` es el mail del visitante.
+
+Variables de entorno (`.env`, no se commitea):
+
+| Variable | Descripción |
+| --- | --- |
+| `RESEND_API_KEY` | Obligatoria. Sin ella la API responde 500 `not_configured`. |
+| `CONTACT_FROM` | Opcional. Remitente, p. ej. `Portfolio <hola@tudominio.com>` (requiere dominio verificado en Resend). Por defecto `onboarding@resend.dev`, que solo entrega al mail dueño de la cuenta. |

@@ -12,6 +12,9 @@ export default function EmailCopy({ email }) {
   const handleCopy = async () => {
     await navigator.clipboard.writeText(email);
     setCopied(true);
+    window.dispatchEvent(
+      new CustomEvent("cursortag:say", { detail: { key: "copied" } }),
+    );
     setTimeout(() => setCopied(false), 1500);
   };
 
@@ -31,8 +34,8 @@ export default function EmailCopy({ email }) {
           type="button"
           onClick={handleCopy}
           aria-label={label}
-          className={`group py-1 px-2 bg-[#F3F3F3] border rounded-r-xl w-fit flex items-center cursor-pointer transition-colors duration-500 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--negro) focus-visible:ring-offset-2 ${borderColor} ${
-            copied ? "" : "hover:border-(--negro)"
+          className={`group py-1 px-2 bg-(--surface-muted) border rounded-r-xl w-fit flex items-center cursor-pointer transition-colors duration-500 ease-in-out focus-ring ${borderColor} ${
+            copied ? "" : "sm:hover:border-(--negro)"
           }`}
         >
           <CopyToggleIcon copied={copied} />

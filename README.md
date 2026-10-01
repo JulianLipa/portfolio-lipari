@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio · Julián Lipari
 
-## Getting Started
+Portfolio de diseño y desarrollo de productos digitales. Next.js (App Router),
+React y Tailwind CSS v4; textos en español e inglés y tema claro/oscuro.
 
-First, run the development server:
+> Esta versión de Next.js tiene cambios respecto a lo habitual: ver `AGENTS.md`
+> y `node_modules/next/dist/docs/` antes de tocar APIs o convenciones.
+
+## Desarrollo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de producción
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables de entorno
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Crear `.env` (ignorado por git):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+RESEND_API_KEY=re_xxxxxxxx
+# URL pública del sitio (canonical, sitemap, JSON-LD)
+NEXT_PUBLIC_SITE_URL=https://tudominio.com
+# opcional, requiere dominio verificado en Resend
+CONTACT_FROM="Portfolio <hola@tudominio.com>"
+```
 
-## Learn More
+El formulario de contacto envía a `julianlipari1@gmail.com` mediante
+[Resend](https://resend.com). Sin dominio verificado, Resend solo entrega al
+mail dueño de la cuenta.
 
-To learn more about Next.js, take a look at the following resources:
+## Rutas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Ruta | Qué es |
+| --- | --- |
+| `/` | Redirige a `/es` o `/en` según cookie / idioma del navegador |
+| `/es`, `/en` | Home: hero, proyectos e introducción |
+| `/[lang]/proyectos/[slug]` | Detalle de proyecto |
+| `/[lang]/contacto` | Formulario de contacto |
+| `/[lang]/ui-kit` | UI kit: sistema de diseño completo (`noindex`) |
+| `/sitemap.xml`, `/robots.txt` | Generados en `app/sitemap.js` y `app/robots.js` |
+| `POST /api/contact` | Envío del formulario (validación, CORS, rate limit, honeypot) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentación
 
-## Deploy on Vercel
+- [STYLES.md](STYLES.md) — tokens, tipografía, superficies, formularios, botones, animaciones.
+- [SEO.md](SEO.md) — estrategia SEO, i18n por URL, metadatos y pendientes.
+- [COMPONENTS.md](COMPONENTS.md) — catálogo de componentes, utilidades compartidas y API de contacto.
+- `/ui-kit` — versión navegable y con ejemplos vivos de todo lo anterior.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  [lang]/           todas las páginas, bajo /es y /en (layout raíz incluido)
+  api/contact/      endpoint del formulario
+  components/       atoms · molecules · organisms (Atomic Design)
+  data/             proyectos
+  i18n/             traducciones es/en
+  lib/contact.js    validación compartida front/back
+  theme/            contexto de tema
+  sitemap.js · robots.js · opengraph-image.js
+proxy.js            redirección por idioma
+  globals.css       tokens, superficies, animaciones
+public/             imágenes, íconos, proyectos
+```

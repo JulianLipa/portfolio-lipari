@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { splitGraphemes } from "../../lib/graphemes";
 
 export default function TransitionText({
   text,
@@ -29,7 +30,7 @@ export default function TransitionText({
         {words.map((word, wi) => {
           const wordSpan = (
             <span key={wi} className="inline-block whitespace-nowrap">
-              {word.split("").map((char, ci) => {
+              {splitGraphemes(word).map((char, ci) => {
                 const delay = charIndex * charDelay;
                 charIndex += 1;
                 return (
@@ -38,9 +39,19 @@ export default function TransitionText({
                     className={`inline-block ${
                       animKey > 0 ? "animate-char-sweep" : ""
                     }`}
-                    style={animKey > 0 ? { animationDelay: `${delay}ms` } : undefined}
+                    style={
+                      animKey > 0 ? { animationDelay: `${delay}ms` } : undefined
+                    }
                   >
-                    {char}
+                    <span className="roll-char">
+                      <span
+                        className="roll-char-inner"
+                        style={{ transitionDelay: `${delay}ms` }}
+                        data-char={char}
+                      >
+                        {char}
+                      </span>
+                    </span>
                   </span>
                 );
               })}

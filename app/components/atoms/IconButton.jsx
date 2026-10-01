@@ -6,6 +6,8 @@ export default function IconButton({
   disabled,
   active = false,
   label,
+  "aria-expanded": ariaExpanded,
+  "aria-controls": ariaControls,
 }) {
   return (
     <Tooltip label={label}>
@@ -14,8 +16,10 @@ export default function IconButton({
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className={`w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-all duration-300 ease-out disabled:opacity-40 disabled:cursor-not-allowed hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--negro) focus-visible:ring-offset-2 ${
-          active ? "border-black" : "border-(--gris)"
+        aria-expanded={ariaExpanded}
+        aria-controls={ariaControls}
+        className={`w-10 h-10 rounded-full border flex items-center justify-center cursor-pointer transition-all duration-300 ease-out disabled:opacity-40 disabled:cursor-not-allowed sm:hover:bg-(--surface) focus-ring ${
+          active ? "border-(--negro)" : "border-(--gris)"
         }`}
       >
         {children}

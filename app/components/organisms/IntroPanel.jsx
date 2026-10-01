@@ -1,41 +1,131 @@
 "use client";
 
+import RollText from "../atoms/RollText";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { seo } from "../../lib/seo";
 import { useLanguage } from "../../i18n/LanguageContext";
-import LanguageSwitcher from "../atoms/LanguageSwitcher";
-import TransitionText from "../atoms/TransitionText";
+import ChevronIcon from "../atoms/ChevronIcon";
+import SettingsMenu from "../molecules/SettingsMenu";
+import Collapse from "../atoms/Collapse";
+import ProjectNav from "../molecules/ProjectNav";
 
-export default function IntroPanel() {
-  const { t } = useLanguage();
+// `compact` collapses the photo and bio and reveals the project navigation
+// (back link + section anchors), used beside a project detail.
+export default function IntroPanel({
+  compact = false,
+  contact = false,
+  backHref,
+  project = null,
+}) {
+  const { t, lang, localize } = useLanguage();
+  // The project page owns the <h1> when the panel sits beside it.
+  const NameTag = compact ? "p" : "h1";
+
+  const scrollRef = useRef(null);
+  const [canScrollUp, setCanScrollUp] = useState(false);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollUp(el.scrollTop > 1);
+    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateScrollState();
+    const observer = new ResizeObserver(updateScrollState);
+    observer.observe(el);
+    Array.from(el.children).forEach((child) => observer.observe(child));
+    return () => observer.disconnect();
+  }, [updateScrollState]);
 
   return (
     <section
-      className="w-full flex flex-col gap-4 panel"
+      className="w-full panel flex flex-col h-full sm:h-[calc(100dvh-4rem)]"
+      data-cursor="intro"
       aria-label={t.intro.ariaLabel}
     >
-      <div className="flex flex-col gap-2">
-        <Image src="/isologo.svg" alt="" width={30} height={30} priority />
+      <div className="relative flex-1 min-h-0">
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollState}
+          className="flex flex-col h-full overflow-y-auto scroll-thin"
+        >
+          <div className="flex flex-row sm:flex-col gap-3 sm:gap-2">
+            <Image src="/isologo.svg" alt="" width={30} height={30} priority />
 
-        <h1 className="titulo font-black text-4xl text-(--azul)">
-          {t.intro.name}
-        </h1>
-      </div>
+            <NameTag className="titulo font-black text-4xl leading-[1.2] text-(--azul)">
+              {t.intro.name}
+            </NameTag>
+          </div>
 
-      <div className="relative w-full aspect-square">
-        <Image
-          src="/profile/esta.png"
-          alt={t.intro.name}
-          fill
-          sizes="1000px"
-          quality={90}
-          className="rounded-2xl object-cover"
+          <Collapse open={!compact}>
+            <p className="txt pt-1 text-(--gris)">{seo[lang].role}</p>
+          </Collapse>
+
+          <Collapse open={!compact}>
+            <div className="flex flex-col gap-4 pt-4">
+              <Collapse open={!contact}>
+                <div
+                  data-cursor="photo"
+                  className="relative w-full aspect-square"
+                >
+                  <Image
+                    src="/profile/esta.png"
+                    alt={t.intro.name}
+                    fill
+                    sizes="1000px"
+                    quality={90}
+                    className="rounded-2xl object-cover"
+                  />
+                </div>
+              </Collapse>
+            </div>
+          </Collapse>
+
+          <Collapse open={compact && !!project}>
+            <div className="pt-6 flex flex-col gap-3">
+              {project && (
+                <>
+                  <p className="titulo text-2xl">{project.title}</p>
+                  <ProjectNav project={project} />
+                </>
+              )}
+            </div>
+          </Collapse>
+        </div>
+
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-0 h-10 backdrop-blur-sm bg-gradient-to-b from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_bottom,black,transparent)] ${
+            canScrollUp ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 backdrop-blur-sm bg-gradient-to-t from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_top,black,transparent)] ${
+            canScrollDown ? "opacity-100" : "opacity-0"
+          }`}
         />
       </div>
 
-      <TransitionText as="p" className="txt" text={t.intro.bio} charDelay={4} />
+      <footer className="mt-4 hidden shrink-0 flex-col gap-4 sm:flex">
+        {(compact || contact) && (
+          <Link
+            href={backHref ?? localize("/")}
+            className="roll-host txt flex items-center gap-1 w-fit text-(--gris) sm:hover:text-(--negro) transition-colors duration-300"
+          >
+            <ChevronIcon direction="left" />
+            <RollText text={t.projects.backToProjects} />
+          </Link>
+        )}
 
-      <footer className="mt-2 flex">
-        <LanguageSwitcher />
+        <SettingsMenu />
       </footer>
     </section>
   );
