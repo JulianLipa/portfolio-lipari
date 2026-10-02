@@ -33,14 +33,17 @@ const RichText = ({ text }) =>
   );
 
 export default function ProjectView({ slug }) {
-  const { t, localize } = useLanguage();
-  const proyecto = getProyectoBySlug(slug);
+  const { t, localize, lang } = useLanguage();
+  const proyecto = getProyectoBySlug(slug, lang);
 
   if (!proyecto) {
     return (
       <div className="min-h-dvh sm:min-h-[calc(100dvh-4rem)] flex flex-col items-center justify-center gap-4">
         <p className="titulo text-2xl">{t.projects.notFound}</p>
-        <Link href={localize("/")} className="roll-host txt underline">
+        <Link
+          href={localize("/")}
+          className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring"
+        >
           <RollText text={t.projects.backToProjects} />
         </Link>
       </div>
@@ -58,14 +61,14 @@ export default function ProjectView({ slug }) {
   const links = proyecto.links?.filter((l) => l.href) ?? [];
 
   const linksNode = links.length > 0 && (
-    <ul className="txt flex flex-wrap gap-x-6 gap-y-2 mt-8">
+    <ul className="txt flex flex-wrap gap-3 mt-8">
       {links.map((l) => (
         <li key={l.label}>
           <a
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="roll-host underline"
+            className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring"
           >
             <RollText text={l.label} />
           </a>
@@ -80,9 +83,7 @@ export default function ProjectView({ slug }) {
     if (id === OTHERS_ANCHOR)
       return <OtherProjects currentSlug={proyecto.slug} />;
     if (id === GALLERY_SLIDE) {
-      return (
-        <GalleryCarousel items={proyecto.gallery} />
-      );
+      return <GalleryCarousel items={proyecto.gallery} />;
     }
     if (id === "overview") {
       return (
@@ -156,7 +157,13 @@ export default function ProjectView({ slug }) {
               )}
               {item.figures && (
                 <ul
-                  className={`mt-3 grid list-none gap-4 ${item.figures.length > 1 ? "sm:grid-cols-3" : ""}`}
+                  className={`mt-3 grid list-none gap-4 ${
+                    item.figureColumns === 2
+                      ? "sm:grid-cols-2"
+                      : item.figures.length > 1 && !item.figureColumns
+                        ? "sm:grid-cols-3"
+                        : ""
+                  }`}
                 >
                   {item.figures.map((fig) => (
                     <li key={fig.src}>
@@ -221,9 +228,9 @@ export default function ProjectView({ slug }) {
           id === GALLERY_SLIDE
             ? t.projects.gallery
             : getAnchorLabel(proyecto, id, {
-            overview: t.projects.description,
-            others: t.projects.otherProjects,
-          }),
+                overview: t.projects.description,
+                others: t.projects.otherProjects,
+              }),
         )}
         desktopClassName="sm:flex sm:flex-col sm:gap-10"
         slides={slideIds.map((id) => ({

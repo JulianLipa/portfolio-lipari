@@ -6,6 +6,7 @@ export const translations = {
       ariaLabel: "Presentación",
       workTogether: "Contame tu proyecto",
       aboutMe: "Sobre mí",
+      aboutMore: "Conocé más sobre mí",
       languageLabel: "Idioma",
       switchToLabel: "Cambiar a inglés",
     },
@@ -27,6 +28,13 @@ export const translations = {
       goHome: "Volver al inicio",
       slideNames: ["Sobre mi trabajo", "Proyectos", "Presentación"],
     },
+    pinterest: {
+      ariaLabel: "Tablero de Pinterest",
+      title: "Lo que me inspira",
+      fallback: "Ver mi tablero en Pinterest",
+      cta: "Ver el tablero completo en Pinterest",
+      viewPin: "Ver publicación",
+    },
     contact: {
       heading: "Contame tu proyecto",
       lead: "Cuanto más claro el brief, mejor la propuesta. Te respondo en menos de 48 h.",
@@ -45,21 +53,21 @@ export const translations = {
     },
     cursor: {
       disclaimer:
-        "Si este cartel te molesta, podés desactivarlo en ⚙️ (abajo a la izquierda)",
+        "Si este cartel te molesta, podés desactivarlo en el menú ☰ (abajo a la izquierda)",
       hero: ["Estás aquí", "Bienvenido/a 👋"],
+      pinterest: ["Mis referencias", "Inspiración 📌"],
       tagline: ["Diseño y código", "Del research al deploy", "Holaaa"],
       cta: ["Empecemos por el brief", "Escribime ✉️"],
       about: ["Un poco de contexto", "Quién soy 🙋"],
       footer: ["Buenos Aires 🇦🇷", "Disponible para proyectos"],
-      projects: ["Casos de estudio", "Mis Trabajos 👍"],
+      projects: ["Casos de estudio", "Mis Trabajos 👍", "Clientes felices 🙋🏻‍♂️"],
       card: ["Ver el caso completo", "Abrir proyecto ✨"],
       intro: ["Julián Lipari", "Diseño y código 👋"],
       photo: ["Ese soy yo", "Mi rincón de trabajo 🏠"],
       "photo-mate": [
         "Mate listo 🧉",
-        "Sin mate no hay deploy 🧉",
         "¿Un matecito? 🧉",
-        "Montañita, ¿Si o No?",
+        "🏔️ Montañita, ¿Si o No?",
       ],
       "photo-cap": ["Gorra de la suerte 🧢", "Sí, diseño con gorra"],
       "photo-screen": ["Código en vivo 💻", "Sí, ese es mi VS Code 👀"],
@@ -72,6 +80,9 @@ export const translations = {
         "Modo cómodo, siempre",
       ],
       "photo-clicks": ["¡Basta, que me da vergüenza! 🙈"],
+      universe: ["Mi universo de términos", "Todo está conectado 🕸️"],
+      spotify: ["Mi música", "Dale play 🎧"],
+      "about-focus": ["Mi enfoque", "Diseño y código"],
       form: [
         "Cuanto más claro el brief, mejor",
         "Te respondo en menos de 48 h",
@@ -91,15 +102,197 @@ export const translations = {
         "¡Listo! Te espero en mi bandeja 📬",
       ],
     },
-    settings: {
-      open: "Abrir ajustes",
-      close: "Cerrar ajustes",
-      title: "Ajustes",
-      theme: "Modo oscuro",
-      language: "Idioma",
+    about: {
+      "ariaLabel": "Sobre mí",
+      "slideNames": [
+        "Enfoque",
+        "Universo",
+        "Inspiración",
+        "Música"
+      ],
+      "title": "Diseño y código, de la idea al deploy",
+      "lead": [
+        "Soy Julián, diseñador UX/UI y developer frontend en Buenos Aires. Me interesa el punto donde un problema de negocio se vuelve una interfaz clara, y esa interfaz se vuelve un producto que funciona.",
+        "Trabajo con dos tipos de proyectos: productos para equipos y empresas, y desarrollos a medida para quienes arrancan o hacen crecer su negocio."
+      ],
+      "pathsTitle": "Dos formas de trabajar juntos",
+      "paths": [
+        {
+          "title": "Equipos y empresas",
+          "text": "Producto B2B, SaaS y herramientas internas: research, design system y frontend listo para producción, integrado a tu equipo y a tu forma de trabajar.",
+          "tags": [
+            "B2B",
+            "SaaS",
+            "Design system",
+            "Frontend"
+          ]
+        },
+        {
+          "title": "Emprendimientos y negocios locales",
+          "text": "De la idea al deploy: marca, sitio web o app a medida, construida desde cero, con alcance claro y entregas cortas para ver avances todas las semanas.",
+          "tags": [
+            "Startups",
+            "Apps a medida",
+            "Webs",
+            "Branding"
+          ]
+        }
+      ],
+      "processTitle": "Cómo trabajo",
+      "process": [
+        [
+          "Entender",
+          "Brief y discovery para definir qué problema resolvemos y cómo vamos a medir que funcionó."
+        ],
+        [
+          "Diseñar",
+          "Flujos, prototipos y design system, validados con feedback real antes de escribir código."
+        ],
+        [
+          "Construir",
+          "Desarrollo frontend y a medida, con performance, accesibilidad y deploy incluidos."
+        ],
+        [
+          "Acompañar",
+          "Métricas, ajustes y soporte para que el producto siga creciendo después del lanzamiento."
+        ]
+      ],
+      "universe": {
+        "ariaLabel": "Mapa conceptual de términos",
+        "title": "Mi universo de términos",
+        "lead": "Las palabras con las que pienso el diseño, el trato con clientes y el desarrollo.",
+        "hint": "Elegí un término para ver cómo se conecta con el resto.",
+        "center": "Julián",
+        "connects": "Se conecta con:",
+        "groups": {
+          "design": "Diseño",
+          "clients": "Clientes",
+          "dev": "Desarrollo",
+          "business": "Negocio"
+        },
+        "blurbs": {
+          "design": "Cómo se ve y se siente un producto, y por qué.",
+          "clients": "Cómo trabajamos juntos, de la primera charla a la entrega.",
+          "dev": "Cómo se construye y se lleva a producción.",
+          "business": "Para quién se construye y qué resultados busca.",
+          "center": "Diseño, clientes, código y negocio: todo está conectado."
+        },
+        "nodes": {
+          "ux-research": [
+            "UX research",
+            "Entender a las personas antes de dibujar: entrevistas, benchmark y datos."
+          ],
+          "design-system": [
+            "Design system",
+            "Componentes y reglas compartidas para que el producto escale sin perder coherencia."
+          ],
+          "prototyping": [
+            "Prototipado",
+            "Probar ideas rápido y barato antes de construirlas."
+          ],
+          "accessibility": [
+            "Accesibilidad",
+            "Interfaces que funcionan para todos: contraste, teclado y lectores de pantalla."
+          ],
+          "branding": [
+            "Branding",
+            "La identidad que hace reconocible a un negocio, de la marca al sitio."
+          ],
+          "hierarchy": [
+            "Jerarquía visual",
+            "Guiar la mirada hacia lo importante con tamaño, peso y espacio."
+          ],
+          "brief": [
+            "Brief",
+            "El punto de partida: qué se necesita, para quién y para cuándo."
+          ],
+          "discovery": [
+            "Discovery",
+            "Explorar el problema antes de proponer la solución."
+          ],
+          "scope": [
+            "Alcance",
+            "Acordar qué entra y qué no, para cumplir plazos y presupuesto."
+          ],
+          "feedback": [
+            "Feedback",
+            "Ciclos cortos de revisión para corregir el rumbo a tiempo."
+          ],
+          "proposal": [
+            "Propuesta",
+            "Un plan claro con entregables, tiempos y costos."
+          ],
+          "trust": [
+            "Confianza",
+            "Comunicación honesta y entregas puntuales: la base de una relación larga."
+          ],
+          "frontend": [
+            "Frontend",
+            "La capa que la gente ve y toca: React, Next.js y CSS cuidado."
+          ],
+          "mvp": [
+            "MVP",
+            "La versión mínima que ya resuelve el problema y permite aprender."
+          ],
+          "custom-apps": [
+            "Apps a medida",
+            "Software pensado para el proceso real de cada negocio, desde cero."
+          ],
+          "saas": [
+            "SaaS",
+            "Productos por suscripción: onboarding, planes, paneles y escala."
+          ],
+          "performance": [
+            "Performance",
+            "Sitios rápidos que convierten mejor y posicionan mejor."
+          ],
+          "deploy": [
+            "Deploy",
+            "Llevar el producto a producción de forma segura y repetible."
+          ],
+          "b2b": [
+            "B2B",
+            "Vender a otras empresas: flujos complejos, roles y decisiones largas."
+          ],
+          "startups": [
+            "Startups",
+            "Validar rápido, iterar y construir con recursos acotados."
+          ],
+          "local-business": [
+            "Negocios locales",
+            "Presencia digital simple y efectiva para comercios y servicios de barrio."
+          ],
+          "conversion": [
+            "Conversión",
+            "Que más visitas se conviertan en consultas, ventas o registros."
+          ],
+          "scalability": [
+            "Escalabilidad",
+            "Diseñar y programar hoy pensando en el crecimiento de mañana."
+          ],
+          "metrics": [
+            "Métricas",
+            "Medir lo que importa para decidir con datos y no con intuición."
+          ]
+        }
+      },
+      "spotify": {
+        "ariaLabel": "Artistas en Spotify",
+        "title": "Lo que suena mientras trabajo",
+        "lead": "Los artistas que me acompañan para diseñar, programar y cebar mates.",
+        "prev": "Artista anterior",
+        "next": "Artista siguiente"
+      }
+    },
+    menu: {
+      open: "Abrir menú",
+      close: "Cerrar menú",
+      title: "Menú",
+      home: "Inicio",
+      projects: "Proyectos",
+      about: "Sobre mí",
+      contact: "Contacto",
       cursorTag: "Cartel que sigue al mouse",
-      on: "Activado",
-      off: "Desactivado",
     },
     theme: {
       switchToDark: "Cambiar a tema oscuro",
@@ -172,6 +365,7 @@ export const translations = {
       Packaging: "Packaging",
       "Motion Design": "Motion Design",
       "E-commerce": "E-commerce",
+      "Video presentation": "Presentación en video",
     },
     rotatingWords: [
       "usuarios que vuelven",
@@ -189,6 +383,7 @@ export const translations = {
       ariaLabel: "Introduction",
       workTogether: "Tell me about your project",
       aboutMe: "About me",
+      aboutMore: "More about me",
       languageLabel: "Language",
       switchToLabel: "Switch to Spanish",
     },
@@ -205,6 +400,13 @@ export const translations = {
       goToSlide: (label) => `Go to section: ${label}`,
       goHome: "Back to start",
       slideNames: ["About my work", "Projects", "Introduction"],
+    },
+    pinterest: {
+      ariaLabel: "Pinterest board",
+      title: "What inspires me",
+      fallback: "See my board on Pinterest",
+      cta: "See the full board on Pinterest",
+      viewPin: "View pin",
     },
     contact: {
       heading: "Tell me about your project",
@@ -224,8 +426,9 @@ export const translations = {
     },
     cursor: {
       disclaimer:
-        "If this label bothers you, you can turn it off in ⚙️ (bottom left)",
+        "If this label bothers you, you can turn it off in the menu ☰ (bottom left)",
       hero: ["You are here", "Welcome 👋"],
+      pinterest: ["My references", "Inspiration 📌"],
       tagline: ["Design and code", "From research to deploy"],
       cta: ["Let's start with the brief", "Write me ✉️"],
       about: ["A bit of context", "Who I am 🙋"],
@@ -260,15 +463,197 @@ export const translations = {
       farewell: ["Well… bye 👋"],
       copied: ["Copied. Now write me ✉️", "Done! I'll be in my inbox 📬"],
     },
-    settings: {
-      open: "Open settings",
-      close: "Close settings",
-      title: "Settings",
-      theme: "Dark mode",
-      language: "Language",
+    about: {
+      "ariaLabel": "About me",
+      "slideNames": [
+        "Approach",
+        "Universe",
+        "Inspiration",
+        "Music"
+      ],
+      "title": "Design and code, from idea to deploy",
+      "lead": [
+        "I'm Julián, a UX/UI designer and frontend developer in Buenos Aires. I care about the point where a business problem becomes a clear interface, and that interface becomes a product that works.",
+        "I work on two kinds of projects: products for teams and companies, and custom builds for people starting out or growing their business."
+      ],
+      "pathsTitle": "Two ways to work together",
+      "paths": [
+        {
+          "title": "Teams and companies",
+          "text": "B2B products, SaaS and internal tools: research, design system and production-ready frontend, integrated with your team and the way you work.",
+          "tags": [
+            "B2B",
+            "SaaS",
+            "Design system",
+            "Frontend"
+          ]
+        },
+        {
+          "title": "Startups and local businesses",
+          "text": "From idea to deploy: a brand, website or custom app built from scratch, with a clear scope and short deliveries so you see progress every week.",
+          "tags": [
+            "Startups",
+            "Custom apps",
+            "Websites",
+            "Branding"
+          ]
+        }
+      ],
+      "processTitle": "How I work",
+      "process": [
+        [
+          "Understand",
+          "Brief and discovery to define which problem we are solving and how we will measure that it worked."
+        ],
+        [
+          "Design",
+          "Flows, prototypes and a design system, validated with real feedback before writing code."
+        ],
+        [
+          "Build",
+          "Frontend and custom development, with performance, accessibility and deploy included."
+        ],
+        [
+          "Support",
+          "Metrics, tweaks and support so the product keeps growing after launch."
+        ]
+      ],
+      "universe": {
+        "ariaLabel": "Concept map of terms",
+        "title": "My universe of terms",
+        "lead": "The words I use to think about design, working with clients and development.",
+        "hint": "Pick a term to see how it connects to the rest.",
+        "center": "Julián",
+        "connects": "Connects with:",
+        "groups": {
+          "design": "Design",
+          "clients": "Clients",
+          "dev": "Development",
+          "business": "Business"
+        },
+        "blurbs": {
+          "design": "How a product looks and feels, and why.",
+          "clients": "How we work together, from the first chat to delivery.",
+          "dev": "How it is built and taken to production.",
+          "business": "Who it is built for and what results it aims for.",
+          "center": "Design, clients, code and business: everything is connected."
+        },
+        "nodes": {
+          "ux-research": [
+            "UX research",
+            "Understanding people before drawing: interviews, benchmarking and data."
+          ],
+          "design-system": [
+            "Design system",
+            "Shared components and rules so the product scales without losing coherence."
+          ],
+          "prototyping": [
+            "Prototyping",
+            "Testing ideas quickly and cheaply before building them."
+          ],
+          "accessibility": [
+            "Accessibility",
+            "Interfaces that work for everyone: contrast, keyboard and screen readers."
+          ],
+          "branding": [
+            "Branding",
+            "The identity that makes a business recognizable, from the logo to the website."
+          ],
+          "hierarchy": [
+            "Visual hierarchy",
+            "Guiding the eye to what matters with size, weight and space."
+          ],
+          "brief": [
+            "Brief",
+            "The starting point: what is needed, for whom and by when."
+          ],
+          "discovery": [
+            "Discovery",
+            "Exploring the problem before proposing the solution."
+          ],
+          "scope": [
+            "Scope",
+            "Agreeing on what is in and what is out, to meet deadlines and budget."
+          ],
+          "feedback": [
+            "Feedback",
+            "Short review cycles to correct course in time."
+          ],
+          "proposal": [
+            "Proposal",
+            "A clear plan with deliverables, timeline and costs."
+          ],
+          "trust": [
+            "Trust",
+            "Honest communication and on-time deliveries: the base of a long relationship."
+          ],
+          "frontend": [
+            "Frontend",
+            "The layer people see and touch: React, Next.js and careful CSS."
+          ],
+          "mvp": [
+            "MVP",
+            "The minimum version that already solves the problem and lets you learn."
+          ],
+          "custom-apps": [
+            "Custom apps",
+            "Software built for each business's real process, from scratch."
+          ],
+          "saas": [
+            "SaaS",
+            "Subscription products: onboarding, plans, dashboards and scale."
+          ],
+          "performance": [
+            "Performance",
+            "Fast sites that convert better and rank better."
+          ],
+          "deploy": [
+            "Deploy",
+            "Taking the product to production safely and repeatably."
+          ],
+          "b2b": [
+            "B2B",
+            "Selling to other companies: complex flows, roles and long decisions."
+          ],
+          "startups": [
+            "Startups",
+            "Validating fast, iterating and building with limited resources."
+          ],
+          "local-business": [
+            "Local businesses",
+            "Simple, effective digital presence for neighborhood shops and services."
+          ],
+          "conversion": [
+            "Conversion",
+            "Turning more visits into inquiries, sales or sign-ups."
+          ],
+          "scalability": [
+            "Scalability",
+            "Designing and coding today with tomorrow's growth in mind."
+          ],
+          "metrics": [
+            "Metrics",
+            "Measuring what matters to decide with data, not hunches."
+          ]
+        }
+      },
+      "spotify": {
+        "ariaLabel": "Artists on Spotify",
+        "title": "What plays while I work",
+        "lead": "The artists that keep me company while I design, code and drink mate.",
+        "prev": "Previous artist",
+        "next": "Next artist"
+      }
+    },
+    menu: {
+      open: "Open menu",
+      close: "Close menu",
+      title: "Menu",
+      home: "Home",
+      projects: "Projects",
+      about: "About me",
+      contact: "Contact",
       cursorTag: "Label that follows the mouse",
-      on: "On",
-      off: "Off",
     },
     theme: {
       switchToDark: "Switch to dark theme",
@@ -341,6 +726,7 @@ export const translations = {
       Packaging: "Packaging",
       "Motion Design": "Motion Design",
       "E-commerce": "E-commerce",
+      "Video presentation": "Video presentation",
     },
     rotatingWords: [
       "returning users",

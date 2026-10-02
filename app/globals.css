@@ -95,6 +95,48 @@ body {
   }
 }
 
+/* Primary brand button: solid blue; on hover the brand's red/orange gradient
+   fades in over it and keeps flowing. The gradient lives on ::before so the
+   fade can transition (background images can't). */
+.btn-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--azul);
+  color: #fff;
+  border-radius: 9999px;
+}
+
+.btn-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #ff0000, #ff6e00, #ff0000) 0 0 / 200% 100%
+    repeat-x;
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+
+@media (hover: hover) {
+  .btn-brand:hover::before {
+    opacity: 1;
+    animation: brand-flow 2.4s linear infinite;
+  }
+}
+
+@keyframes brand-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-brand:hover::before {
+    animation: none;
+  }
+}
+
 /* Keyboard focus ring shared by interactive controls. */
 .focus-ring:focus-visible {
   outline: none;
@@ -103,12 +145,21 @@ body {
     0 0 0 4px var(--negro);
 }
 
+/* Same ring drawn inside the element, for controls whose parent clips
+   (overflow-hidden/auto): the outer ring of .focus-ring would be cut off. */
+.focus-ring-inset:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--negro);
+  outline-offset: -2px;
+}
+
 /* Scrollbars — see STYLES.md.
    .scroll-thin   vertical scroll region with a slim scrollbar. It grows 1rem
                   into its parent's padding (net layout is unchanged) so the
                   bar sits in that padding and never overlaps the content, and
                   the gutter is reserved so nothing shifts when it appears.
-                  The parent needs at least 1rem of right padding.
+                  The parent needs at least 1rem of right padding, so never put
+                  it on the card itself: use an inner div (see STYLES.md).
    .no-scrollbar  scrollable but with the bar hidden (carousels, chip rows). */
 .scroll-thin {
   scrollbar-width: thin;
@@ -264,4 +315,11 @@ body {
   .animate-page-enter {
     animation: none;
   }
+}
+
+/* Pinterest board widget: keep only the pin grid. Its class names carry a
+   random PIN_<timestamp>_ prefix, so match on the suffix. */
+[data-cursor="pinterest"] [class$="_hd"],
+[data-cursor="pinterest"] [class$="_ft"] {
+  display: none !important;
 }

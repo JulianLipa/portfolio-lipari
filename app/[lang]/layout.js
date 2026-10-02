@@ -5,7 +5,7 @@ import { LanguageProvider } from "../i18n/LanguageContext";
 import { ThemeProvider } from "../theme/ThemeContext";
 import { CursorTagProvider } from "../prefs/CursorTagContext";
 import AppShell from "../components/organisms/AppShell";
-import InlineScript from "../components/atoms/InlineScript";
+import Script from "next/script";
 import { hasLocale, locales } from "../i18n/config";
 import {
   SITE_NAME,
@@ -48,10 +48,11 @@ export default async function RootLayout({ children, params }) {
       className={`h-full antialiased ${dotSans.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <InlineScript html="(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();" />
-      </head>
       <body className="min-h-full flex flex-col">
+        {/* Sets the saved theme before hydration to avoid a flash. */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

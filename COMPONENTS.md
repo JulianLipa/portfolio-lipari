@@ -16,7 +16,10 @@ control interactivo lleva `.focus-ring`.
 | `Tooltip` | `label`, `className` | Envuelve un control y expone `label` en `data-cursor-tip`: el hint en hover lo dibuja `CursorTag` (mismo estilo azul que sigue al mouse). Con foco de teclado (`:focus-visible`) o en táctil muestra la misma pastilla anclada bajo el control. |
 | `CursorTag` | — | Pastilla `#0445af` que sigue al mouse (lerp). Muestra los `data-cursor-tip` de los `Tooltip` (prioridad) y mensajes cortos por zona (`data-cursor="hero|tagline|cta|about|footer|projects|card|intro|form|photo"`, textos en `translations.cursor`, con emojis a veces). La foto tiene hotspots (`data/photoHotspots.js`: mate, laptop, monitor, gorra, buzo) y un easter egg de 5 clics. La primera vez por sesión muestra un aviso de cómo desactivarla. En el fondo del hero mezcla frases según la hora local (`lib/cursorTime.js`). Otros componentes pueden hacerlo hablar con `window.dispatchEvent(new CustomEvent("cursortag:say", { detail: { key } }))` (`key` = grupo de `translations.cursor`; lo usan `EmailCopy` → `copied` y el switch de Ajustes → `farewell`). Sobre el switch de Ajustes dice "No, por favor 🥺" y se despide antes de apagarse. Solo con mouse; se apaga desde Ajustes. Ver `prefs/CursorTagContext`. |
 | `MateCounter` | — | "Mates hoy: N 🧉" en el footer del hero: parte de un número verosímil según la hora y suma uno cada 1–2 min con la página visible; se guarda por día en `localStorage`. |
-| `GearIcon` | — | SVG 16px de tuerca. |
+| `MenuIcon` | `open` | SVG 16px de tres barras que se pliegan en una X (las de arriba y abajo giran ±45°, la del medio se achica) al pasar `open`. |
+| `Magnetic` | `strength` (.3), `max` (6 px), `className` | Envuelve un control y lo atrae unos píxeles hacia el mouse mientras está en hover; al hacer clic se "hunde" (`scale .94`). Solo mouse, la transformación va en un span interno para que la zona de hover no se mueva. Sin animación con `prefers-reduced-motion`. |
+| `CursorClickIcon` | — | SVG 16px de cursor con click (toggle del cartel). |
+| `ArrowUpRightIcon` | — | SVG 16px de flecha diagonal ↗. |
 | `IconButton` | `label`, `onClick`, `disabled`, `active` | Botón circular 40×40 con ícono, dentro de un `Tooltip`. Borde `--gris`; `--negro` si `active`. Disabled: `opacity-40`. |
 | `FilterChip` | `label`, `active`, `onClick`, `joinLeft`, `joinRight` | Pastilla de filtro (`text-sm`, borde 1px). Activa: `bg-(--gris)` + borde `--negro`. `joinLeft/Right` funden chips contiguos (sin gap, radios internos 0). |
 | `LanguageSwitcher` | — | Pastilla `ES / EN`; el idioma activo en `--azul`, el otro en `--gris`. Alterna con `toggleLang`. |
@@ -30,7 +33,6 @@ control interactivo lleva `.focus-ring`.
 | `ChevronIcon` | `direction` (`left`/`right`) | SVG 16px, `currentColor`, trazo 2. |
 | `CheckIcon` | `className` | SVG 15px, `currentColor`, trazo 3. |
 | `SunIcon`, `MoonIcon` | — | Íconos del `ThemeSwitcher`. |
-| `InlineScript` | `html` | `<script>` inline para el `<head>`; se usa para fijar el tema antes del primer render. |
 
 ## Moléculas (`molecules/`)
 
@@ -46,10 +48,10 @@ control interactivo lleva `.focus-ring`.
 | `ProjectNav` | `project` | Navegación lateral del proyecto: un link por sección (`getAnchors`), scroll suave y resaltado del ítem activo (scroll-spy; el clic tiene prioridad 1 s). Activo `--negro`, resto `--gris`. |
 | `CarouselArrows` | `onPrev`, `onNext`, `canPrev`, `canNext`, `prevLabel`, `nextLabel` | Par de `IconButton` con chevrons; "siguiente" siempre resaltado. |
 | `EmailCopy` | `email` | Email + botón que copia al portapapeles (`CopyToggleIcon`); feedback 1,5 s y anuncio `aria-live`. Borde redondeado unificado entre texto y botón. |
-| `SettingsMenu` | — | Footer del `IntroPanel`: botón de tuerca que despliega (`Collapse`) modo oscuro, idioma y el switch del cartel que sigue al mouse. |
+| `SiteMenu` | — | Footer del `IntroPanel`: botón de menú que se abre al acercar el mouse (el contenedor de botón y panel es una "safe box": cierra 250 ms después de salir; un clic lo deja fijo hasta otro clic) y despliega (`Collapse`) las páginas del sitio (Inicio, proyectos, Contacto; la actual en `--negro`) y, abajo, los ajustes solo con ícono: modo oscuro, idioma y el toggle del cartel que sigue al mouse (círculo `#0445af` con cursor cuando está activo). Los links y controles llevan `Magnetic`. |
 | `CopyToggleIcon` | `copied` | Ícono copiar ↔ check con crossfade; `scale-105` en hover del grupo. Invertido en modo oscuro (`.copy-icon`). |
 | `RotatingWords` | `words`, `interval` (2200 ms), `className` | Palabra que rota verticalmente con bucle sin salto; respeta `prefers-reduced-motion` (queda fija). |
-| `TechStack` | `icons` (opcional) | Fila de íconos de herramientas (`public/icons/*.svg`) en cuadros 40×40 blancos con sombra, cada uno con `Tooltip`; entran con `.animate-char-sweep`. |
+| `TechStack` | `icons` (opcional) | Fila de íconos de herramientas (`public/icons/tech/*.svg`) en cuadros 40×40 blancos con sombra, cada uno con `Tooltip`; entran con `.animate-char-sweep`. |
 
 ## Organismos (`organisms/`)
 

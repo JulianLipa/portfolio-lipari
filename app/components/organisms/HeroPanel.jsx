@@ -7,13 +7,42 @@ import RotatingWords from "../molecules/RotatingWords";
 import TransitionText from "../atoms/TransitionText";
 import { useState } from "react";
 import Link from "next/link";
+import Tooltip from "../atoms/Tooltip";
 import RollText from "../atoms/RollText";
 import Collapse from "../atoms/Collapse";
+import { useCursorTagSetting } from "../../prefs/CursorTagContext";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 export default function HeroPanel() {
   const { t, localize } = useLanguage();
   const [aboutOpen, setAboutOpen] = useState(false);
+  const { enabled: tagEnabled } = useCursorTagSetting();
+
+  // With the cursor tag off there is no hover hint, so the button grows on
+  // hover to reveal the label (rolling in) next to the emoji.
+  const aboutButton = (
+    <button
+      data-cursor="about"
+      type="button"
+      aria-label={t.intro.aboutMe}
+      aria-expanded={aboutOpen}
+      onClick={() => setAboutOpen((o) => !o)}
+      className={`txt group flex h-10 items-center justify-center rounded-full border border-(--gris) px-2.5 cursor-pointer focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro) ${
+        tagEnabled ? "w-10" : "roll-host"
+      }`}
+    >
+      <span aria-hidden="true">🙋🏻‍♂️</span>
+      {!tagEnabled && (
+        <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-500 ease-out sm:group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr]">
+          <span className="min-w-0 overflow-hidden whitespace-nowrap">
+            <span className="block pl-2 pr-1.5">
+              <RollText text={t.intro.aboutMe} />
+            </span>
+          </span>
+        </span>
+      )}
+    </button>
+  );
 
   return (
     <section
@@ -50,18 +79,22 @@ export default function HeroPanel() {
             >
               <RollText text={t.intro.workTogether} />
             </Link>
-            <button
-              data-cursor="about"
-              type="button"
-              aria-expanded={aboutOpen}
-              onClick={() => setAboutOpen((o) => !o)}
-              className="roll-host txt rounded-full border border-(--gris) px-4 py-2 cursor-pointer focus-ring"
-            >
-              <RollText text={t.intro.aboutMe} />
-            </button>
+            {tagEnabled ? (
+              <Tooltip label={t.intro.aboutMe}>{aboutButton}</Tooltip>
+            ) : (
+              aboutButton
+            )}
           </div>
           <Collapse open={aboutOpen}>
-            <p className="txt">{t.intro.bio}</p>
+            <div className="flex flex-col gap-2">
+              <p className="txt">{t.intro.bio}</p>
+              <Link
+                href={localize("/sobre-mi")}
+                className="btn-brand roll-host txt w-fit px-4 py-2 focus-ring"
+              >
+                <RollText text={t.intro.aboutMore} />
+              </Link>
+            </div>
           </Collapse>
         </div>
 

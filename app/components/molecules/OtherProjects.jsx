@@ -1,12 +1,12 @@
 "use client";
 
-import { proyectos } from "../../data/proyectos";
+import { getProyectos } from "../../data/proyectos";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { ProjectCardItem } from "./ProjectCard";
 
 export default function OtherProjects({ currentSlug }) {
-  const { t } = useLanguage();
-  const others = proyectos.filter((p) => p.slug !== currentSlug);
+  const { t, lang } = useLanguage();
+  const others = getProyectos(lang).filter((p) => p.slug !== currentSlug);
   if (others.length === 0) return null;
 
   return (

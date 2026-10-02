@@ -15,6 +15,7 @@ export default function LogoFigure({
   width,
   height,
   large = false,
+  maxWidth,
   background = "#fff8f2",
 }) {
   const { t } = useLanguage();
@@ -32,14 +33,14 @@ export default function LogoFigure({
   };
 
   return (
-    <figure className="flex h-full flex-col gap-2">
+    <figure className="flex h-full flex-col gap-2" style={{ maxWidth }}>
       <button
         type="button"
         onClick={open}
         aria-haspopup="dialog"
         aria-label={t.projects.openImage(alt)}
         className={`flex w-full cursor-zoom-in ${large ? "overflow-hidden" : "h-32 p-4"} items-center justify-center rounded-2xl border border-(--gris) focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)`}
-        style={large ? undefined : { backgroundColor: background }}
+        style={{ backgroundColor: background }}
       >
         <Image
           src={src}

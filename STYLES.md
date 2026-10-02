@@ -78,6 +78,14 @@ un elemento `roll-host`. Deshabilitado: `opacity-40 cursor-not-allowed`.
   con `cubic-bezier(0.22, 1, 0.36, 1)` para movimiento (colapso, entrada).
 - Hover solo en `sm+` (`sm:hover:`) para no dejar estados pegados en táctil.
 
+### Sin botones subrayados
+
+No existen botones o links-botón con `underline`. Toda acción es una píldora del UI kit (primario, secundario, primario de marca) o un botón de ícono; el único enlace sin píldora es el de volver con chevron.
+
+### Botón primario de marca
+
+`.btn-brand`: píldora azul (`--azul`) con texto blanco. En hover (solo con mouse) aparece con fade un degradé animado rojo → naranja de la marca (`#ff0000` / `#ff6e00`, los del isologo) que sigue fluyendo; con `prefers-reduced-motion` solo hace el fade. Agregar padding y `focus-ring` en el componente (`btn-brand roll-host txt px-4 py-2 focus-ring`). Uso: "Conocé más sobre mí" en `HeroPanel`.
+
 ## Scrollbars
 
 Solo hay dos tipos; no escribir estilos de scrollbar a mano en los componentes.
@@ -86,6 +94,22 @@ Solo hay dos tipos; no escribir estilos de scrollbar a mano en los componentes.
 | --- | --- |
 | `.scroll-thin` | Región con scroll vertical visible: barra fina en `--gris`. La caja se extiende 1rem hacia el padding del contenedor (`margin-right: -1rem; padding-right: 1rem`, sin cambiar el layout neto) y reserva el gutter (`scrollbar-gutter: stable`), así la barra queda en ese padding y nunca se superpone al contenido ni mueve nada al aparecer. El contenedor necesita al menos 1rem de padding a la derecha (los paneles tienen 2rem). |
 | `.no-scrollbar` | Scrollea pero sin barra visible: carruseles, filas de chips, listas horizontales. |
+
+### Regla: la barra vive dentro de la card, sin tocar el contenido
+
+Vale para **todas** las cards (`.panel`, `.slide-panel`, `.panel-sm`) y cualquier región con scroll vertical del sitio:
+
+1. **Nunca** poner `.scroll-thin` (ni `overflow-y-auto`) en la card misma. `.scroll-thin` tiene `margin-right: -1rem; padding-right: 1rem`: sobre la card se comería su padding y la barra quedaría pegada al borde, afuera del contenido y de la curva del radio.
+2. La card conserva su padding (2rem) y el scroller es un **hijo directo** que ocupa el espacio útil: `<section class="panel flex h-full flex-col sm:h-auto"><div class="min-h-0 flex-1 overflow-y-auto scroll-thin sm:overflow-visible">…contenido…</div></section>`. La barra cae en el padding derecho de la card (dentro de ella, respetando el radio) y el contenido nunca se superpone con ella.
+3. Elementos `sticky` o fijos dentro del scroller (p. ej. el texto del mapa de términos) van dentro del scroller, no fuera, para quedar a la izquierda de la barra.
+4. El scroll vertical se activa solo en mobile (`overflow-y-auto`) y se apaga en `sm+` (`sm:overflow-visible`), donde la página scrollea completa.
+5. No escribir `scrollbar-*` ni `::-webkit-scrollbar` a mano en componentes.
+
+Ejemplos que cumplen la regla: `IntroPanel`, `ProjectView`, `AboutView`, `ConceptMap`.
+
+### Foco dentro de contenedores que recortan
+
+`.focus-ring` dibuja el aro **afuera** del elemento (box-shadow de 4px), así que si el padre tiene `overflow-hidden/auto` (carruseles, galerías) el aro se corta. En esos casos agregar también `.focus-ring-inset`, que lo dibuja adentro (`outline-offset: -2px`). Ejemplo: los botones de `GalleryCarousel`; al cerrar el modal el foco vuelve al botón y por eso aparece el aro.
 
 ## Animaciones
 

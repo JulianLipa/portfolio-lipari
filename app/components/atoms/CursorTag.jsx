@@ -74,8 +74,14 @@ export default function CursorTag() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const s = state.current;
-    let raf;
+    let raf = 0;
     let holdTimer;
+
+    // The frame loop only runs while the tag is still easing toward the
+    // pointer; it stops once it has arrived and restarts on the next move.
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
 
     const show = (value, key) => {
       s.key = key;
@@ -141,6 +147,7 @@ export default function CursorTag() {
         p.y = p.ty;
         setVisible(true);
       }
+      wake();
       hold(
         list[Math.floor(Math.random() * list.length)],
         `say:${e.detail.key}`,
@@ -152,6 +159,7 @@ export default function CursorTag() {
       const p = pos.current;
       p.tx = e.clientX;
       p.ty = e.clientY;
+      wake();
       const target = targetFor(e.target, e.clientX, e.clientY);
       const holding = Date.now() < s.holdUntil;
       if (!target && !holding) {
@@ -201,14 +209,16 @@ export default function CursorTag() {
         // Whole pixels: fractional offsets make the text (and accents) blurry.
         el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
       }
-      raf = requestAnimationFrame(tick);
+      const settled =
+        Math.abs(p.tx - p.x) < 0.1 && Math.abs(p.ty - p.y) < 0.1;
+      raf = settled ? 0 : requestAnimationFrame(tick);
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("cursortag:say", onSay);
     document.addEventListener("mouseout", onLeave);
-    raf = requestAnimationFrame(tick);
+    wake();
     return () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);

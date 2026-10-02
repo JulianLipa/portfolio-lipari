@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Julián Lipari — UX/UI Designer & Web Developer · Buenos Aires";
+export const alt = "Julián Lipari — UX/UI Designer and Web Developer · Buenos Aires";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
             Diseño UX/UI y desarrollo web
           </div>
           <div style={{ fontSize: 40, color: "#6b6b6b" }}>
-            UX/UI design & web development · Buenos Aires
+            UX/UI design and web development · Buenos Aires
           </div>
         </div>
       </div>

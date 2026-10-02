@@ -7,7 +7,7 @@ import Link from "next/link";
 import { seo } from "../../lib/seo";
 import { useLanguage } from "../../i18n/LanguageContext";
 import ChevronIcon from "../atoms/ChevronIcon";
-import SettingsMenu from "../molecules/SettingsMenu";
+import SiteMenu from "../molecules/SiteMenu";
 import Collapse from "../atoms/Collapse";
 import ProjectNav from "../molecules/ProjectNav";
 
@@ -56,13 +56,26 @@ export default function IntroPanel({
           onScroll={updateScrollState}
           className="flex flex-col h-full overflow-y-auto scroll-thin"
         >
-          <div className="flex flex-row sm:flex-col gap-3 sm:gap-2">
-            <Image src="/isologo.svg" alt="" width={30} height={30} priority />
+          <Link
+            href={localize("/")}
+            className="flex flex-row gap-3 sm:gap-4 sm:gap-2 mb-4 w-fit rounded-lg focus-ring"
+          >
+            <Image src="/brand/isologo.svg" alt="" width={30} height={30} priority />
 
             <NameTag className="titulo font-black text-4xl leading-[1.2] text-(--azul)">
               {t.intro.name}
             </NameTag>
-          </div>
+          </Link>
+
+          {(compact || contact) && (
+            <Link
+              href={backHref ?? localize("/")}
+              className="roll-host txt -mt-2 mb-4 hidden items-center gap-1 w-fit text-(--gris) sm:hover:text-(--negro) transition-colors duration-300 sm:flex"
+            >
+              <ChevronIcon direction="left" />
+              <RollText text={t.projects.backToProjects} />
+            </Link>
+          )}
 
           <Collapse open={!compact}>
             <p className="txt pt-1 text-(--gris)">{seo[lang].role}</p>
@@ -76,7 +89,7 @@ export default function IntroPanel({
                   className="relative w-full aspect-square"
                 >
                   <Image
-                    src="/profile/esta.png"
+                    src="/profile/portrait.webp"
                     alt={t.intro.name}
                     fill
                     sizes="1000px"
@@ -115,17 +128,7 @@ export default function IntroPanel({
       </div>
 
       <footer className="mt-4 hidden shrink-0 flex-col gap-4 sm:flex">
-        {(compact || contact) && (
-          <Link
-            href={backHref ?? localize("/")}
-            className="roll-host txt flex items-center gap-1 w-fit text-(--gris) sm:hover:text-(--negro) transition-colors duration-300"
-          >
-            <ChevronIcon direction="left" />
-            <RollText text={t.projects.backToProjects} />
-          </Link>
-        )}
-
-        <SettingsMenu />
+        <SiteMenu />
       </footer>
     </section>
   );

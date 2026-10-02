@@ -121,7 +121,6 @@ const btn = {
     "roll-host txt cursor-pointer rounded-full border border-(--negro) bg-(--negro) px-4 py-2 text-(--surface) focus-ring disabled:cursor-not-allowed disabled:opacity-40",
   secondary:
     "roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring disabled:cursor-not-allowed disabled:opacity-40",
-  link: "roll-host txt cursor-pointer underline focus-ring rounded",
 };
 
 function Section({ id, title, intro, children }) {
@@ -439,10 +438,15 @@ export default function UiKitView() {
                 <span aria-hidden="true">↗</span>
               </a>
             </Demo>
-            <Demo title="Enlace de texto" code="roll-host underline">
-              <a href="#botones" className={btn.link}>
-                <RollText text="Abrir proyecto" />
+            <Demo title="Primario de marca" code="btn-brand">
+              <a
+                href="#botones"
+                className="btn-brand roll-host txt px-4 py-2 focus-ring"
+              >
+                <RollText text="Conocé más sobre mí" />
               </a>
+            </Demo>
+            <Demo title="Enlace con ícono" code="roll-host … <ChevronIcon />">
               <Link
                 href={localize("/")}
                 className="roll-host txt flex items-center gap-1 text-(--gris) transition-colors duration-300 sm:hover:text-(--negro) focus-ring rounded"
@@ -665,13 +669,13 @@ export default function UiKitView() {
                   slug="cineclub-butaca"
                   title="Cineclub Butaca"
                   tags={["UX/UI", "Branding", "SEO"]}
-                  image="/butaca-hero.png"
+                  image="/projects/butaca/hero.webp"
                 />
               </Demo>
               <Demo title="UiKitCard" code="<UiKitCard />" className="block">
                 <UiKitCard
                   title="Botones"
-                  image="/barrial-hero.png"
+                  image="/projects/barrial/hero.webp"
                   href="#botones"
                 />
               </Demo>

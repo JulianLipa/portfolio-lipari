@@ -111,7 +111,7 @@ export default function TechStack({ icons = defaultIcons }) {
                 <span role="img" aria-label={label} tabIndex={-1}>
                   <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white shadow-[0_2px_20px_rgba(0,0,0,0.2)]">
                     <Image
-                      src={`/icons/${ICON_FILES[icon] ?? `${icon}.svg`}`}
+                      src={`/icons/tech/${ICON_FILES[icon] ?? `${icon}.svg`}`}
                       alt=""
                       aria-hidden="true"
                       width={40}

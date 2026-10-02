@@ -10,7 +10,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }) {
   const { lang, slug } = await params;
   const meta = seo[lang]?.projects[slug];
-  const project = getProyectoBySlug(slug);
+  const project = getProyectoBySlug(slug, lang);
   if (!project) return {};
   return {
     ...pageMetadata(lang, `/proyectos/${slug}`, {

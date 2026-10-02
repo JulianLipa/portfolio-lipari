@@ -6,7 +6,7 @@ import CarouselArrows from "../molecules/CarouselArrows";
 import FilterChip from "../atoms/FilterChip";
 import TransitionText from "../atoms/TransitionText";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { proyectos } from "../../data/proyectos";
+import { getProyectos } from "../../data/proyectos";
 
 const ALL_KEY = "__all__";
 
@@ -40,7 +40,8 @@ const scrollChildIntoView = (el, index) => {
 };
 
 export default function ProjectsCarousel() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const proyectos = getProyectos(lang);
   const scrollRef = useRef(null);
   const chipsRef = useRef(null);
   const chipsDragState = useRef(null);
@@ -54,7 +55,7 @@ export default function ProjectsCarousel() {
 
   const tags = useMemo(
     () => [ALL_KEY, ...new Set(proyectos.flatMap((p) => p.tags))],
-    [],
+    [proyectos],
   );
 
   const isTagActive = (tag) =>
@@ -67,7 +68,7 @@ export default function ProjectsCarousel() {
         : proyectos.filter((p) =>
             p.tags.some((tag) => activeTags.includes(tag)),
           ),
-    [activeTags],
+    [activeTags, proyectos],
   );
 
   const handleTagClick = (tag) => {

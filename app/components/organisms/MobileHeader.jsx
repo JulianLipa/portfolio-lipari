@@ -26,11 +26,11 @@ export default function MobileHeader({
     <div className="flex sm:hidden items-center justify-between gap-2 mb-4 shrink-0 z-100">
       {homeHref ? (
         <Link href={homeHref} {...homeSharedProps}>
-          <img src="/icon.svg" alt="" className="w-5 h-5" />
+          <img src="/brand/icon.svg" alt="" className="w-5 h-5" />
         </Link>
       ) : (
         <button type="button" onClick={onHome} {...homeSharedProps}>
-          <img src="/icon.svg" alt="" className="w-5 h-5" />
+          <img src="/brand/icon.svg" alt="" className="w-5 h-5" />
         </button>
       )}
 

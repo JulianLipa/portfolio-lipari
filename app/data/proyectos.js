@@ -1,3 +1,5 @@
+import overrides from "./proyectos.en";
+
 export const OTHERS_ANCHOR = "otros-proyectos";
 
 // Anchor ids for the project page: the top ("overview"), one per section and
@@ -13,32 +15,32 @@ export const proyectos = [
     slug: "cineclub-butaca",
     title: "Cineclub Butaca",
     tags: ["UX/UI", "Branding", "Website Developing", "SEO", "Prototipado"],
-    image: "/butaca-hero.png",
+    image: "/projects/butaca/hero.webp",
     oneLiner:
       "Plataforma híbrida (digital + presencial) que transforma el consumo individual en streaming en un espacio de debate, curaduría humana y encuentro comunitario en CABA.",
-    role: "Lead Product Designer & Frontend Developer",
+    role: "Lead Product Designer and Frontend Developer",
     stack: ["Figma", "Next.js 14", "Tailwind CSS", "TypeScript", "TMDB API"],
     scope:
       "UX Research, Arquitectura de Información, UI Design, Design System y Desarrollo Frontend.",
     description:
       "Butaca nace como respuesta a la transformación del consumo cinematográfico contemporáneo, donde el streaming individualizado desplazó la experiencia colectiva de la sala. El proyecto propone un cineclub moderno que no compite con las plataformas, sino que toma las herramientas del ecosistema digital para reactivar la curaduría comunitaria, el archivo de debates y el encuentro presencial en el circuito independiente de CABA.",
-    // Horizontal carousel, all images at the same height. Files: public/projects/butaca/galeria/
+    // Horizontal carousel, all images at the same height. Files: public/projects/butaca/gallery/
     gallery: [
-      { src: "/projects/butaca/galeria/mockups.png", alt: "Mockups" },
-      { src: "/projects/butaca/galeria/home.mp4", alt: "Home" },
-      { src: "/projects/butaca/galeria/movie.mp4", alt: "Movie" },
-      { src: "/projects/butaca/galeria/feed.png", alt: "Feed" },
-      { src: "/projects/butaca/galeria/feed-1.png", alt: "Feed · 1" },
-      { src: "/projects/butaca/galeria/feed-2.png", alt: "Feed · 2" },
-      { src: "/projects/butaca/galeria/feed-3.png", alt: "Feed · 3" },
-      { src: "/projects/butaca/galeria/post.png", alt: "Post" },
-      { src: "/projects/butaca/galeria/entrada.svg", alt: "Entrada" },
+      { src: "/projects/butaca/gallery/mockups.webp", alt: "Mockups", width: 1024, height: 768 },
+      { src: "/projects/butaca/gallery/home.mp4", alt: "Home" },
+      { src: "/projects/butaca/gallery/movie.mp4", alt: "Movie" },
+      { src: "/projects/butaca/gallery/feed.webp", alt: "Feed", width: 2575, height: 5292 },
+      { src: "/projects/butaca/gallery/feed-1.webp", alt: "Feed · 1", width: 1709, height: 2136 },
+      { src: "/projects/butaca/gallery/feed-2.webp", alt: "Feed · 2", width: 1709, height: 2134 },
+      { src: "/projects/butaca/gallery/feed-3.webp", alt: "Feed · 3", width: 1709, height: 2134 },
+      { src: "/projects/butaca/gallery/post.webp", alt: "Post", width: 1080, height: 1683 },
+      { src: "/projects/butaca/gallery/entrada.svg", alt: "Entrada" },
       {
-        src: "/projects/butaca/galeria/carnet-socio-frente.svg",
+        src: "/projects/butaca/gallery/carnet-socio-frente.svg",
         alt: "Carnet de socio · frente",
       },
       {
-        src: "/projects/butaca/galeria/carnet-socio-dorso.svg",
+        src: "/projects/butaca/gallery/carnet-socio-dorso.svg",
         alt: "Carnet de socio · dorso",
       },
     ],
@@ -83,7 +85,7 @@ export const proyectos = [
       },
       {
         slug: "arquitectura",
-        title: "Arquitectura & Hand-off Técnico",
+        title: "Arquitectura y Hand-off Técnico",
         items: [
           {
             label: "User Flow principal",
@@ -101,17 +103,17 @@ export const proyectos = [
         documents: [
           {
             title: "User Flow",
-            image: "/projects/butaca/userflow.svg",
+            image: "/projects/butaca/architecture/userflow.svg",
             background: "#fff8f2",
           },
           {
             title: "Sitemap",
-            image: "/projects/butaca/sitemap.svg",
+            image: "/projects/butaca/architecture/sitemap.svg",
             background: "#fff8f2",
           },
           {
             title: "Task Flow",
-            image: "/projects/butaca/taskflow.svg",
+            image: "/projects/butaca/architecture/taskflow.svg",
             background: "#fff8f2",
             wide: true,
           },
@@ -122,25 +124,25 @@ export const proyectos = [
         title: "Identidad y Sistema de Diseño",
         items: [
           {
-            label: "Concepto visual & Branding",
+            label: "Concepto visual y Branding",
             text: "El isotipo toma el arco de medio punto como metáfora estructural: conecta la arquitectura de las primeras salas de cine con las fachadas clásicas y la silueta de la butaca tradicional.",
             figures: [
               {
-                src: "/projects/butaca/imagotipo.svg",
+                src: "/projects/butaca/identity/imagotipo.svg",
                 alt: "Imagotipo de Butaca",
                 caption: "Imagotipo: símbolo y logotipo combinados.",
                 width: 103,
                 height: 87,
               },
               {
-                src: "/projects/butaca/logotipo.svg",
+                src: "/projects/butaca/identity/logotipo.svg",
                 alt: "Logotipo de Butaca",
                 caption: "Logotipo: versión tipográfica del nombre.",
                 width: 89,
                 height: 20,
               },
               {
-                src: "/projects/butaca/isologo.svg",
+                src: "/projects/butaca/identity/isologo.svg",
                 alt: "Isologo de Butaca",
                 caption:
                   "Isologo (reducción): versión compacta para tamaños chicos.",
@@ -150,7 +152,7 @@ export const proyectos = [
             ],
           },
           {
-            label: "Tokens & Paleta",
+            label: "Tokens y Paleta",
             text: "Paleta cálida y sobria inspirada en la materialidad de la sala (marrón cuero `#48250b`, blanco cálido `#fff8f2` y azul de acción `#0445af`), evitando la estética oscura genérica de los servicios OTT.",
             // Rendered as HTML swatches. `value` is any CSS color.
             palettes: [
@@ -180,7 +182,7 @@ export const proyectos = [
             text: "Se eligió Inter, una sans serif neutra y muy legible en pantalla, para que la interfaz no compita con los afiches y las carátulas. La jerarquía se resuelve con el peso más que con el tamaño: títulos en 600, cuerpo de 14px con interlineado 1.5 y detalles secundarios en 300.",
             figures: [
               {
-                src: "/projects/butaca/tipografia.png",
+                src: "/projects/butaca/identity/tipografia.webp",
                 alt: "Tipografía de Butaca",
                 caption:
                   "Escala tipográfica: títulos, subtítulos y texto de cuerpo en Inter.",
@@ -192,7 +194,7 @@ export const proyectos = [
             ],
           },
           {
-            label: "Componentes & Adaptabilidad",
+            label: "Componentes y Adaptabilidad",
             text: "Construcción bajo Atomic Design (átomos accesibles, moléculas de cards dinámicas y organismos de navegación) con layout responsivo optimizado a partir de breakpoints móviles (600px).",
           },
           {
@@ -200,7 +202,7 @@ export const proyectos = [
             text: "Íconos diseñados desde cero utilizando como referencia la corriente del Art Decó, presente en la cartelería clásica del cine.",
             figures: [
               {
-                src: "/projects/butaca/iconografia.svg",
+                src: "/projects/butaca/identity/iconografia.svg",
                 alt: "Iconografía de Butaca",
                 caption:
                   "Set de íconos en sus tres estados: inactivo, hover y activo.",
@@ -212,28 +214,28 @@ export const proyectos = [
             ],
           },
         ],
-        // Groups of the live UI kit. Images: public/projects/butaca/uikit/<name>.png
+        // Groups of the live UI kit. Images: public/projects/butaca/ui-kit/<name>.webp
         uiKit: {
           url: "https://cineclub-butaca.vercel.app/ui-kit",
           items: [
             {
               title: "MovieCard",
-              image: "/projects/butaca/uikit/movieCard.png",
+              image: "/projects/butaca/ui-kit/movieCard.webp",
               anchor: "cards",
             },
             {
               title: "Calendario",
-              image: "/projects/butaca/uikit/calendario.png",
+              image: "/projects/butaca/ui-kit/calendario.webp",
               anchor: "calendario",
             },
             {
               title: "Botones",
-              image: "/projects/butaca/uikit/botones.png",
+              image: "/projects/butaca/ui-kit/botones.webp",
               anchor: "botones",
             },
             {
               title: "Cards",
-              image: "/projects/butaca/uikit/cards.png",
+              image: "/projects/butaca/ui-kit/cards.webp",
               anchor: "cards",
             },
           ],
@@ -257,12 +259,488 @@ export const proyectos = [
       "Motion Design",
       "Video presentation",
     ],
-    image: "/barrial-hero.png",
+    image: "/projects/barrial/hero.webp",
+    oneLiner:
+      "Aplicación móvil que centraliza la oferta cultural, gastronómica y de ocio barrial en Buenos Aires mediante geolocalización, filtros contextuales y curaduría local.",
+    role: "Diseñador UX/UI (proyecto en equipo con Karen Schnaider y Augusto Lupo)",
+    stack: ["Figma", "Material Design", "FigJam"],
+    scope:
+      "UX Research integral, arquetipos de persona, user persona, mapa de empatía, entrevistas en profundidad, POV, storyboard, storytelling, definición de MVP, card sorting, dendrograma, matriz de similitud, arquitectura de información, task flow, evolución de wireframes y pantallas, pruebas de usabilidad, diseño de identidad y UI kit.",
+    description:
+      "Barrial surge a partir de una investigación sobre cómo las personas descubren y eligen actividades en la Ciudad de Buenos Aires. La oferta actual de salidas se encuentra dispersa entre redes sociales y buscadores genéricos sin criterio de cercanía real. A través de un proceso integral de diseño estratégico centrado en las personas, el proyecto traduce hallazgos cualitativos y cuantitativos en una experiencia orientada a resolver una decisión cotidiana: encontrar un plan accesible, cercano y relevante en menos de diez minutos, con datos verificados de horarios, precios y rutas directas de llegada.",
+    // Horizontal carousel (vertical on mobile). Files: public/projects/barrial/<section>/
+    gallery: [
+      {
+        src: "/projects/barrial/solution/pantalla-alta.webp",
+        alt: "Home en alta fidelidad, versión iOS y Android",
+        width: 2208,
+        height: 2504,
+      },
+      { src: "/projects/barrial/identity/moodboard.svg", alt: "Moodboard" },
+      {
+        src: "/projects/barrial/identity/grilla-logotipo.svg",
+        alt: "Construcción del isotipo sobre grilla modular",
+      },
+      { src: "/projects/barrial/identity/isotipo.svg", alt: "Isotipo" },
+      {
+        src: "/projects/barrial/solution/banners.webp",
+        alt: "Módulos de eventos destacados y promociones",
+        width: 938,
+        height: 1378,
+      },
+      {
+        src: "/projects/barrial/architecture/pantallas-alta.svg",
+        alt: "Pantallas funcionales en alta fidelidad",
+      },
+      {
+        src: "/projects/barrial/architecture/grilla.svg",
+        alt: "Grilla de 4 columnas, márgenes de 16 px y gutter de 8 px",
+      },
+    ],
+    sections: [
+      {
+        slug: "problema",
+        title: "El Problema (The Insight)",
+        items: [
+          {
+            label: "Información fragmentada y parálisis de elección",
+            text: "Los usuarios saltan entre redes sociales, mapas y chats grupales para coordinar una salida. Esta dispersión genera frustración, pérdida de tiempo y cancelación de planes por falta de claridad en costos o cupos.",
+          },
+          {
+            label: "Validación en arquetipos y user persona",
+            text: "A través de perfiles como Tito (60 años, foco en seguridad y sencillez) y la selección de Flor (30 años, barista urbana) como User Persona central, se mapearon las tensiones reales de la vida cotidiana. El mapa de empatía evidenció la carga mental tras la jornada laboral, el temor a gastar de más y el descarte de salidas por falta de información confiable.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/research/protopersona.svg",
+                alt: "Arquetipos Tito y Flor",
+                caption: "Arquetipos: Tito (60 años) y Flor (30 años).",
+                width: 1744,
+                height: 727,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/user-persona.webp",
+                alt: "User persona de Barrial",
+                caption: "User Persona central: Flor.",
+                width: 1468,
+                height: 1540,
+                maxWidth: "24rem",
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/mapa-de-empatia.svg",
+                alt: "Mapa de empatía de Flor",
+                caption: "Mapa de empatía de Flor.",
+                width: 1848,
+                height: 833,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Evidencia en entrevistas y benchmark",
+            text: "Las entrevistas a usuarios clave (Agustina, Carolina, Alejandra y Daniel) confirmaron la frustración por la dispersión entre canales. En paralelo, el análisis de plataformas como TripAdvisor, Civitatis y Google Maps demostró que ninguna combina curaduría barrial local con navegación ágil y reserva directa.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/research/entrevistas.svg",
+                alt: "Entrevistas en profundidad",
+                caption: "Entrevistas en profundidad: hallazgos.",
+                width: 1724,
+                height: 698,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/benchmark-1.svg",
+                alt: "Benchmark de plataformas, parte 1",
+                caption: "Benchmark: análisis comparativo (1 de 3).",
+                width: 1797,
+                height: 856,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/benchmark-2.webp",
+                alt: "Benchmark de plataformas, parte 2",
+                caption: "Benchmark: análisis comparativo (2 de 3).",
+                width: 3499,
+                height: 1470,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/benchmark-3.webp",
+                alt: "Benchmark de plataformas, parte 3",
+                caption: "Benchmark: análisis comparativo (3 de 3).",
+                width: 2910,
+                height: 1328,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Punto de vista (POV), storytelling y storyboard",
+            text: "Se formuló el POV centrado en Flor, ilustrando en un storyboard de seis viñetas cómo un viernes cualquiera termina en frustración al intentar coordinar planes costosos, lejanos o con reservas agotadas. Esto permitió delimitar un MVP con foco en lo imprescindible: validar que una persona pueda descubrir y definir una salida barrial en menos de diez minutos.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/research/pov-storytelling.svg",
+                alt: "POV, storytelling y storyboard",
+                caption: "POV y storyboard de seis viñetas.",
+                width: 1901,
+                height: 967,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/research/mvp.svg",
+                alt: "Definición del MVP",
+                caption: "Definición del MVP.",
+                width: 1488,
+                height: 628,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Fricciones detectadas en pruebas de usabilidad",
+            text: "En las pruebas con usuarios (U1 a U4), consultar ubicación y guardar en favoritos tomó solo un paso, mientras que los formularios extensos de registro generaron demoras de hasta siete minutos. La oportunidad radicó en reducir pasos iniciales y asegurar filtros directos.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/research/usabilidad.svg",
+                alt: "Pruebas de usabilidad",
+                caption: "Pruebas de usabilidad (U1 a U4).",
+                width: 1934,
+                height: 897,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        slug: "solucion",
+        title: "La Solución (Core Features)",
+        intro:
+          "Una interfaz optimizada para el ciclo directo: descubrir, evaluar, decidir y llegar:",
+        items: [
+          {
+            label: "Home con acceso contextual rápido",
+            text: "Barra de exploración abierta (\"¿Qué querés hacer hoy?\"), accesos directos por rubro (teatros, bares, museos, parques) y módulos dinámicos con eventos destacados del día y promociones.",
+            figureColumns: 2,
+            figures: [
+              {
+                src: "/projects/barrial/solution/pantalla-alta.webp",
+                alt: "Home de Barrial en iOS y Android",
+                caption: "Home en alta fidelidad, versión iOS y Android.",
+                width: 2208,
+                height: 2504,
+                large: true,
+                background: "#f2f4ff",
+              },
+              {
+                src: "/projects/barrial/solution/banners.webp",
+                alt: "Módulos de eventos destacados y promociones",
+                caption: "Módulos de eventos destacados y promociones.",
+                width: 938,
+                height: 1378,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Filtros por contexto de uso",
+            text: "Segmentación por presupuesto (opciones gratuitas o de bajo costo), distancia a pie, transporte público y franjas horarias.",
+          },
+          {
+            label: "Ficha de actividad centralizada",
+            text: "Vista estructurada que reúne datos críticos en una sola pantalla: precios en moneda local (ARS), horarios de apertura, accesibilidad motriz, reseñas cortas y llamada a la acción prioritaria para trazar la ruta con un toque.",
+          },
+        ],
+      },
+      {
+        slug: "arquitectura",
+        title: "Arquitectura y Hand-off Técnico",
+        items: [
+          {
+            label: "Task Flow y User Flow",
+            text: "Mapeo de la ruta crítica desde el ingreso a la aplicación y la selección de filtros contextuales hasta el trazado de ruta con el botón \"Cómo llegar\" y la asistencia presencial.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/architecture/task-flow.svg",
+                alt: "Task Flow de Barrial",
+                caption: "Task Flow: ruta crítica.",
+                width: 1838,
+                height: 264,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/user-flow.svg",
+                alt: "User Flow de Barrial",
+                caption: "User Flow.",
+                width: 3914,
+                height: 1440,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Card sorting, dendrograma y matriz de similitud",
+            text: "El ejercicio de card sorting abierto y cerrado permitió estructurar la información en tres capas claramente diferenciadas.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/architecture/card-sorting.svg",
+                alt: "Card sorting",
+                caption: "Card sorting abierto y cerrado.",
+                width: 1180,
+                height: 646,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/dendograma.svg",
+                alt: "Dendrograma",
+                caption: "Dendrograma.",
+                width: 1716,
+                height: 798,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/matriz-similitud.svg",
+                alt: "Matriz de similitud",
+                caption: "Matriz de similitud.",
+                width: 1701,
+                height: 850,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/sitemap.webp",
+                alt: "Sitemap de Barrial",
+                caption: "Sitemap resultante de la arquitectura de información.",
+                width: 2672,
+                height: 1900,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Capa de información crítica (70% a 80% de afinidad)",
+            text: "Descripción, horarios, accesibilidad, precios y reservas unificados en la ficha de actividad.",
+          },
+          {
+            label: "Capa de exploración inicial (50% a 60% de afinidad)",
+            text: "Mapa interactivo, buscador y filtros de contexto.",
+          },
+          {
+            label: "Capa de gestión personal (10% a 30% de afinidad)",
+            text: "Listas de favoritos, historial de visitas y notificaciones.",
+          },
+          {
+            label: "Evolución iterativa de wireframes y pantallas",
+            text: "Documentación del paso a paso proyectual, comenzando por bocetos analógicos a mano alzada, pasando por wireframes digitales en baja fidelidad, wireframes estructurados con patrones de diseño y finalmente pantallas funcionales en alta fidelidad.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/architecture/wireframe-baja.svg",
+                alt: "Wireframes en baja fidelidad",
+                caption: "Wireframes en baja fidelidad (bocetos a mano).",
+                width: 1839,
+                height: 703,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/wireframe-media.svg",
+                alt: "Wireframes digitales estructurados",
+                caption: "Wireframes digitales con patrones de diseño.",
+                width: 1838,
+                height: 703,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/wireframe-digital.svg",
+                alt: "Wireframes digitales con color",
+                caption: "Wireframes digitales con color.",
+                width: 1838,
+                height: 703,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/architecture/pantallas-alta.svg",
+                alt: "Pantallas en alta fidelidad",
+                caption: "Pantallas funcionales en alta fidelidad.",
+                width: 1838,
+                height: 724,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Estructura de grilla móvil",
+            text: "Sistema de 4 columnas basado en estándares de Material Design para Android, con márgenes laterales de 16 px y medianil (gutter) de 8 px para garantizar áreas táctiles precisas.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/architecture/grilla.svg",
+                alt: "Grilla móvil de 4 columnas",
+                caption: "Grilla de 4 columnas, márgenes de 16 px y gutter de 8 px.",
+                width: 1280,
+                height: 855,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        slug: "identidad",
+        title: "Identidad y Sistema de Diseño",
+        items: [
+          {
+            label: "Concepto visual y Logotipo",
+            text: "Isotipo abstracto de geometría orgánica que representa el tejido barrial y los puntos de encuentro sobre el trazado urbano. Diseñado sobre grilla modular con áreas de resguardo, radios de curvatura analizados y escalabilidad para subsedes o extensiones comunales.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/identity/moodboard.svg",
+                alt: "Moodboard de Barrial",
+                caption: "Moodboard.",
+                width: 1476,
+                height: 971,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/identity/grilla-logotipo.svg",
+                alt: "Construcción del isotipo sobre grilla",
+                caption: "Construcción del isotipo sobre grilla modular.",
+                width: 1938,
+                height: 1473,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/identity/isotipo.svg",
+                alt: "Isotipo de Barrial",
+                caption: "Isotipo.",
+                width: 1792,
+                height: 905,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+          {
+            label: "Paleta cromática",
+            text: "Esquema funcional 60-30-10 para asegurar contraste en exteriores. Verde petróleo profundo (`#225056`) como base institucional, celeste suave (`#C3E2E5`) para fondos secundarios de lectura y amarillo ocre (`#EFBB47`) reservado exclusivamente para botones principales e indicadores de acento.",
+            palettes: [
+              {
+                colors: [
+                  {
+                    name: "Primario (Verde petróleo)",
+                    role: "Base institucional (60%)",
+                    value: "#225056",
+                  },
+                  {
+                    name: "Secundario (Celeste)",
+                    role: "Fondos secundarios de lectura (30%)",
+                    value: "#C3E2E5",
+                  },
+                  {
+                    name: "Acento (Amarillo ocre)",
+                    role: "Botones principales e indicadores (10%)",
+                    value: "#EFBB47",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            label: "Tipografía y Componentes UI",
+            text: "Uso de Manrope para comunicación editorial y Roboto para la interfaz nativa en Android en escalas definidas (H1 32px Semibold hasta textos de detalle en 12px). UI kit documentado con estados de interacción (default, pressed, selected), componentes modulares, chips de filtrado y barras de navegación inferior.",
+            figureColumns: 1,
+            figures: [
+              {
+                src: "/projects/barrial/identity/tipografia.svg",
+                alt: "Tipografía de Barrial",
+                caption: "Escala tipográfica.",
+                width: 1991,
+                height: 1160,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/barrial/identity/iconografia.webp",
+                alt: "UI kit de Barrial",
+                caption: "UI kit: componentes y estados de interacción.",
+                width: 2725,
+                height: 1720,
+                large: true,
+                background: "#fff",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    // Add an `href` to make each link show up.
+    links: [
+      { label: "Prototipo Figma", href: null },
+      { label: "Presentación del pitch", href: null },
+    ],
   },
 ];
 
-export const getProyectoBySlug = (slug) =>
-  proyectos.find((p) => p.slug === slug);
+// Spanish is the source; other locales overlay their copy (objects by key,
+// arrays by index) so non-text fields (paths, sizes, colors) are shared.
+const merge = (base, over) => {
+  if (over === undefined) return base;
+  if (Array.isArray(base))
+    return base.map((item, i) => merge(item, over[i]));
+  if (base && typeof base === "object")
+    return Object.fromEntries(
+      Object.entries(base).map(([k, v]) => [k, merge(v, over[k])]),
+    );
+  return over;
+};
+
+const overlays = { en: overrides };
+const cache = new Map();
+
+// Projects in `lang`. Results are cached so references stay stable.
+export const getProyectos = (lang = "es") => {
+  if (!overlays[lang]) return proyectos;
+  if (!cache.has(lang))
+    cache.set(
+      lang,
+      proyectos.map((p) => merge(p, overlays[lang][p.slug])),
+    );
+  return cache.get(lang);
+};
+
+export const getProyectoBySlug = (slug, lang = "es") =>
+  getProyectos(lang).find((p) => p.slug === slug);
 
 // Label for an anchor id; the caller supplies the translated fixed labels.
 export const getAnchorLabel = (proyecto, id, labels) => {

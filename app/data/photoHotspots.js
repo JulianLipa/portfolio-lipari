@@ -1,4 +1,4 @@
-// Interactive spots on /public/profile/esta.png for the cursor tag, in the
+// Interactive spots on /public/profile/portrait.webp for the cursor tag, in the
 // image's own 2000×1125 space (any uniform scale of it works). First match
 // wins, so keep the smaller spots first. Each `key` needs copy in
 // translations `cursor` under `photo-<key>`.

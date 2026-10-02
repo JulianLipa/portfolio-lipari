@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import CloseIcon from "../atoms/CloseIcon";
@@ -10,6 +11,37 @@ import ZoomableImage from "./ZoomableImage";
 // fullscreen modal with zoom and pan (native <dialog>) where the whole gallery
 // can be browsed with arrows, dots or the ← → keys.
 const isVideo = (src) => /\.(mp4|webm|mov)$/i.test(src);
+
+// Raster images go through next/image (resized AVIF/WebP at the displayed
+// height); SVGs and items without known dimensions fall back to a plain <img>.
+function GalleryImage({ item }) {
+  const className = "block h-auto w-full sm:h-72 sm:w-auto sm:max-w-none";
+  if (!item.width || !item.height) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={item.src}
+        alt={item.alt}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className={className}
+      />
+    );
+  }
+  const ratio = item.width / item.height;
+  return (
+    <Image
+      src={item.src}
+      alt={item.alt}
+      width={item.width}
+      height={item.height}
+      sizes={`(min-width: 640px) ${Math.round(288 * ratio)}px, 100vw`}
+      draggable={false}
+      className={className}
+    />
+  );
+}
 
 export default function GalleryCarousel({ items }) {
   const { t } = useLanguage();
@@ -78,16 +110,16 @@ export default function GalleryCarousel({ items }) {
 
       <ul
         ref={trackRef}
-        className="no-scrollbar -mx-1 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-3"
+        className="no-scrollbar flex list-none flex-col gap-4 sm:-mx-1 sm:snap-x sm:snap-mandatory sm:flex-row sm:overflow-x-auto sm:px-1 sm:pb-3"
       >
         {items.map((item, i) => (
-          <li key={item.src} className="shrink-0 snap-start">
+          <li key={item.src} className="sm:shrink-0 sm:snap-start">
             <button
               type="button"
               onClick={() => open(i)}
               aria-haspopup="dialog"
               aria-label={t.projects.openImage(item.alt)}
-              className="block cursor-zoom-in overflow-hidden rounded-2xl border border-(--gris) focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
+              className="block w-full cursor-zoom-in overflow-hidden rounded-2xl sm:w-auto border border-(--gris) focus-ring focus-ring-inset sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
             >
               {isVideo(item.src) ? (
                 <video
@@ -98,18 +130,10 @@ export default function GalleryCarousel({ items }) {
                   muted
                   playsInline
                   preload="metadata"
-                  className="block h-56 w-auto max-w-none sm:h-72"
+                  className="block h-auto w-full sm:h-72 sm:w-auto sm:max-w-none"
                 />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="block h-56 w-auto max-w-none sm:h-72"
-                />
+                <GalleryImage item={item} />
               )}
             </button>
           </li>
@@ -141,7 +165,7 @@ export default function GalleryCarousel({ items }) {
               </button>
             </div>
           </div>
-          <div className="relative min-h-0 flex-1 bg-(--surface-muted)">
+          <div className="relative min-h-0 flex-1 overflow-hidden bg-(--surface-muted)">
             {current && isVideo(current.src) && (
               <video
                 key={current.src}
@@ -179,7 +203,7 @@ export default function GalleryCarousel({ items }) {
               ›
             </button>
           </div>
-          <div className="flex items-center justify-center gap-2 border-t border-(--gris) bg-(--surface) px-4 py-3">
+          <div className="relative z-10 flex items-center justify-center gap-2 border-t border-(--gris) bg-(--surface) px-4 py-3">
             {items.map((item, i) => (
               <button
                 key={item.src}

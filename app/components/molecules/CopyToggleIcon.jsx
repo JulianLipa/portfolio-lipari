@@ -5,7 +5,7 @@ export default function CopyToggleIcon({ copied }) {
   return (
     <span className="relative w-[15px] h-[15px] inline-block transition-transform duration-300 ease-in-out sm:group-hover:scale-105">
       <Image
-        src="/icons/copy.svg"
+        src="/icons/ui/copy.svg"
         alt=""
         aria-hidden="true"
         width={15}

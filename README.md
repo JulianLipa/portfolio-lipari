@@ -63,5 +63,5 @@ app/
   sitemap.js · robots.js · opengraph-image.js
 proxy.js            redirección por idioma
   globals.css       tokens, superficies, animaciones
-public/             imágenes, íconos, proyectos
+public/             brand/ (isologo, ícono) · icons/{tech,ui} · profile/ · projects/<slug>/{hero,gallery,research,solution,architecture,identity,ui-kit}
 ```

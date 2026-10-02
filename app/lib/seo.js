@@ -36,6 +36,12 @@ export const seo = {
       "Prototipado",
       "Motion design",
     ],
+    about: {
+      title:
+        "Sobre mí | Diseñador UX/UI y desarrollador web en Buenos Aires — Julián Lipari",
+      description:
+        "Cómo trabajo: diseño de producto, desarrollo a medida, SaaS y B2B para empresas, startups y negocios locales. Mi enfoque, mis referencias y mi universo de términos.",
+    },
     contact: {
       title:
         "Contacto | Diseñador UX/UI y desarrollador web en Buenos Aires — Julián Lipari",
@@ -56,7 +62,7 @@ export const seo = {
     },
   },
   en: {
-    title: "Julián Lipari | UX/UI Designer & Web Developer in Buenos Aires",
+    title: "Julián Lipari | UX/UI Designer and Web Developer in Buenos Aires",
     description:
       "UX/UI designer, brand designer and frontend developer in Buenos Aires. I design and build websites, digital products and brand identities focused on your business goals.",
     keywords: [
@@ -69,29 +75,35 @@ export const seo = {
       "Next.js web development",
       "freelance designer Argentina",
     ],
-    role: "UX/UI designer & web developer in Buenos Aires",
+    role: "UX/UI designer and web developer in Buenos Aires",
     services: [
       "UX/UI design",
-      "Branding & brand identity",
-      "Web design & development",
+      "Branding and brand identity",
+      "Web design and development",
       "SEO",
       "Prototyping",
       "Motion design",
     ],
+    about: {
+      title:
+        "About me | UX/UI Designer and Web Developer in Buenos Aires — Julián Lipari",
+      description:
+        "How I work: product design, custom development, SaaS and B2B for companies, startups and local businesses. My approach, my references and my universe of terms.",
+    },
     contact: {
       title:
-        "Contact | UX/UI Designer & Web Developer in Buenos Aires — Julián Lipari",
+        "Contact | UX/UI Designer and Web Developer in Buenos Aires — Julián Lipari",
       description:
         "Tell me about your project: UX/UI design, branding, websites and digital products in Buenos Aires. I'll reply with a proposal tailored to you.",
     },
     projects: {
       "cineclub-butaca": {
-        title: "Cineclub Butaca: UX/UI design, branding & web development",
+        title: "Cineclub Butaca: UX/UI design, branding and web development",
         description:
           "Case study: a hybrid platform for a film club in Buenos Aires. UX research, UX/UI design, branding, design system and Next.js frontend development.",
       },
       barrial: {
-        title: "Barrial: UX/UI, branding & motion design",
+        title: "Barrial: UX/UI, branding and motion design",
         description:
           "Case study: brand identity, UX/UI design, business pitch and motion design for Barrial, a Buenos Aires project.",
       },
@@ -149,7 +161,7 @@ export function personJsonLd(lang) {
         name: SITE_NAME,
         url: SITE_URL,
         jobTitle: s.role,
-        image: `${SITE_URL}/profile/esta.png`,
+        image: `${SITE_URL}/profile/portrait.webp`,
         email: "mailto:julianlipari1@gmail.com",
         address: {
           "@type": "PostalAddress",
