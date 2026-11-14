@@ -26,10 +26,27 @@ import SocialLinks from "../molecules/SocialLinks";
 import ProjectCard from "../molecules/ProjectCard";
 import UiKitCard from "../molecules/UiKitCard";
 import ColorPalette from "../molecules/ColorPalette";
+import Skeleton from "../atoms/Skeleton";
+import SkeletonLayout from "./SkeletonLayout";
+import {
+  AUDIENCE,
+  CHANGELOG,
+  COMPONENT_INDEX,
+  CONTRIBUTE,
+  DONE,
+  LINKS,
+  OBJECTIVE,
+  PRINCIPLES,
+  SUPPORT,
+  UI_KIT_UPDATED,
+  UI_KIT_VERSION,
+  VERSIONING,
+} from "../../data/uiKitDocs";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { BUDGETS, MIN_DESCRIPTION } from "../../lib/contact";
 
 const SECTIONS = [
+  ["documentacion", "Documentación"],
   ["colores", "Color"],
   ["tipografia", "Tipografía"],
   ["espaciado", "Espaciado, radios y sombras"],
@@ -42,7 +59,10 @@ const SECTIONS = [
   ["navegacion", "Navegación"],
   ["feedback", "Feedback y overlays"],
   ["animaciones", "Animaciones"],
+  ["carga", "Carga y skeleton"],
   ["accesibilidad", "Accesibilidad"],
+  ["componentes", "Índice de componentes"],
+  ["versiones", "Versiones"],
 ];
 
 const TOKENS = [
@@ -155,6 +175,16 @@ function Demo({ title, code, children, className = "" }) {
   );
 }
 
+// A titled block inside a documentation section.
+function Block({ title, children }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="titulo text-lg">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
 function StateLabel({ children }) {
   return (
     <span className="txt block w-full text-xs tracking-wide text-(--gris) uppercase">
@@ -249,6 +279,112 @@ export default function UiKitView() {
         </nav>
 
         <div className="flex min-w-0 flex-col gap-8">
+          {/* ───────────── DOCUMENTACIÓN ───────────── */}
+          <Section
+            id="documentacion"
+            title="Documentación"
+            intro={`Versión ${UI_KIT_VERSION} · actualizado ${UI_KIT_UPDATED}. Fuente de verdad de la interfaz del sitio: tokens, componentes, reglas de uso y de calidad.`}
+          >
+            <Block title="Objetivo">
+              <p className="txt">{OBJECTIVE}</p>
+            </Block>
+
+            <Block title="A quién sirve">
+              <dl className="txt grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
+                {AUDIENCE.map(([who, what]) => (
+                  <div key={who} className="contents">
+                    <dt className="font-semibold">{who}</dt>
+                    <dd className="text-(--gris)">{what}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Block>
+
+            <Block title="Principios de diseño">
+              <ul className="grid list-none gap-3 sm:grid-cols-2">
+                {PRINCIPLES.map(([name, text], i) => (
+                  <li
+                    key={name}
+                    className="flex gap-3 rounded-2xl border border-(--gris) p-4"
+                  >
+                    <span className="titulo text-(--gris)">{i + 1}</span>
+                    <span className="txt">
+                      <strong className="font-semibold">{name}.</strong> {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+
+            <Block title="Compatibilidad">
+              <div className="overflow-x-auto rounded-2xl border border-(--gris)">
+                <table className="txt w-full min-w-[32rem] text-left">
+                  <thead className="bg-(--surface-muted)">
+                    <tr>
+                      <th className="p-3 font-semibold">Objetivo</th>
+                      <th className="p-3 font-semibold">Alcance</th>
+                      <th className="p-3 font-semibold">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SUPPORT.map(([a, b, c]) => (
+                      <tr key={a} className="border-t border-(--gris)">
+                        <td className="p-3">{a}</td>
+                        <td className="p-3 text-(--gris)">{b}</td>
+                        <td className="p-3">{c}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Block>
+
+            <Block title="Cómo agregar un componente">
+              <ol className="txt flex list-decimal flex-col gap-1.5 pl-5">
+                {CONTRIBUTE.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </Block>
+
+            <Block title="Definición de “hecho”">
+              <ul className="txt flex flex-col gap-1.5">
+                {DONE.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span aria-hidden="true" className="text-(--success)">
+                      ✓
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Block>
+
+            <Block title="Versionado del kit">
+              <dl className="txt grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
+                {VERSIONING.map(([k, v]) => (
+                  <div key={k} className="contents">
+                    <dt className="font-semibold">{k}</dt>
+                    <dd className="text-(--gris)">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Block>
+
+            <Block title="Recursos en el repositorio">
+              <ul className="txt grid list-none gap-2 sm:grid-cols-2">
+                {LINKS.map(([label, file]) => (
+                  <li key={file} className="flex flex-wrap items-baseline gap-2">
+                    <span>{label}</span>
+                    <code className="rounded-md bg-(--surface-muted) px-2 py-0.5 text-[.85em]">
+                      {file}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          </Section>
+
           {/* ───────────── COLOR ───────────── */}
           <Section
             id="colores"
@@ -737,11 +873,11 @@ export default function UiKitView() {
               <CarouselArrows canPrev canNext />
               <CarouselArrows canPrev={false} canNext />
             </Demo>
-            <Demo title="Paginador (móvil)" code="w-4 activo · w-1.5 inactivo">
+            <Demo title="Paginador (móvil)" code="activo w-6 / h-6 · inactivo w-3 / h-3">
               <div className="flex gap-1.5" aria-hidden="true">
-                <span className="h-1 w-4 rounded-full bg-(--negro)" />
-                <span className="h-1 w-1.5 rounded-full bg-(--gris)" />
-                <span className="h-1 w-1.5 rounded-full bg-(--gris)" />
+                <span className="h-1 w-6 rounded-full bg-(--negro)" />
+                <span className="h-1 w-3 rounded-full bg-(--gris)" />
+                <span className="h-1 w-3 rounded-full bg-(--gris)" />
               </div>
               <div className="flex flex-col gap-2" aria-hidden="true">
                 <span className="h-6 w-1 rounded-full bg-(--negro)" />
@@ -889,6 +1025,38 @@ export default function UiKitView() {
             </ul>
           </Section>
 
+          {/* ───────────── CARGA Y SKELETON ───────────── */}
+          <Section
+            id="carga"
+            title="Carga y skeleton"
+            intro="Estados de carga solo con CSS: una base gris con una banda gris más oscura que la cruza. Sin JavaScript de animación; se desactiva con prefers-reduced-motion."
+          >
+            <Demo title="Bloque" code="<Skeleton className='h-4 w-2/3' />">
+              <div className="flex w-full flex-col gap-3">
+                <Skeleton className="h-8 w-2/3" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+              </div>
+            </Demo>
+            <Demo title="Imagen cargando" code=".img-skel">
+              <div className="img-skel aspect-video w-full max-w-sm rounded-2xl" />
+            </Demo>
+            <Demo
+              title="Layout universal"
+              code='<SkeletonLayout preset="page" />'
+              className="block"
+            >
+              <SkeletonLayout preset="page" />
+            </Demo>
+            <p className="txt text-(--gris)">
+              Presets: <code>home</code>, <code>project</code> y <code>page</code>.
+              Bloques disponibles: <code>title</code>, <code>text:n</code>,{" "}
+              <code>image</code>, <code>chips</code>, <code>cards:n</code> y{" "}
+              <code>tags</code>. Las imágenes usan <code>.img-skel</code> hasta
+              que cargan (<code>lib/skel.js</code>).
+            </p>
+          </Section>
+
           {/* ───────────── ACCESIBILIDAD ───────────── */}
           <Section
             id="accesibilidad"
@@ -928,6 +1096,67 @@ export default function UiKitView() {
                 usa <code>--negro</code>.
               </li>
             </ul>
+          </Section>
+
+          {/* ───────────── ÍNDICE DE COMPONENTES ───────────── */}
+          <Section
+            id="componentes"
+            title="Índice de componentes"
+            intro="Vista rápida de todos los componentes del sitio, su propósito y su nota de accesibilidad. El detalle de props está en COMPONENTS.md."
+          >
+            <div className="overflow-x-auto rounded-2xl border border-(--gris)">
+              <table className="txt w-full min-w-[40rem] text-left">
+                <thead className="bg-(--surface-muted)">
+                  <tr>
+                    <th className="p-3 font-semibold">Componente</th>
+                    <th className="p-3 font-semibold">Nivel</th>
+                    <th className="p-3 font-semibold">Para qué</th>
+                    <th className="p-3 font-semibold">Accesibilidad / notas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPONENT_INDEX.map(([name, level, purpose, a11y]) => (
+                    <tr key={name} className="border-t border-(--gris) align-top">
+                      <td className="p-3 font-semibold">{name}</td>
+                      <td className="p-3 text-(--gris)">{level}</td>
+                      <td className="p-3">{purpose}</td>
+                      <td className="p-3 text-(--gris)">{a11y}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+
+          {/* ───────────── VERSIONES ───────────── */}
+          <Section
+            id="versiones"
+            title="Versiones"
+            intro="Historial del sistema de diseño. El historial completo del proyecto está en CHANGELOG.md."
+          >
+            <ol className="flex list-none flex-col gap-4">
+              {CHANGELOG.map(({ version, date, notes }) => (
+                <li
+                  key={version}
+                  className="flex flex-col gap-2 rounded-2xl border border-(--gris) p-4"
+                >
+                  <div className="flex items-baseline gap-3">
+                    <span className="titulo text-xl">v{version}</span>
+                    <span className="txt text-(--gris)">{date}</span>
+                  </div>
+                  <ul className="txt flex flex-col gap-1">
+                    {notes.map((n) => (
+                      <li key={n} className="flex gap-2">
+                        <span aria-hidden="true" className="text-(--gris)">
+                          •
+                        </span>
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
           </Section>
         </div>
       </div>
