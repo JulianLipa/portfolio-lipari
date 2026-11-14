@@ -16,6 +16,8 @@ export const proyectos = [
     title: "Cineclub Butaca",
     tags: ["UX/UI", "Branding", "Website Developing", "SEO", "Prototipado"],
     image: "/projects/butaca/hero.webp",
+    imageAlt:
+      "Mano sosteniendo una entrada impresa del Cineclub Butaca para una función de cine, frente a un grupo de personas en una noche en Buenos Aires",
     oneLiner:
       "Plataforma híbrida (digital + presencial) que transforma el consumo individual en streaming en un espacio de debate, curaduría humana y encuentro comunitario en CABA.",
     role: "Lead Product Designer and Frontend Developer",
@@ -26,22 +28,22 @@ export const proyectos = [
       "Butaca nace como respuesta a la transformación del consumo cinematográfico contemporáneo, donde el streaming individualizado desplazó la experiencia colectiva de la sala. El proyecto propone un cineclub moderno que no compite con las plataformas, sino que toma las herramientas del ecosistema digital para reactivar la curaduría comunitaria, el archivo de debates y el encuentro presencial en el circuito independiente de CABA.",
     // Horizontal carousel, all images at the same height. Files: public/projects/butaca/gallery/
     gallery: [
-      { src: "/projects/butaca/gallery/mockups.webp", alt: "Mockups", width: 1024, height: 768 },
-      { src: "/projects/butaca/gallery/home.mp4", alt: "Home" },
-      { src: "/projects/butaca/gallery/movie.mp4", alt: "Movie" },
-      { src: "/projects/butaca/gallery/feed.webp", alt: "Feed", width: 2575, height: 5292 },
-      { src: "/projects/butaca/gallery/feed-1.webp", alt: "Feed · 1", width: 1709, height: 2136 },
-      { src: "/projects/butaca/gallery/feed-2.webp", alt: "Feed · 2", width: 1709, height: 2134 },
-      { src: "/projects/butaca/gallery/feed-3.webp", alt: "Feed · 3", width: 1709, height: 2134 },
-      { src: "/projects/butaca/gallery/post.webp", alt: "Post", width: 1080, height: 1683 },
-      { src: "/projects/butaca/gallery/entrada.svg", alt: "Entrada" },
+      { src: "/projects/butaca/gallery/mockups.webp", alt: "Mockups de la plataforma Cineclub Butaca en una laptop y un celular, con una escena de película en pantalla", width: 1024, height: 768 },
+      { src: "/projects/butaca/gallery/home.mp4", alt: "Grabación de la pantalla de inicio de Cineclub Butaca" },
+      { src: "/projects/butaca/gallery/movie.mp4", alt: "Grabación de la ficha de una película en Cineclub Butaca" },
+      { src: "/projects/butaca/gallery/feed.webp", alt: "Perfil de Instagram de Butaca, comunidad cinéfila, con la grilla de publicaciones de la marca", width: 2575, height: 5292 },
+      { src: "/projects/butaca/gallery/feed-1.webp", alt: "Pieza gráfica de Butaca para redes con jóvenes dentro de un auto y el lema «Vamo' a butaquear»", width: 1709, height: 2136 },
+      { src: "/projects/butaca/gallery/feed-2.webp", alt: "Pieza gráfica de Butaca para redes con una entrada de cine en la mano y el texto «Sí, somos»", width: 1709, height: 2134 },
+      { src: "/projects/butaca/gallery/feed-3.webp", alt: "Pieza gráfica de Butaca para redes con un grupo de personas conversando y el texto «Copa + Butaca»", width: 1709, height: 2134 },
+      { src: "/projects/butaca/gallery/post.webp", alt: "Publicación de Instagram de Butaca con la programación semanal y el afiche de la película Carrie (1976)", width: 1080, height: 1683 },
+      { src: "/projects/butaca/gallery/entrada.svg", alt: "Diseño de la entrada de cine de Cineclub Butaca" },
       {
         src: "/projects/butaca/gallery/carnet-socio-frente.svg",
-        alt: "Carnet de socio · frente",
+        alt: "Carnet de socio de Cineclub Butaca, frente",
       },
       {
         src: "/projects/butaca/gallery/carnet-socio-dorso.svg",
-        alt: "Carnet de socio · dorso",
+        alt: "Carnet de socio de Cineclub Butaca, dorso",
       },
     ],
     sections: [
@@ -103,16 +105,19 @@ export const proyectos = [
         documents: [
           {
             title: "User Flow",
+            alt: "Diagrama del user flow principal de Cineclub Butaca: descubrimiento de ciclo, reserva de entrada, asistencia y debate, y consulta del archivo",
             image: "/projects/butaca/architecture/userflow.svg",
             background: "#fff8f2",
           },
           {
             title: "Sitemap",
+            alt: "Mapa del sitio de Cineclub Butaca con sus cinco secciones: Home, Funciones, Comunidad, Archivo histórico y Perfil",
             image: "/projects/butaca/architecture/sitemap.svg",
             background: "#fff8f2",
           },
           {
             title: "Task Flow",
+            alt: "Task flow de Cineclub Butaca: pasos para reservar una entrada como socio",
             image: "/projects/butaca/architecture/taskflow.svg",
             background: "#fff8f2",
             wide: true,
@@ -220,21 +225,25 @@ export const proyectos = [
           items: [
             {
               title: "MovieCard",
+              alt: "Componente MovieCard del UI kit de Cineclub Butaca: tarjeta de película con fecha, sala, ciclo y botones para comprar entradas",
               image: "/projects/butaca/ui-kit/movieCard.webp",
               anchor: "cards",
             },
             {
               title: "Calendario",
+              alt: "Componente de calendario del UI kit de Cineclub Butaca con las funciones de septiembre y octubre",
               image: "/projects/butaca/ui-kit/calendario.webp",
               anchor: "calendario",
             },
             {
               title: "Botones",
+              alt: "Botones del UI kit de Cineclub Butaca: acción principal, secundaria, enlaces e indicadores de reseñas",
               image: "/projects/butaca/ui-kit/botones.webp",
               anchor: "botones",
             },
             {
               title: "Cards",
+              alt: "Tarjetas de película del UI kit de Cineclub Butaca en estado normal y seleccionado",
               image: "/projects/butaca/ui-kit/cards.webp",
               anchor: "cards",
             },
@@ -244,9 +253,9 @@ export const proyectos = [
     ],
     // Add an `href` to make each link show up.
     links: [
-      { label: "Ver demo en vivo en Vercel", href: null },
+      { label: "Ver demo en vivo en Vercel", href: "https://cineclub-butaca.vercel.app/" },
       { label: "Prototipo Figma", href: null },
-      { label: "Repositorio GitHub", href: null },
+      { label: "Repositorio GitHub", href: "https://github.com/JulianLipa/cineclub-butaca" },
     ],
   },
   {
@@ -260,6 +269,8 @@ export const proyectos = [
       "Video presentation",
     ],
     image: "/projects/barrial/hero.webp",
+    imageAlt:
+      "Celular apoyado sobre una superficie de hormigón mostrando la pantalla de inicio de Barrial, la app para descubrir planes culturales y gastronómicos en Buenos Aires",
     oneLiner:
       "Aplicación móvil que centraliza la oferta cultural, gastronómica y de ocio barrial en Buenos Aires mediante geolocalización, filtros contextuales y curaduría local.",
     role: "Diseñador UX/UI (proyecto en equipo con Karen Schnaider y Augusto Lupo)",
@@ -276,12 +287,12 @@ export const proyectos = [
         width: 2208,
         height: 2504,
       },
-      { src: "/projects/barrial/identity/moodboard.svg", alt: "Moodboard" },
+      { src: "/projects/barrial/identity/moodboard.svg", alt: "Moodboard de la identidad visual de Barrial con referencias, colores y texturas" },
       {
         src: "/projects/barrial/identity/grilla-logotipo.svg",
         alt: "Construcción del isotipo sobre grilla modular",
       },
-      { src: "/projects/barrial/identity/isotipo.svg", alt: "Isotipo" },
+      { src: "/projects/barrial/identity/isotipo.svg", alt: "Isotipo de Barrial: símbolo de geometría orgánica que representa el tejido barrial" },
       {
         src: "/projects/barrial/solution/banners.webp",
         alt: "Módulos de eventos destacados y promociones",
@@ -504,7 +515,7 @@ export const proyectos = [
             figures: [
               {
                 src: "/projects/barrial/architecture/card-sorting.svg",
-                alt: "Card sorting",
+                alt: "Resultados del card sorting abierto y cerrado de Barrial",
                 caption: "Card sorting abierto y cerrado.",
                 width: 1180,
                 height: 646,
@@ -513,7 +524,7 @@ export const proyectos = [
               },
               {
                 src: "/projects/barrial/architecture/dendograma.svg",
-                alt: "Dendrograma",
+                alt: "Dendrograma de agrupación de contenidos de Barrial",
                 caption: "Dendrograma.",
                 width: 1716,
                 height: 798,
@@ -522,7 +533,7 @@ export const proyectos = [
               },
               {
                 src: "/projects/barrial/architecture/matriz-similitud.svg",
-                alt: "Matriz de similitud",
+                alt: "Matriz de similitud entre tarjetas del card sorting de Barrial",
                 caption: "Matriz de similitud.",
                 width: 1701,
                 height: 850,

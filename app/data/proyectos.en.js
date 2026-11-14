@@ -4,6 +4,8 @@
 // array the same length and order as its Spanish counterpart.
 const en = {
   "cineclub-butaca": {
+    imageAlt:
+      "A hand holding a printed Cineclub Butaca movie ticket in front of a group of people on a night out in Buenos Aires",
     oneLiner:
       "A hybrid (digital + in-person) platform that turns solitary streaming into a space for debate, human curation and community gatherings in Buenos Aires.",
     scope:
@@ -11,17 +13,17 @@ const en = {
     description:
       "Butaca was born in response to the transformation of film consumption, where individual streaming displaced the collective experience of the movie theater. The project proposes a modern film club that does not compete with the platforms but borrows the tools of the digital ecosystem to revive community curation, the archive of debates and in-person gatherings in Buenos Aires' independent circuit.",
     gallery: [
-      { alt: "Mockups" },
-      { alt: "Home" },
-      { alt: "Movie" },
-      { alt: "Feed" },
-      { alt: "Feed · 1" },
-      { alt: "Feed · 2" },
-      { alt: "Feed · 3" },
-      { alt: "Post" },
-      { alt: "Ticket" },
-      { alt: "Membership card · front" },
-      { alt: "Membership card · back" },
+      { alt: "Mockups of the Cineclub Butaca platform on a laptop and a phone, with a movie scene on screen" },
+      { alt: "Screen recording of the Cineclub Butaca home screen" },
+      { alt: "Screen recording of a movie page on Cineclub Butaca" },
+      { alt: "Butaca's Instagram profile, a film-lover community, with the brand's post grid" },
+      { alt: "Butaca social media graphic with young people inside a car and the slogan «Vamo' a butaquear»" },
+      { alt: "Butaca social media graphic with a movie ticket in a hand and the text «Sí, somos»" },
+      { alt: "Butaca social media graphic with a group of people chatting and the text «Copa + Butaca»" },
+      { alt: "Butaca Instagram post with the weekly schedule and the poster for the film Carrie (1976)" },
+      { alt: "Design of the Cineclub Butaca movie ticket" },
+      { alt: "Cineclub Butaca membership card, front" },
+      { alt: "Cineclub Butaca membership card, back" },
     ],
     sections: [
       {
@@ -76,9 +78,9 @@ const en = {
           },
         ],
         documents: [
-          { title: "User Flow" },
-          { title: "Sitemap" },
-          { title: "Task Flow" },
+          { title: "User Flow", alt: "Cineclub Butaca main user flow diagram: cycle discovery, ticket booking, attendance and debate, and archive lookup" },
+          { title: "Sitemap", alt: "Cineclub Butaca sitemap with its five sections: Home, Screenings, Community, Historical archive and Profile" },
+          { title: "Task Flow", alt: "Cineclub Butaca task flow: steps to book a ticket as a member" },
         ],
       },
       {
@@ -143,10 +145,10 @@ const en = {
         ],
         uiKit: {
           items: [
-            { title: "MovieCard" },
-            { title: "Calendar" },
-            { title: "Buttons" },
-            { title: "Cards" },
+            { title: "MovieCard", alt: "MovieCard component from the Cineclub Butaca UI kit: a movie card with date, venue, cycle and buttons to buy tickets" },
+            { title: "Calendar", alt: "Calendar component from the Cineclub Butaca UI kit showing September and October screenings" },
+            { title: "Buttons", alt: "Cineclub Butaca UI kit buttons: primary and secondary actions, links and review indicators" },
+            { title: "Cards", alt: "Movie cards from the Cineclub Butaca UI kit in default and selected states" },
           ],
         },
       },
@@ -159,6 +161,8 @@ const en = {
   },
 
   barrial: {
+    imageAlt:
+      "A phone resting on a concrete surface showing the Barrial home screen, the app for discovering cultural and food plans in Buenos Aires",
     oneLiner:
       "A mobile app that brings together neighborhood culture, food and leisure options in Buenos Aires through geolocation, contextual filters and local curation.",
     role: "UX/UI Designer (team project with Karen Schnaider and Augusto Lupo)",
@@ -168,9 +172,9 @@ const en = {
       "Barrial grew out of research into how people discover and choose activities in Buenos Aires. Today's outing options are scattered across social networks and generic search engines with no real sense of proximity. Through a comprehensive people-centered strategic design process, the project turns qualitative and quantitative findings into an experience built to solve an everyday decision: finding an affordable, nearby and relevant plan in under ten minutes, with verified opening hours, prices and direct routes to get there.",
     gallery: [
       { alt: "High-fidelity home, iOS and Android version" },
-      { alt: "Moodboard" },
+      { alt: "Moodboard of Barrial's visual identity with references, colors and textures" },
       { alt: "Isotype construction on a modular grid" },
-      { alt: "Isotype" },
+      { alt: "Barrial isotype: an organic-geometry symbol that represents the neighborhood fabric" },
       { alt: "Featured event and promotion modules" },
       { alt: "Functional screens in high fidelity" },
       { alt: "4-column grid, 16 px margins and 8 px gutter" },
@@ -300,15 +304,15 @@ const en = {
             text: "The open and closed card sorting exercise made it possible to structure the information in three clearly differentiated layers.",
             figures: [
               {
-                alt: "Card sorting",
+                alt: "Open and closed card sorting results for Barrial",
                 caption: "Open and closed card sorting.",
               },
               {
-                alt: "Dendrogram",
+                alt: "Dendrogram grouping Barrial's content",
                 caption: "Dendrogram.",
               },
               {
-                alt: "Similarity matrix",
+                alt: "Similarity matrix between Barrial card sorting cards",
                 caption: "Similarity matrix.",
               },
               {
