@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import IntroPanel from "./IntroPanel";
 import CursorTag from "../atoms/CursorTag";
+import TapFeedback from "../atoms/TapFeedback";
 import { getProyectoBySlug } from "../../data/proyectos";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { splitLocale } from "../../i18n/config";
@@ -31,6 +32,7 @@ export default function AppShell({ children }) {
       <main>
         {children}
         <CursorTag />
+        <TapFeedback />
       </main>
     );
 
@@ -45,6 +47,7 @@ export default function AppShell({ children }) {
       </div>
       {children}
       <CursorTag />
+      <TapFeedback />
     </main>
   );
 }

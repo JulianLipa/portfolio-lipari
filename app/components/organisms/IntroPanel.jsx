@@ -1,7 +1,7 @@
 "use client";
 
 import RollText from "../atoms/RollText";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { skel } from "../../lib/skel";
 import Image from "next/image";
 import Link from "next/link";
 import { seo } from "../../lib/seo";
@@ -20,29 +20,8 @@ export default function IntroPanel({
   project = null,
 }) {
   const { t, lang, localize } = useLanguage();
-  // The project page owns the <h1> when the panel sits beside it.
-  const NameTag = compact ? "p" : "h1";
-
-  const scrollRef = useRef(null);
-  const [canScrollUp, setCanScrollUp] = useState(false);
-  const [canScrollDown, setCanScrollDown] = useState(false);
-
-  const updateScrollState = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanScrollUp(el.scrollTop > 1);
-    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
-  }, []);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    updateScrollState();
-    const observer = new ResizeObserver(updateScrollState);
-    observer.observe(el);
-    Array.from(el.children).forEach((child) => observer.observe(child));
-    return () => observer.disconnect();
-  }, [updateScrollState]);
+  // Every page owns its single <h1>; the panel's name is just a label.
+  const NameTag = "p";
 
   return (
     <section
@@ -52,20 +31,22 @@ export default function IntroPanel({
     >
       <div className="relative flex-1 min-h-0">
         <div
-          ref={scrollRef}
-          onScroll={updateScrollState}
           className="flex flex-col h-full overflow-y-auto scroll-thin"
         >
-          <Link
-            href={localize("/")}
-            className="flex flex-row gap-3 sm:gap-4 sm:gap-2 mb-4 w-fit rounded-lg focus-ring"
-          >
-            <Image src="/brand/isologo.svg" alt="" width={30} height={30} priority />
+          <div className="flex flex-row gap-3 sm:gap-4 sm:gap-2 mb-4 w-fit rounded-lg focus-ring">
+            <Image
+              src="/brand/isologo.svg"
+              alt={t.intro.logoAlt}
+              width={30}
+              height={30}
+              priority
+              className="h-[30px] w-[30px] shrink-0"
+            />
 
-            <NameTag className="titulo font-black text-4xl leading-[1.2] text-(--azul)">
+            <NameTag className="titulo font-black sm:text-4xl text-3xl leading-[1.2] text-(--azul)">
               {t.intro.name}
             </NameTag>
-          </Link>
+          </div>
 
           {(compact || contact) && (
             <Link
@@ -86,20 +67,35 @@ export default function IntroPanel({
               <Collapse open={!contact}>
                 <div
                   data-cursor="photo"
-                  className="relative w-full aspect-square"
+                  className="relative w-full shrink-0 aspect-[3/2] sm:aspect-square"
                 >
                   <Image
                     src="/profile/portrait.webp"
-                    alt={t.intro.name}
+                    alt={t.intro.photoAlt}
                     fill
-                    sizes="1000px"
-                    quality={90}
-                    className="rounded-2xl object-cover"
+                    priority
+                    sizes="(min-width: 640px) 28vw, 100vw"
+                    quality={85}
+                    className="img-skel rounded-2xl object-cover"
+                    {...skel}
                   />
                 </div>
               </Collapse>
             </div>
           </Collapse>
+
+          {/* Mobile only (the hero holds it on desktop): who I am + link to the About page. */}
+          {!compact && !contact && (
+            <div className="flex flex-col gap-3 pt-4 pb-6 sm:hidden">
+              <p className="txt">{t.intro.bio}</p>
+              <Link
+                href={localize("/sobre-mi")}
+                className="btn-brand roll-host txt w-fit px-4 py-2 focus-ring"
+              >
+                <RollText text={t.intro.aboutMore} />
+              </Link>
+            </div>
+          )}
 
           <Collapse open={compact && !!project}>
             <div className="pt-6 flex flex-col gap-3">
@@ -112,19 +108,6 @@ export default function IntroPanel({
             </div>
           </Collapse>
         </div>
-
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-x-0 top-0 h-10 backdrop-blur-sm bg-gradient-to-b from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_bottom,black,transparent)] ${
-            canScrollUp ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 backdrop-blur-sm bg-gradient-to-t from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_top,black,transparent)] ${
-            canScrollDown ? "opacity-100" : "opacity-0"
-          }`}
-        />
       </div>
 
       <footer className="mt-4 hidden shrink-0 flex-col gap-4 sm:flex">

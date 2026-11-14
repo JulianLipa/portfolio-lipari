@@ -49,8 +49,6 @@ export default function ProjectsCarousel() {
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeTags, setActiveTags] = useState([]);
-  const [canScrollChipsLeft, setCanScrollChipsLeft] = useState(false);
-  const [canScrollChipsRight, setCanScrollChipsRight] = useState(false);
   const [isChipsDragging, setIsChipsDragging] = useState(false);
 
   const tags = useMemo(
@@ -90,19 +88,6 @@ export default function ProjectsCarousel() {
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
     setActiveProjectIndex(nearestChildIndex(el));
   };
-
-  const updateChipsScrollState = () => {
-    const el = chipsRef.current;
-    if (!el) return;
-    setCanScrollChipsLeft(el.scrollLeft > 0);
-    setCanScrollChipsRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-  };
-
-  useEffect(() => {
-    updateChipsScrollState();
-    window.addEventListener("resize", updateChipsScrollState);
-    return () => window.removeEventListener("resize", updateChipsScrollState);
-  }, [tags]);
 
   useEffect(() => {
     updateScrollState();
@@ -150,7 +135,6 @@ export default function ProjectsCarousel() {
     }
 
     el.scrollLeft = state.startScrollLeft - dx;
-    updateChipsScrollState();
   };
 
   const endChipsDrag = () => {
@@ -180,7 +164,7 @@ export default function ProjectsCarousel() {
         <TransitionText
           as="h2"
           id="proyectos-heading"
-          className="titulo text-3xl"
+          className="titulo text-[1.625rem] leading-[1.15] sm:text-3xl"
           text={t.projects.heading}
           charDelay={30}
         />
@@ -200,7 +184,6 @@ export default function ProjectsCarousel() {
       <div className="relative mb-4 shrink-0">
         <div
           ref={chipsRef}
-          onScroll={updateChipsScrollState}
           onPointerDown={handleChipsPointerDown}
           onPointerMove={handleChipsPointerMove}
           onPointerUp={endChipsDrag}
@@ -238,26 +221,14 @@ export default function ProjectsCarousel() {
             );
           })}
         </div>
-
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-y-0 left-0 w-10 backdrop-blur-sm bg-gradient-to-r from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_right,black,transparent)] ${
-            canScrollChipsLeft ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-y-0 right-0 w-10 backdrop-blur-sm bg-gradient-to-l from-[color-mix(in_srgb,var(--surface)_80%,transparent)] to-transparent transition-opacity duration-300 ease-out [mask-image:linear-gradient(to_left,black,transparent)] ${
-            canScrollChipsRight ? "opacity-100" : "opacity-0"
-          }`}
-        />
       </div>
 
-      <div className="flex gap-3 flex-1 min-h-0">
+      <div className="relative flex flex-1 min-h-0 sm:gap-3">
+        {/* Mobile pager: sits in the card's right padding (2rem), so the cards keep 100% width. */}
         <div
           role="tablist"
           aria-label={t.projects.carouselAriaLabel}
-          className="flex sm:hidden flex-col justify-center items-center gap-2 shrink-0"
+          className="absolute inset-y-0 -right-8 flex w-8 flex-col items-center justify-center gap-2 sm:hidden"
         >
           {filteredProyectos.map((p, i) => (
             <button
