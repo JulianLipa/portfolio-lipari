@@ -1,6 +1,7 @@
 "use client";
 
 import ArrowUpRightIcon from "../atoms/ArrowUpRightIcon";
+import { skel } from "../../lib/skel";
 import RollText from "../atoms/RollText";
 import { BOARD_URL } from "../../lib/pinterest";
 import { useLanguage } from "../../i18n/LanguageContext";
@@ -20,7 +21,7 @@ export default function PinterestPanel({ pins = [] }) {
     >
       {/* The scroller sits inside the card's padding (see "Scrollbars" in STYLES.md). */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
-        <h2 className="titulo shrink-0 text-3xl">{p.title}</h2>
+        <h2 className="titulo shrink-0 text-[1.625rem] leading-[1.15] sm:text-3xl">{p.title}</h2>
 
         {pins.length > 0 && (
           <ul className="columns-2 gap-3 sm:columns-3 lg:columns-4">
@@ -36,10 +37,11 @@ export default function PinterestPanel({ pins = [] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={pin.src}
-                    alt={alt(pin.title)}
+                    alt={p.pinAlt(alt(pin.title))}
                     loading="lazy"
                     decoding="async"
-                    className="block h-auto w-full"
+                    className="img-skel block h-auto min-h-32 w-full"
+                    {...skel}
                   />
                   <span className="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-black/50 text-white opacity-0 transition-opacity duration-300 group-focus-visible:opacity-100 sm:flex sm:group-hover:opacity-100">
                     <span className="txt whitespace-nowrap text-sm">

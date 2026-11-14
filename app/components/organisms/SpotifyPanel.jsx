@@ -45,7 +45,7 @@ export default function SpotifyPanel() {
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
         <div className="flex shrink-0 items-start justify-between gap-4">
           <div>
-            <h2 className="titulo text-3xl">{s.title}</h2>
+            <h2 className="titulo text-[1.625rem] leading-[1.15] sm:text-3xl">{s.title}</h2>
             <p className="txt mt-2 text-(--gris)">{s.lead}</p>
           </div>
           <div className="hidden sm:block">

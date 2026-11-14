@@ -112,6 +112,8 @@ export default function ConceptMap() {
         key={id}
         type="button"
         aria-pressed={selected}
+        // The mouse tag (CursorTag) shows the term's blurb while hovering.
+        data-cursor-tip={wide ? (u.blurbs[id] ?? u.nodes[id]?.[1]) : undefined}
         onPointerDown={onDown(id)}
         onPointerMove={onMove(id)}
         onPointerUp={onUp(id)}
@@ -147,7 +149,7 @@ export default function ConceptMap() {
       {/* The scroller sits inside the card's padding (see "Scrollbars" in STYLES.md). */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
         <div className="shrink-0">
-          <h2 className="titulo text-3xl">{u.title}</h2>
+          <h2 className="titulo text-[1.625rem] leading-[1.15] sm:text-3xl">{u.title}</h2>
           <p className="txt mt-2 text-(--gris)">{u.lead}</p>
         </div>
 
