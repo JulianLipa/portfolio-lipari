@@ -25,7 +25,7 @@ export default function LanguageSwitcher() {
         </span>
         <span aria-hidden="true">/</span>
         <span className={`${langClass} ${lang === "en" ? active : inactive}`}>
-          <RollText text="EN" charDelay={30} />
+          <RollText text="EN" charDelay={18} />
         </span>
       </button>
     </Tooltip>

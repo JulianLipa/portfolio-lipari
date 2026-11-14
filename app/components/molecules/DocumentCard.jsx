@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { skel } from "../../lib/skel";
 import Image from "next/image";
 import { useLanguage } from "../../i18n/LanguageContext";
 import CloseIcon from "../atoms/CloseIcon";
@@ -10,7 +11,7 @@ import ZoomableImage from "./ZoomableImage";
 // in a fullscreen modal with zoom and pan (native <dialog>: focus trap, Esc and
 // top-layer stacking for free). The SVG stays sharp at any zoom.
 // The thumbnail fits the frame height; `background` fills the rest of the frame.
-export default function DocumentCard({ title, image, background = "#fff" }) {
+export default function DocumentCard({ title, image, alt, background = "#fff" }) {
   const { t } = useLanguage();
   const dialogRef = useRef(null);
   // Set when the modal opens so the zoomable viewer only mounts once needed.
@@ -42,10 +43,11 @@ export default function DocumentCard({ title, image, background = "#fff" }) {
         >
           <Image
             src={image}
-            alt=""
+            alt={alt ?? title}
             fill
             sizes="(min-width: 640px) 40vw, 100vw"
-            className="object-contain"
+            className="img-skel object-contain"
+            {...skel}
             unoptimized
           />
         </div>
@@ -84,7 +86,7 @@ export default function DocumentCard({ title, image, background = "#fff" }) {
             className="min-h-0 flex-1"
             style={{ backgroundColor: background }}
           >
-            {opened && <ZoomableImage src={image} alt={title} />}
+            {opened && <ZoomableImage src={image} alt={alt ?? title} />}
           </div>
         </div>
       </dialog>

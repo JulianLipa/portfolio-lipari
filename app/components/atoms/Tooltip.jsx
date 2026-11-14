@@ -1,30 +1,23 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 // Hover hints are rendered by <CursorTag> (the blue pill that follows the
 // mouse): this wrapper just exposes `label` through `data-cursor-tip`.
-// For keyboard focus (and touch, where there is no hover) it shows the same
-// blue pill anchored under the control.
+// For keyboard focus it shows the same blue pill anchored under the control.
+// Touch devices never show it (no pop-ups when tapping).
+
 export default function Tooltip({ label, children, className = "" }) {
   const [visible, setVisible] = useState(false);
-  const [canHover, setCanHover] = useState(false);
   const [coords, setCoords] = useState({ top: 0, left: 0 });
   const triggerRef = useRef(null);
   const tooltipId = useId();
 
-  useEffect(() => {
-    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setCanHover(query.matches);
-    const handleChange = (e) => setCanHover(e.matches);
-    query.addEventListener("change", handleChange);
-    return () => query.removeEventListener("change", handleChange);
-  }, []);
-
   const show = (e) => {
     const keyboard = e.target.matches?.(":focus-visible");
-    if (canHover && !keyboard) return;
+    // Mouse: the CursorTag handles it. Touch: nothing. Only keyboard focus here.
+    if (!keyboard) return;
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

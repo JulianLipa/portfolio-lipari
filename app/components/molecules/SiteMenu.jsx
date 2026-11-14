@@ -22,6 +22,12 @@ export default function SiteMenu() {
   const { path } = splitLocale(usePathname());
   const { enabled, setEnabled } = useCursorTagSetting();
   const [open, setOpen] = useState(false);
+  // Navigating to another page closes the menu.
+  const [lastPath, setLastPath] = useState(path);
+  if (path !== lastPath) {
+    setLastPath(path);
+    setOpen(false);
+  }
   // Turning the label off is delayed so it can say goodbye first.
   const [leaving, setLeaving] = useState(false);
   const leaveTimer = useRef(null);

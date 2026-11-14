@@ -112,10 +112,10 @@ export default function TechStack({ icons = defaultIcons }) {
                   <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white shadow-[0_2px_20px_rgba(0,0,0,0.2)]">
                     <Image
                       src={`/icons/tech/${ICON_FILES[icon] ?? `${icon}.svg`}`}
-                      alt=""
-                      aria-hidden="true"
+                      alt={t.techIconAlt(label)}
                       width={40}
                       height={40}
+                      loading="eager"
                       className={
                         FULL_BLEED.has(icon)
                           ? `h-full w-full object-cover ${icon === "adobe" ? "scale-[1.08]" : ""}`

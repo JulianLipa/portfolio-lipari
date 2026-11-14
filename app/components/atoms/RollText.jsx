@@ -3,7 +3,7 @@
 // (button, link, card) so hover anywhere on it triggers the roll.
 import { splitGraphemes } from "../../lib/graphemes";
 
-export default function RollText({ text, charDelay = 30, className = "" }) {
+export default function RollText({ text, charDelay = 18, className = "" }) {
   const words = text.split(" ");
   let index = 0;
 
@@ -20,7 +20,7 @@ export default function RollText({ text, charDelay = 30, className = "" }) {
                   <span key={ci} className="roll-char">
                     <span
                       className="roll-char-inner"
-                      style={{ transitionDelay: `${delay}ms` }}
+                      style={{ "--roll-delay": `${delay}ms` }}
                       data-char={char}
                     >
                       {char}

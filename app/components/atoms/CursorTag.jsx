@@ -250,17 +250,30 @@ export default function CursorTag() {
     >
       <div
         key={pop}
-        className="cursor-tag txt whitespace-nowrap rounded-lg bg-[#0445af] px-3 py-1.5 text-sm font-semibold text-white shadow-lg"
+        className={`cursor-tag txt rounded-lg ${
+          text.length > 40 ? "w-max max-w-[19rem] whitespace-normal" : "whitespace-nowrap"
+        } bg-[#0445af] px-3 py-1.5 text-sm font-semibold text-white shadow-lg`}
       >
-        {splitGraphemes(text).map((char, i) => (
-          <span
-            key={i}
-            className="animate-char-sweep inline-block"
-            style={{ animationDelay: `${i * 12}ms` }}
-          >
-            {char === " " ? " " : char}
-          </span>
-        ))}
+        {(() => {
+          // Words stay whole when long text wraps; chars animate one by one.
+          let i = 0;
+          return text.split(" ").map((word, w) => (
+            <span key={w}>
+              {w > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {splitGraphemes(word).map((char) => (
+                  <span
+                    key={i}
+                    className="animate-char-sweep inline-block"
+                    style={{ animationDelay: `${i++ * 12}ms` }}
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
+            </span>
+          ));
+        })()}
       </div>
     </div>
   );

@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { skel } from "../../lib/skel";
 import Link from "next/link";
 import TransitionText from "../atoms/TransitionText";
 import { useLanguage } from "../../i18n/LanguageContext";
 
-export default function ProjectCard({ slug, title, tags, image }) {
+export default function ProjectCard({ slug, title, tags, image, imageAlt }) {
   const { t, localize } = useLanguage();
   const displayTags = tags.map((tag) => t.tags[tag] ?? tag);
 
@@ -19,10 +20,11 @@ export default function ProjectCard({ slug, title, tags, image }) {
         <div className="relative w-full aspect-video overflow-hidden bg-(--surface-muted)">
           <Image
             src={image}
-            alt={t.projects.imageAlt(title)}
+            alt={imageAlt ?? t.projects.imageAlt(title)}
             fill
             sizes="(min-width: 640px) 30vw, 100vw"
-            className="object-cover"
+            className="img-skel object-cover"
+            {...skel}
           />
         </div>
 

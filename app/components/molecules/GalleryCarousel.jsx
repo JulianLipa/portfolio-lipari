@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { skel, skelVideo } from "../../lib/skel";
 import { useRef, useState } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import CloseIcon from "../atoms/CloseIcon";
@@ -25,7 +26,8 @@ function GalleryImage({ item }) {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className={className}
+        className={`img-skel ${className}`}
+        {...skel}
       />
     );
   }
@@ -38,7 +40,8 @@ function GalleryImage({ item }) {
       height={item.height}
       sizes={`(min-width: 640px) ${Math.round(288 * ratio)}px, 100vw`}
       draggable={false}
-      className={className}
+      className={`img-skel ${className}`}
+      {...skel}
     />
   );
 }
@@ -71,11 +74,21 @@ export default function GalleryCarousel({ items }) {
     e.preventDefault();
   };
   const scrollBy = (dir) => {
+    // One image per click: scroll to the next (or previous) item whose left
+    // edge is not already aligned with the visible edge of the track.
     const track = trackRef.current;
-    track?.scrollBy({
-      left: dir * track.clientWidth * 0.8,
-      behavior: "smooth",
-    });
+    if (!track) return;
+    const edge = track.getBoundingClientRect().left;
+    const offsets = [...track.children].map(
+      (li) => li.getBoundingClientRect().left - edge,
+    );
+    const TOL = 8;
+    const delta =
+      dir > 0
+        ? offsets.find((o) => o > TOL)
+        : [...offsets].reverse().find((o) => o < -TOL);
+    if (delta === undefined) return;
+    track.scrollBy({ left: delta, behavior: "smooth" });
   };
 
   const arrowClass =
@@ -130,7 +143,8 @@ export default function GalleryCarousel({ items }) {
                   muted
                   playsInline
                   preload="metadata"
-                  className="block h-auto w-full sm:h-72 sm:w-auto sm:max-w-none"
+                  className="img-skel block h-auto w-full sm:h-72 sm:w-auto sm:max-w-none"
+                  {...skelVideo}
                 />
               ) : (
                 <GalleryImage item={item} />
@@ -214,7 +228,7 @@ export default function GalleryCarousel({ items }) {
                 className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full focus-ring"
               >
                 <span
-                  className={`h-2.5 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-(--negro)" : "w-2.5 bg-(--gris)"}`}
+                  className={`h-1 rounded-full transition-all duration-300 ${i === index ? "w-6 bg-(--negro)" : "w-3 bg-(--gris)"}`}
                 />
               </button>
             ))}

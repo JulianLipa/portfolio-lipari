@@ -1,13 +1,14 @@
 "use client";
 
 import RollText from "../atoms/RollText";
+import { skel } from "../../lib/skel";
 import { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 // A UI kit component group: preview, title and a "UI Kit" chip. Opens the
 // matching section of the live UI kit in a new tab.
-export default function UiKitCard({ title, image, href }) {
+export default function UiKitCard({ title, image, href, alt }) {
   const { t } = useLanguage();
   const [failed, setFailed] = useState(false);
 
@@ -23,10 +24,11 @@ export default function UiKitCard({ title, image, href }) {
         {!failed && (
           <Image
             src={image}
-            alt=""
+            alt={alt ?? t.projects.uiKitImageAlt(title)}
             fill
             sizes="(min-width: 640px) 25vw, 100vw"
-            className="object-cover"
+            className="img-skel object-cover"
+            {...skel}
             onError={() => setFailed(true)}
           />
         )}

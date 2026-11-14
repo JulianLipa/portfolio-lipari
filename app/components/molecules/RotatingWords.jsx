@@ -26,17 +26,26 @@ export default function RotatingWords({
   const [offset, setOffset] = useState(0);
   const [height, setHeight] = useState(0);
   const itemRefs = useRef([]);
+  const textRefs = useRef([]);
 
   const measure = () => {
     const current = itemRefs.current[index];
     if (!current) return;
     setOffset(current.offsetTop);
-    setHeight(current.offsetHeight);
+    // Always as tall as the tallest word, so the title (and the panel around
+    // it) never changes height while the words rotate.
+    setHeight(Math.max(...textRefs.current.map((el) => el?.offsetHeight ?? 0)));
   };
 
   useLayoutEffect(() => {
     measure();
   }, [index, words]);
+
+  // Web fonts change line widths: measure again once they are in.
+  useEffect(() => {
+    document.fonts?.ready.then(measure);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     window.addEventListener("resize", measure);
@@ -92,10 +101,9 @@ export default function RotatingWords({
           aria-hidden="true"
           className="block overflow-hidden align-bottom"
           style={{
-            height: height || undefined,
-            transition: animate
-              ? `height ${TRANSITION_MS}ms ease-in-out`
-              : "none",
+            // Before the first measure (server HTML / first paint) show just the
+            // first word's line; without a height every word would be visible.
+            height: height || "1.2em",
           }}
         >
           <span
@@ -108,14 +116,25 @@ export default function RotatingWords({
             }}
           >
             {items.map((word, i) => (
+              // Every word gets a slot as tall as the tallest one, so the next
+              // word starts exactly where the window ends and never peeks in
+              // under a shorter (one-line) word.
               <span
                 key={i}
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
-                className="leading-[1.2em] break-words"
+                className="block shrink-0 overflow-hidden"
+                style={{ height: height || undefined }}
               >
-                {word}
+                <span
+                  ref={(el) => {
+                    textRefs.current[i] = el;
+                  }}
+                  className="block leading-[1.2em] break-words"
+                >
+                  {word}
+                </span>
               </span>
             ))}
           </span>
