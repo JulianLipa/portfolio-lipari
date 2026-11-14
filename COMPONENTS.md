@@ -4,7 +4,7 @@ Catálogo de los componentes de `app/components` (Atomic Design). Para tokens,
 superficies, animaciones y reglas de estilo ver [STYLES.md](STYLES.md). Todos
 los textos vienen de `useLanguage()` (`app/i18n/translations.js`, es/en).
 
-El catálogo vivo y navegable está en la ruta `/es/ui-kit`.
+El catálogo vivo y navegable está en la ruta `/ui-kit`.
 
 Convenciones: `sm:` = desde 640px (mobile-first); hover solo en `sm+`; todo
 control interactivo lleva `.focus-ring`.
@@ -15,6 +15,8 @@ control interactivo lleva `.focus-ring`.
 | --- | --- | --- |
 | `Tooltip` | `label`, `className` | Envuelve un control y expone `label` en `data-cursor-tip`: el hint en hover lo dibuja `CursorTag` (mismo estilo azul que sigue al mouse). Con foco de teclado (`:focus-visible`) o en táctil muestra la misma pastilla anclada bajo el control. |
 | `CursorTag` | — | Pastilla `#0445af` que sigue al mouse (lerp). Muestra los `data-cursor-tip` de los `Tooltip` (prioridad) y mensajes cortos por zona (`data-cursor="hero|tagline|cta|about|footer|projects|card|intro|form|photo"`, textos en `translations.cursor`, con emojis a veces). La foto tiene hotspots (`data/photoHotspots.js`: mate, laptop, monitor, gorra, buzo) y un easter egg de 5 clics. La primera vez por sesión muestra un aviso de cómo desactivarla. En el fondo del hero mezcla frases según la hora local (`lib/cursorTime.js`). Otros componentes pueden hacerlo hablar con `window.dispatchEvent(new CustomEvent("cursortag:say", { detail: { key } }))` (`key` = grupo de `translations.cursor`; lo usan `EmailCopy` → `copied` y el switch de Ajustes → `farewell`). Sobre el switch de Ajustes dice "No, por favor 🥺" y se despide antes de apagarse. Solo con mouse; se apaga desde Ajustes. Ver `prefs/CursorTagContext`. |
+| `JsonLd` | `data` | Renderiza un bloque `<script type="application/ld+json">` (componente de servidor) escapando `<`. Lo usan el layout y cada página con su structured data (`lib/seo.js`). |
+| `Skeleton` | `className` | Un bloque placeholder (`.skeleton`, pulso de opacidad; sin animación con `prefers-reduced-motion`). Se dimensiona con Tailwind (`h-4 w-2/3`). |
 | `MateCounter` | — | "Mates hoy: N 🧉" en el footer del hero: parte de un número verosímil según la hora y suma uno cada 1–2 min con la página visible; se guarda por día en `localStorage`. |
 | `MenuIcon` | `open` | SVG 16px de tres barras que se pliegan en una X (las de arriba y abajo giran ±45°, la del medio se achica) al pasar `open`. |
 | `Magnetic` | `strength` (.3), `max` (6 px), `className` | Envuelve un control y lo atrae unos píxeles hacia el mouse mientras está en hover; al hacer clic se "hunde" (`scale .94`). Solo mouse, la transformación va en un span interno para que la zona de hover no se mueva. Sin animación con `prefers-reduced-motion`. |
@@ -44,6 +46,7 @@ control interactivo lleva `.focus-ring`.
 | `ZoomableImage` | `src`, `alt` | Imagen con zoom y pan **dentro de su propia caja**, sin hacer zoom al layout (`touch-action: none`): pinch, arrastre, rueda, doble toque (ajuste ↔ 3×) y botones +, − y "1:1". Parte ajustada a la caja, zoom máximo 8× y los bordes nunca dejan huecos. |
 | `ColorPalette` | `palettes` | Paleta como swatches en HTML (sin imágenes): por grupo (`title`), una grilla 2/3 columnas con muestra de color, nombre, rol y valor CSS. Se declara en `section.palettes` de `data/proyectos.js`. |
 | `UiKitCard` | `title`, `image`, `href` | Grupo de componentes del UI Kit en vivo: preview 4:3 (`object-cover`, con fondo neutro si la imagen falta), título y chip "UI Kit". Abre la sección del UI Kit en una pestaña nueva. Se declara en `section.uiKit` de `data/proyectos.js` (`url` + `items[{ title, image, anchor }]`); debajo va el botón "Ver UI Kit completo". |
+| `ProjectCta` | — | Cierre de cada proyecto: título, texto y botón "Contame tu proyecto" a `/contacto`. Va antes de `OtherProjects`. |
 | `OtherProjects` | `currentSlug` | Título "Otros proyectos" + fila de `ProjectCardItem` con los demás proyectos (columna en móvil, fila con snap desde `sm`). |
 | `ProjectNav` | `project` | Navegación lateral del proyecto: un link por sección (`getAnchors`), scroll suave y resaltado del ítem activo (scroll-spy; el clic tiene prioridad 1 s). Activo `--negro`, resto `--gris`. |
 | `CarouselArrows` | `onPrev`, `onNext`, `canPrev`, `canNext`, `prevLabel`, `nextLabel` | Par de `IconButton` con chevrons; "siguiente" siempre resaltado. |
@@ -60,13 +63,18 @@ control interactivo lleva `.focus-ring`.
 | `AppShell` | `children` | Marco persistente en `layout.js`: `<main>` con padding 2rem; desde `sm`, grilla `1fr / 2fr` con el `IntroPanel` a la izquierda (sticky) y la página a la derecha. Deriva el proyecto activo de la URL. |
 | `IntroPanel` | `compact`, `contact`, `project`, `backHref` | Aside `.panel`: isologo, nombre, foto y bio. "Trabajemos juntos" es un `Link` a `/contacto`. Con `contact` (página de contacto) colapsa solo la foto y mantiene botones y bio; con `compact` (páginas de proyecto) colapsa foto y bio con `Collapse` y muestra título del proyecto + `ProjectNav`; el footer suma "Volver a proyectos" y los switchers. Scroll interno con bordes difuminados. |
 | `MobileHeader` | `center`, `onHome`, `homeHref`, `homeVisible` | Header móvil (`sm:hidden`): botón de inicio a la izquierda, `center` centrado de forma absoluta en la pantalla y switchers a la derecha. |
-| `SlideCarousel` | `slides`, `names`, `desktopClassName`, `homeHref`, `className` | Carrusel horizontal con snap en móvil + paginador (puntos `w-4` activo / `w-1.5` inactivo) en el `MobileHeader`; desde `sm` apila las slides según `desktopClassName`. `slides = [{ key, node, className, id }]`. |
+| `SlideCarousel` | `slides`, `names`, `desktopClassName`, `homeHref`, `className` | Carrusel horizontal con snap en móvil + paginador (largo estándar: seleccionado `w-6`/`h-6`, no seleccionado `w-3`/`h-3`; grosor `h-1`/`w-1`) en el `MobileHeader`; desde `sm` apila las slides según `desktopClassName`. `slides = [{ key, node, className, id }]`. |
 | `HomeCarousel` | — | Home: `SlideCarousel` con `HeroPanel`, `ProjectsCarousel` e `IntroPanel` (este último solo en móvil). |
 | `HeroPanel` | — | `.panel` con `TechStack`, frase con `RotatingWords`, `EmailCopy` y pie con ubicación y disponibilidad. |
 | `ProjectsCarousel` | — | `.panel` "Proyectos": `FilterChip`s por tag (arrastrables), `CarouselArrows` y la lista de `ProjectCardItem` (horizontal en desktop, vertical con snap en móvil, puntos verticales). |
 | `ContactView` | — | Página `/contacto`: `SlideCarousel` de una sola slide (sin paginador) con el formulario: nombre y apellido, mail, descripción (mín. 80 / máx. 2000, contador `n/80`: número rojo → todo verde al llegar) y presupuesto (chips: 300, 500, 1K, 2.5K, +5K U$D). `noValidate` + validación propia con `validateContact`: al fallar, el label del campo vibra y se pone rojo 3 s sin alterar el layout. Envía por `POST /api/contact`; al éxito, confeti + mensaje verde con tick. Campo honeypot oculto. |
 | `UiKitView` | — | Página `/ui-kit`: catálogo completo (color, tipografía, espaciado, superficies, botones, chips, formularios, cards, íconos, navegación, feedback, animaciones, accesibilidad). Usa los componentes reales. `AppShell` no renderiza el `IntroPanel` en esta ruta. |
 | `ProjectView` | `slug` | Página de proyecto: una slide por sección (`overview` + `sections` + "Otros proyectos" solo móvil). En desktop, panel único (`.panel-sm`) con todas las secciones y, debajo, un `.panel` aparte con `OtherProjects`. Soporta texto con `` `código` `` inline. |
+| `SkeletonLayout` | `preset` (`home`\|`project`\|`page`), `panels` | Layout universal de carga: cada panel es un `.panel` armado con bloques por nombre (`title`, `text:n`, `image`, `chips`, `cards:n`, `tags`). Sin hooks ni i18n, así que sirve para cualquier `loading.js`: ya está en `[lang]/loading.js` (home), `proyectos/[slug]/loading.js`, `sobre-mi` y `contacto`. Para otro elemento: `<SkeletonLayout panels={[["title","text:2"]]} />`. |
+| `AboutView` | `pins` | Página Sobre mí: enfoque, dos formas de trabajar, proceso, datos rápidos, preguntas frecuentes (mismo texto que el `FAQPage`), mapa de términos, Pinterest y Spotify. Un único `h1`. |
+| `ConceptMap` | — | Mapa conceptual de términos (`data/universo.js`): hover/foco/tap resalta conexiones, cada término es arrastrable, su descripción sale en el cartel del mouse (`data-cursor-tip`) y bajo el mapa. En mobile es un canvas vertical con scroll. |
+| `PinterestPanel` | `pins` | Masonry de los pines del tablero (RSS, `lib/pinterest.js`); cada imagen enlaza a su pin y lleva `alt` descriptivo. |
+| `SpotifyPanel` | — | Carrusel horizontal de reproductores de artistas (`data/artistas.js`), con flechas en desktop. |
 
 ## Contextos y datos
 
@@ -83,7 +91,7 @@ control interactivo lleva `.focus-ring`.
 - `/` — redirige (`proxy.js`) a `/es` o `/en`.
 - `/[lang]` — `HomeCarousel`.
 - `/[lang]/contacto` — `ContactView`.
-- `/[lang]/ui-kit` — `UiKitView` (documentación del sistema de diseño, sin `IntroPanel`).
+- `/ui-kit` (reescrito a `/es/ui-kit` por `proxy.js`) — `UiKitView` (documentación del sistema de diseño, sin `IntroPanel`).
 - `POST /api/contact` — `app/api/contact/route.js`: envía el mail con Resend. Ver "API de contacto" más abajo.
 - `/[lang]/proyectos/[slug]` — `ProjectView`. `app/template.js` anima la entrada del contenido en cada navegación.
 

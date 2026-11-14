@@ -1,67 +1,121 @@
 # Portfolio · Julián Lipari
 
-Portfolio de diseño y desarrollo de productos digitales. Next.js (App Router),
-React y Tailwind CSS v4; textos en español e inglés y tema claro/oscuro.
+Portfolio bilingüe (es/en) de diseño UX/UI y desarrollo web. Presenta casos de
+estudio, un perfil profesional (Sobre mí), un formulario de contacto y un
+**sistema de diseño documentado** en `/ui-kit`.
 
-> Esta versión de Next.js tiene cambios respecto a lo habitual: ver `AGENTS.md`
-> y `node_modules/next/dist/docs/` antes de tocar APIs o convenciones.
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-149eca)](https://react.dev)
+[![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com)
 
-## Desarrollo
+> **Atención:** esta versión de Next.js difiere de lo habitual. Antes de tocar
+> APIs o convenciones, leer `AGENTS.md` y `node_modules/next/dist/docs/`.
+
+## Objetivo
+
+1. **Comunicar** el trabajo y la forma de trabajar de Julián a dos públicos:
+   equipos/empresas (B2B, SaaS) y emprendimientos/negocios locales.
+2. **Convertir** visitas en consultas (formulario de contacto, mail).
+3. **Ser encontrable** por buscadores y por motores de IA (SEO + GEO).
+4. Funcionar como **pieza de portfolio en sí misma**: rendimiento, accesibilidad
+   y un sistema de diseño coherente y documentado.
+
+## Stack
+
+| Capa | Tecnología |
+| --- | --- |
+| Framework | Next.js 16 (App Router, SSG con `generateStaticParams`, `proxy.js`) |
+| UI | React 19 · Tailwind CSS v4 · tokens CSS propios |
+| Tipografías | Stack Sans Headline (títulos, `next/font/google`) · 42dot Sans (texto, local) |
+| Contenido | Archivos de datos (`app/data`) + traducciones (`app/i18n`) |
+| Email | Resend (`/api/contact`) |
+| Hosting | Vercel (recomendado) |
+
+## Inicio rápido
+
+Requisitos: Node ≥ 20 (probado en 24) y npm.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # build de producción
+cp .env.example .env     # completar RESEND_API_KEY
+npm run dev              # http://localhost:3000
 ```
+
+| Script | Para qué |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción (valida que todas las páginas se generen) |
+| `npm start` | Sirve el build |
+| `npm run lint` | ESLint (`eslint-config-next`) |
 
 ## Variables de entorno
 
-Crear `.env` (ignorado por git):
+Ver [`.env.example`](.env.example). Resumen:
 
-```
-RESEND_API_KEY=re_xxxxxxxx
-# URL pública del sitio (canonical, sitemap, JSON-LD)
-NEXT_PUBLIC_SITE_URL=https://tudominio.com
-# opcional, requiere dominio verificado en Resend
-CONTACT_FROM="Portfolio <hola@tudominio.com>"
-```
-
-El formulario de contacto envía a `julianlipari1@gmail.com` mediante
-[Resend](https://resend.com). Sin dominio verificado, Resend solo entrega al
-mail dueño de la cuenta.
+| Variable | Requerida | Uso |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Sí (contacto) | Envío del formulario |
+| `NEXT_PUBLIC_SITE_URL` | Recomendada | Dominio público (canonical, sitemap, JSON-LD). Por defecto `https://www.julianlipari.com` |
+| `CONTACT_FROM` | No | Remitente del mail (requiere dominio verificado en Resend) |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | No | Verificación de propiedad en buscadores |
 
 ## Rutas
 
 | Ruta | Qué es |
 | --- | --- |
-| `/` | Redirige a `/es` o `/en` según cookie / idioma del navegador |
-| `/es`, `/en` | Home: hero, proyectos e introducción |
-| `/[lang]/proyectos/[slug]` | Detalle de proyecto |
+| `/` | Redirige a `/es` o `/en` (cookie → `Accept-Language` → `es`) |
+| `/[lang]` | Home: hero y proyectos (+ introducción en mobile) |
+| `/[lang]/sobre-mi` | Enfoque, mapa de términos, referencias (Pinterest), música (Spotify), datos y FAQ |
+| `/[lang]/proyectos/[slug]` | Caso de estudio |
 | `/[lang]/contacto` | Formulario de contacto |
-| `/[lang]/ui-kit` | UI kit: sistema de diseño completo (`noindex`) |
-| `/sitemap.xml`, `/robots.txt` | Generados en `app/sitemap.js` y `app/robots.js` |
+| `/ui-kit` | **UI kit y documentación del sistema de diseño** (`noindex`; sin prefijo de idioma, ver `proxy.js`) |
+| `/sitemap.xml` · `/robots.txt` · `/llms.txt` · `/llms-full.txt` · `/manifest.webmanifest` | Generados desde los datos del sitio |
 | `POST /api/contact` | Envío del formulario (validación, CORS, rate limit, honeypot) |
-
-## Documentación
-
-- [STYLES.md](STYLES.md) — tokens, tipografía, superficies, formularios, botones, animaciones.
-- [SEO.md](SEO.md) — estrategia SEO, i18n por URL, metadatos y pendientes.
-- [COMPONENTS.md](COMPONENTS.md) — catálogo de componentes, utilidades compartidas y API de contacto.
-- `/ui-kit` — versión navegable y con ejemplos vivos de todo lo anterior.
 
 ## Estructura
 
 ```
 app/
-  [lang]/           todas las páginas, bajo /es y /en (layout raíz incluido)
-  api/contact/      endpoint del formulario
-  components/       atoms · molecules · organisms (Atomic Design)
-  data/             proyectos
-  i18n/             traducciones es/en
-  lib/contact.js    validación compartida front/back
-  theme/            contexto de tema
-  sitemap.js · robots.js · opengraph-image.js
-proxy.js            redirección por idioma
-  globals.css       tokens, superficies, animaciones
-public/             brand/ (isologo, ícono) · icons/{tech,ui} · profile/ · projects/<slug>/{hero,gallery,research,solution,architecture,identity,ui-kit}
+  [lang]/            páginas bajo /es y /en (layout raíz, loading, opengraph-image)
+  api/contact/       endpoint del formulario
+  components/        atoms · molecules · organisms (Atomic Design)
+  data/              proyectos (es + overlay en), universo de términos, artistas
+  i18n/              config de idiomas y traducciones es/en
+  lib/               seo, llms, contact, pinterest, skel, ogCard…
+  prefs/ · theme/    contextos (cartel del mouse, tema)
+  globals.css        tokens, superficies, animaciones, skeleton
+proxy.js             redirección por idioma
+public/              brand · icons/{tech,ui} · profile · projects/<slug>/…
+docs/                documentación (ver abajo)
 ```
+
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice y mapa de la documentación |
+| [docs/architecture.md](docs/architecture.md) | Arquitectura, renderizado, flujo de datos, estado |
+| [docs/design-system.md](docs/design-system.md) | Objetivo, principios y gobernanza del sistema de diseño |
+| [STYLES.md](STYLES.md) | Tokens, tipografía, superficies, scrollbars, animaciones |
+| [COMPONENTS.md](COMPONENTS.md) | Catálogo de componentes y su API |
+| [docs/i18n.md](docs/i18n.md) | Cómo se traduce y se agrega contenido |
+| [docs/accessibility.md](docs/accessibility.md) | Política de accesibilidad y de textos alternativos |
+| [docs/performance.md](docs/performance.md) | Presupuesto de rendimiento y pipeline de imágenes |
+| [docs/content-guide.md](docs/content-guide.md) | Cómo agregar un proyecto o una imagen |
+| [SEO.md](SEO.md) | Auditoría y estrategia SEO + GEO |
+| [docs/deployment.md](docs/deployment.md) | Despliegue y checklist de publicación |
+| [docs/adr/](docs/adr/) | Decisiones de arquitectura (ADR) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Flujo de trabajo y definición de "hecho" |
+| [CHANGELOG.md](CHANGELOG.md) | Historial de cambios |
+
+La versión **navegable y con ejemplos vivos** de todo lo anterior es **`/ui-kit`**.
+
+## Calidad
+
+Antes de integrar un cambio: `npm run lint`, `npm run build` y la revisión de la
+[definición de "hecho"](CONTRIBUTING.md#definición-de-hecho).
+
+## Licencia y autoría
+
+Código y contenido © Julián Lipari. Todos los derechos reservados salvo acuerdo
+escrito. Las marcas, logos y proyectos de terceros pertenecen a sus titulares.

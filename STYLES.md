@@ -29,7 +29,7 @@ script inline en `layout.js` (`data-theme` en `<html>`).
 - `.titulo` — Stack Sans Headline (Google Fonts). Títulos y nombre.
 - `.txt` — 42dot Sans (local, `--font-42dot-sans`). Todo el texto corrido.
 
-Todo el sistema, con ejemplos vivos, está en la ruta `/es/ui-kit`.
+Todo el sistema, con ejemplos vivos, está en la ruta `/ui-kit`.
 
 Escala usada: `text-4xl` (h1 / nombre), `text-2xl` (h2 de sección), `text-xl`
 (h3 de card, bajada del proyecto), `text-sm` (chips), `text-[.85em]` (tags).
@@ -86,13 +86,17 @@ No existen botones o links-botón con `underline`. Toda acción es una píldora 
 
 `.btn-brand`: píldora azul (`--azul`) con texto blanco. En hover (solo con mouse) aparece con fade un degradé animado rojo → naranja de la marca (`#ff0000` / `#ff6e00`, los del isologo) que sigue fluyendo; con `prefers-reduced-motion` solo hace el fade. Agregar padding y `focus-ring` en el componente (`btn-brand roll-host txt px-4 py-2 focus-ring`). Uso: "Conocé más sobre mí" en `HeroPanel`.
 
+## Paginadores
+
+Todos los paginadores (slides móvil, lista de proyectos, modal de la galería) comparten medidas: grosor `h-1` (horizontal) / `w-1` (vertical); largo **seleccionado `w-6` / `h-6`** (`bg-(--negro)`), **no seleccionado `w-3` / `h-3`** (`bg-(--gris)`). Transición `transition-all duration-300`.
+
 ## Scrollbars
 
 Solo hay dos tipos; no escribir estilos de scrollbar a mano en los componentes.
 
 | Clase | Uso |
 | --- | --- |
-| `.scroll-thin` | Región con scroll vertical visible: barra fina en `--gris`. La caja se extiende 1rem hacia el padding del contenedor (`margin-right: -1rem; padding-right: 1rem`, sin cambiar el layout neto) y reserva el gutter (`scrollbar-gutter: stable`), así la barra queda en ese padding y nunca se superpone al contenido ni mueve nada al aparecer. El contenedor necesita al menos 1rem de padding a la derecha (los paneles tienen 2rem). |
+| `.scroll-thin` | Región con scroll vertical visible: barra en `--gris` de `--indicator` (6px) de grosor, con aire arriba y abajo para no pegarse a las esquinas redondeadas. La caja se extiende 1rem hacia el padding del contenedor (`margin-right: -1rem; padding-right: 1rem`, sin cambiar el layout neto) y reserva el gutter (`scrollbar-gutter: stable`), así la barra queda en ese padding y nunca se superpone al contenido ni mueve nada al aparecer. El contenedor necesita al menos 1rem de padding a la derecha (los paneles tienen 2rem). |
 | `.no-scrollbar` | Scrollea pero sin barra visible: carruseles, filas de chips, listas horizontales. |
 
 ### Regla: la barra vive dentro de la card, sin tocar el contenido
