@@ -20,11 +20,13 @@ export function LanguageProvider({ initialLang, children }) {
   const toggleLang = () => {
     const next = lang === "es" ? "en" : "es";
     const { path } = splitLocale(window.location.pathname);
-    window.history.replaceState(
-      null,
-      "",
-      `${localizePath(next, path)}${window.location.search}${window.location.hash}`,
-    );
+    // The UI kit has no language prefix (/ui-kit): keep its address as is.
+    if (!path.startsWith("/ui-kit"))
+      window.history.replaceState(
+        null,
+        "",
+        `${localizePath(next, path)}${window.location.search}${window.location.hash}`,
+      );
     setLang(next);
   };
 

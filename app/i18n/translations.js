@@ -5,6 +5,9 @@ export const translations = {
       bio: "Diseñador UX/UI y developer frontend, Licenciado en Diseño por la Universidad Maimónides. Llevo tu idea de la research al deploy: flujos claros, design system prolijo y código que sale a producción. Obsesivo con el detalle, pragmático con los tiempos.",
       ariaLabel: "Presentación",
       workTogether: "Contame tu proyecto",
+      viewProjects: "Mirá mis proyectos",
+      photoAlt: "Julián Lipari, diseñador UX/UI y desarrollador web, sentado en su escritorio de trabajo con una laptop, un monitor con código y un mate, vestido con gorra y buzo gris",
+      logoAlt: "Isologo de Julián Lipari: bloques azules con un cuadrado de degradé rojo y naranja",
       aboutMe: "Sobre mí",
       aboutMore: "Conocé más sobre mí",
       languageLabel: "Idioma",
@@ -34,6 +37,7 @@ export const translations = {
       fallback: "Ver mi tablero en Pinterest",
       cta: "Ver el tablero completo en Pinterest",
       viewPin: "Ver publicación",
+      pinAlt: (title) => title ? `Referencia de diseño guardada en Pinterest: ${title}` : "Referencia de diseño guardada en Pinterest",
     },
     contact: {
       heading: "Contame tu proyecto",
@@ -58,6 +62,7 @@ export const translations = {
       pinterest: ["Mis referencias", "Inspiración 📌"],
       tagline: ["Diseño y código", "Del research al deploy", "Holaaa"],
       cta: ["Empecemos por el brief", "Escribime ✉️"],
+      "see-projects": ["Hay mucho para ver", "Empezá por acá 👀"],
       about: ["Un poco de contexto", "Quién soy 🙋"],
       footer: ["Buenos Aires 🇦🇷", "Disponible para proyectos"],
       projects: ["Casos de estudio", "Mis Trabajos 👍", "Clientes felices 🙋🏻‍♂️"],
@@ -103,186 +108,209 @@ export const translations = {
       ],
     },
     about: {
-      "ariaLabel": "Sobre mí",
-      "slideNames": [
-        "Enfoque",
-        "Universo",
-        "Inspiración",
-        "Música"
-      ],
-      "title": "Diseño y código, de la idea al deploy",
-      "lead": [
+      ariaLabel: "Sobre mí",
+      slideNames: ["Enfoque", "Universo", "Inspiración", "Música"],
+      title: "Diseño y código, de la idea a la solución",
+      lead: [
         "Soy Julián, diseñador UX/UI y developer frontend en Buenos Aires. Me interesa el punto donde un problema de negocio se vuelve una interfaz clara, y esa interfaz se vuelve un producto que funciona.",
-        "Trabajo con dos tipos de proyectos: productos para equipos y empresas, y desarrollos a medida para quienes arrancan o hacen crecer su negocio."
+        "Trabajo con dos tipos de proyectos: productos para equipos y empresas, y desarrollos a medida para quienes arrancan o hacen crecer su negocio.",
       ],
-      "pathsTitle": "Dos formas de trabajar juntos",
-      "paths": [
+      pathsTitle: "Dos formas de trabajar juntos",
+      paths: [
         {
-          "title": "Equipos y empresas",
-          "text": "Producto B2B, SaaS y herramientas internas: research, design system y frontend listo para producción, integrado a tu equipo y a tu forma de trabajar.",
-          "tags": [
-            "B2B",
-            "SaaS",
-            "Design system",
-            "Frontend"
-          ]
+          title: "Equipos y empresas",
+          text: "Producto B2B, SaaS y herramientas internas: research, design system y frontend listo para producción, integrado a tu equipo y a tu forma de trabajar.",
+          tags: ["B2B", "SaaS", "Design system", "Frontend"],
         },
         {
-          "title": "Emprendimientos y negocios locales",
-          "text": "De la idea al deploy: marca, sitio web o app a medida, construida desde cero, con alcance claro y entregas cortas para ver avances todas las semanas.",
-          "tags": [
-            "Startups",
-            "Apps a medida",
-            "Webs",
-            "Branding"
-          ]
-        }
+          title: "Emprendimientos y negocios locales",
+          text: "De la idea al deploy: marca, sitio web o app a medida, construida desde cero, con alcance claro y entregas cortas para ver avances todas las semanas.",
+          tags: ["Startups", "Apps a medida", "Webs", "Branding"],
+        },
       ],
-      "processTitle": "Cómo trabajo",
-      "process": [
+      factsTitle: "Datos rápidos",
+      facts: [
+        ["Nombre", "Julián Lipari"],
+        ["Rol", "Diseñador UX/UI y desarrollador frontend"],
+        ["Ubicación", "Buenos Aires, Argentina"],
+        ["Formación", "Licenciado en Diseño, Universidad Maimónides"],
+        ["Idiomas", "Español e inglés"],
+        ["Modalidad", "Remoto o híbrido en CABA"],
+        ["Servicios", "UX/UI, branding, diseño y desarrollo web, SEO, prototipado, motion design"],
+        ["Contacto", "julianlipari1@gmail.com"],
+      ],
+      faqTitle: "Preguntas frecuentes",
+      faq: [
+        {
+          q: "¿Quién es Julián Lipari?",
+          a: "Julián Lipari es diseñador UX/UI y desarrollador frontend en Buenos Aires, Argentina. Es Licenciado en Diseño por la Universidad Maimónides y lleva los proyectos desde la investigación hasta el deploy.",
+        },
+        {
+          q: "¿Qué servicios ofrece?",
+          a: "Diseño UX/UI, branding e identidad de marca, diseño y desarrollo web, SEO, prototipado y motion design, además de desarrollo a medida: sitios, aplicaciones, MVPs y productos SaaS.",
+        },
+        {
+          q: "¿Con qué tipo de clientes trabaja?",
+          a: "Con equipos y empresas (producto B2B, SaaS, design systems y frontend) y con emprendimientos y negocios locales que necesitan una marca, un sitio web o una aplicación a medida.",
+        },
+        {
+          q: "¿Dónde trabaja y en qué idiomas?",
+          a: "Trabaja desde Buenos Aires, de forma remota o híbrida en CABA, y atiende en español e inglés.",
+        },
+        {
+          q: "¿Cómo es el proceso de trabajo?",
+          a: "Cuatro pasos: entender (brief y discovery), diseñar (flujos, prototipos y design system), construir (desarrollo con performance, accesibilidad y deploy) y acompañar (métricas, ajustes y soporte).",
+        },
+        {
+          q: "¿Cómo puedo contactarlo?",
+          a: "Desde el formulario de la página de contacto o por mail a julianlipari1@gmail.com. Responde en menos de 48 horas.",
+        },
+      ],
+      processTitle: "Cómo trabajo",
+      process: [
         [
           "Entender",
-          "Brief y discovery para definir qué problema resolvemos y cómo vamos a medir que funcionó."
+          "Brief y discovery para definir qué problema resolvemos y cómo vamos a medir que funcionó.",
         ],
         [
           "Diseñar",
-          "Flujos, prototipos y design system, validados con feedback real antes de escribir código."
+          "Flujos, prototipos y design system, validados con feedback real antes de escribir código.",
         ],
         [
           "Construir",
-          "Desarrollo frontend y a medida, con performance, accesibilidad y deploy incluidos."
+          "Desarrollo frontend y a medida, con performance, accesibilidad y deploy incluidos.",
         ],
         [
           "Acompañar",
-          "Métricas, ajustes y soporte para que el producto siga creciendo después del lanzamiento."
-        ]
+          "Métricas, ajustes y soporte para que el producto siga creciendo después del lanzamiento.",
+        ],
       ],
-      "universe": {
-        "ariaLabel": "Mapa conceptual de términos",
-        "title": "Mi universo de términos",
-        "lead": "Las palabras con las que pienso el diseño, el trato con clientes y el desarrollo.",
-        "hint": "Elegí un término para ver cómo se conecta con el resto.",
-        "center": "Julián",
-        "connects": "Se conecta con:",
-        "groups": {
-          "design": "Diseño",
-          "clients": "Clientes",
-          "dev": "Desarrollo",
-          "business": "Negocio"
+      universe: {
+        ariaLabel: "Mapa conceptual de términos",
+        title: "Mi universo de términos",
+        lead: "Las palabras con las que pienso el diseño, el trato con clientes y el desarrollo.",
+        hint: "Elegí un término para ver cómo se conecta con el resto.",
+        center: "Julián",
+        connects: "Se conecta con:",
+        groups: {
+          design: "Diseño",
+          clients: "Clientes",
+          dev: "Desarrollo",
+          business: "Negocio",
         },
-        "blurbs": {
-          "design": "Cómo se ve y se siente un producto, y por qué.",
-          "clients": "Cómo trabajamos juntos, de la primera charla a la entrega.",
-          "dev": "Cómo se construye y se lleva a producción.",
-          "business": "Para quién se construye y qué resultados busca.",
-          "center": "Diseño, clientes, código y negocio: todo está conectado."
+        blurbs: {
+          design: "Cómo se ve y se siente un producto, y por qué.",
+          clients: "Cómo trabajamos juntos, de la primera charla a la entrega.",
+          dev: "Cómo se construye y se lleva a producción.",
+          business: "Para quién se construye y qué resultados busca.",
+          center: "Diseño, clientes, código y negocio: todo está conectado.",
         },
-        "nodes": {
+        nodes: {
           "ux-research": [
             "UX research",
-            "Entender a las personas antes de dibujar: entrevistas, benchmark y datos."
+            "Entender a las personas antes de dibujar: entrevistas, benchmark y datos.",
           ],
           "design-system": [
             "Design system",
-            "Componentes y reglas compartidas para que el producto escale sin perder coherencia."
+            "Componentes y reglas compartidas para que el producto escale sin perder coherencia.",
           ],
-          "prototyping": [
+          prototyping: [
             "Prototipado",
-            "Probar ideas rápido y barato antes de construirlas."
+            "Probar ideas rápido y barato antes de construirlas.",
           ],
-          "accessibility": [
+          accessibility: [
             "Accesibilidad",
-            "Interfaces que funcionan para todos: contraste, teclado y lectores de pantalla."
+            "Interfaces que funcionan para todos: contraste, teclado y lectores de pantalla.",
           ],
-          "branding": [
+          branding: [
             "Branding",
-            "La identidad que hace reconocible a un negocio, de la marca al sitio."
+            "La identidad que hace reconocible a un negocio, de la marca al sitio.",
           ],
-          "hierarchy": [
+          hierarchy: [
             "Jerarquía visual",
-            "Guiar la mirada hacia lo importante con tamaño, peso y espacio."
+            "Guiar la mirada hacia lo importante con tamaño, peso y espacio.",
           ],
-          "brief": [
+          brief: [
             "Brief",
-            "El punto de partida: qué se necesita, para quién y para cuándo."
+            "El punto de partida: qué se necesita, para quién y para cuándo.",
           ],
-          "discovery": [
+          discovery: [
             "Discovery",
-            "Explorar el problema antes de proponer la solución."
+            "Explorar el problema antes de proponer la solución.",
           ],
-          "scope": [
+          scope: [
             "Alcance",
-            "Acordar qué entra y qué no, para cumplir plazos y presupuesto."
+            "Acordar qué entra y qué no, para cumplir plazos y presupuesto.",
           ],
-          "feedback": [
+          feedback: [
             "Feedback",
-            "Ciclos cortos de revisión para corregir el rumbo a tiempo."
+            "Ciclos cortos de revisión para corregir el rumbo a tiempo.",
           ],
-          "proposal": [
+          proposal: [
             "Propuesta",
-            "Un plan claro con entregables, tiempos y costos."
+            "Un plan claro con entregables, tiempos y costos.",
           ],
-          "trust": [
+          trust: [
             "Confianza",
-            "Comunicación honesta y entregas puntuales: la base de una relación larga."
+            "Comunicación honesta y entregas puntuales: la base de una relación larga.",
           ],
-          "frontend": [
+          frontend: [
             "Frontend",
-            "La capa que la gente ve y toca: React, Next.js y CSS cuidado."
+            "La capa que la gente ve y toca: React, Next.js y CSS cuidado.",
           ],
-          "mvp": [
+          mvp: [
             "MVP",
-            "La versión mínima que ya resuelve el problema y permite aprender."
+            "La versión mínima que ya resuelve el problema y permite aprender.",
           ],
           "custom-apps": [
             "Apps a medida",
-            "Software pensado para el proceso real de cada negocio, desde cero."
+            "Software pensado para el proceso real de cada negocio, desde cero.",
           ],
-          "saas": [
+          saas: [
             "SaaS",
-            "Productos por suscripción: onboarding, planes, paneles y escala."
+            "Productos por suscripción: onboarding, planes, paneles y escala.",
           ],
-          "performance": [
+          performance: [
             "Performance",
-            "Sitios rápidos que convierten mejor y posicionan mejor."
+            "Sitios rápidos que convierten mejor y posicionan mejor.",
           ],
-          "deploy": [
+          deploy: [
             "Deploy",
-            "Llevar el producto a producción de forma segura y repetible."
+            "Llevar el producto a producción de forma segura y repetible.",
           ],
-          "b2b": [
+          b2b: [
             "B2B",
-            "Vender a otras empresas: flujos complejos, roles y decisiones largas."
+            "Vender a otras empresas: flujos complejos, roles y decisiones largas.",
           ],
-          "startups": [
+          startups: [
             "Startups",
-            "Validar rápido, iterar y construir con recursos acotados."
+            "Validar rápido, iterar y construir con recursos acotados.",
           ],
           "local-business": [
             "Negocios locales",
-            "Presencia digital simple y efectiva para comercios y servicios de barrio."
+            "Presencia digital simple y efectiva para comercios y servicios de barrio.",
           ],
-          "conversion": [
+          conversion: [
             "Conversión",
-            "Que más visitas se conviertan en consultas, ventas o registros."
+            "Que más visitas se conviertan en consultas, ventas o registros.",
           ],
-          "scalability": [
+          scalability: [
             "Escalabilidad",
-            "Diseñar y programar hoy pensando en el crecimiento de mañana."
+            "Diseñar y programar hoy pensando en el crecimiento de mañana.",
           ],
-          "metrics": [
+          metrics: [
             "Métricas",
-            "Medir lo que importa para decidir con datos y no con intuición."
-          ]
-        }
+            "Medir lo que importa para decidir con datos y no con intuición.",
+          ],
+        },
       },
-      "spotify": {
-        "ariaLabel": "Artistas en Spotify",
-        "title": "Lo que suena mientras trabajo",
-        "lead": "Los artistas que me acompañan para diseñar, programar y cebar mates.",
-        "prev": "Artista anterior",
-        "next": "Artista siguiente"
-      }
+      spotify: {
+        ariaLabel: "Artistas en Spotify",
+        title: "Lo que suena mientras trabajo",
+        lead: "Los artistas que me acompañan para diseñar, programar y cebar mates.",
+        prev: "Artista anterior",
+        next: "Artista siguiente",
+      },
     },
     menu: {
       open: "Abrir menú",
@@ -299,6 +327,7 @@ export const translations = {
       switchToLight: "Cambiar a tema claro",
     },
     emailCopy: {
+      iconAlt: "Ícono de dos hojas superpuestas que indica copiar el email",
       copyLabel: "Copiar email al portapapeles",
       copiedLabel: "Email copiado",
       liveMessage: "Email copiado al portapapeles",
@@ -312,7 +341,8 @@ export const translations = {
       listAriaLabel: "Lista de proyectos",
       carouselAriaLabel: "Navegación entre proyectos",
       goToProject: (title) => `Ir al proyecto: ${title}`,
-      imageAlt: (title) => `Proyecto ${title}`,
+      imageAlt: (title) => `Imagen principal del proyecto ${title}`,
+      uiKitImageAlt: (title) => `Componente ${title} del UI kit`,
       filterBy: (label) => `Filtrar por: ${label}`,
       removeFilter: (label) => `Quitar filtro: ${label}`,
       all: "Todos",
@@ -324,6 +354,8 @@ export const translations = {
       scope: "Alcance",
       description: "Descripción del proyecto",
       otherProjects: "Otros proyectos",
+      ctaTitle: "¿Tenés una idea parecida?",
+      ctaText: "Contame qué querés construir y vemos cómo llevarla de la idea al deploy.",
       gallery: "Galería",
       process: "Proceso",
       palette: "Paleta de color",
@@ -341,6 +373,7 @@ export const translations = {
       zoomOut: "Alejar",
       zoomReset: "Ajustar a pantalla",
     },
+    techIconAlt: (name) => `Logo de ${name}`,
     techIcons: {
       figma: "Figma",
       visual: "Visual Studio Code",
@@ -368,12 +401,12 @@ export const translations = {
       "Video presentation": "Presentación en video",
     },
     rotatingWords: [
-      "usuarios que vuelven",
       "un MVP en producción",
       "una marca que se recuerda",
       "métricas que se mueven",
       "un design system que escala",
       "menos fricción y más conversión",
+      "usuarios que vuelven",
     ],
   },
   en: {
@@ -382,6 +415,9 @@ export const translations = {
       bio: "UX/UI designer and frontend developer, design graduate from Universidad Maimónides. I take your idea from research to deploy: clear flows, a tidy design system and code that ships. Obsessed with detail, pragmatic with deadlines.",
       ariaLabel: "Introduction",
       workTogether: "Tell me about your project",
+      viewProjects: "See my work",
+      photoAlt: "Julián Lipari, UX/UI designer and web developer, sitting at his work desk with a laptop, a monitor showing code and a mate gourd, wearing a cap and a gray hoodie",
+      logoAlt: "Julián Lipari logo mark: blue blocks with a red-to-orange gradient square",
       aboutMe: "About me",
       aboutMore: "More about me",
       languageLabel: "Language",
@@ -407,6 +443,7 @@ export const translations = {
       fallback: "See my board on Pinterest",
       cta: "See the full board on Pinterest",
       viewPin: "View pin",
+      pinAlt: (title) => title ? `Design reference saved on Pinterest: ${title}` : "Design reference saved on Pinterest",
     },
     contact: {
       heading: "Tell me about your project",
@@ -431,6 +468,7 @@ export const translations = {
       pinterest: ["My references", "Inspiration 📌"],
       tagline: ["Design and code", "From research to deploy"],
       cta: ["Let's start with the brief", "Write me ✉️"],
+      "see-projects": ["Plenty to see", "Start here 👀"],
       about: ["A bit of context", "Who I am 🙋"],
       footer: ["Buenos Aires 🇦🇷", "Open to new projects"],
       projects: ["Case studies", "My work 🎬"],
@@ -464,186 +502,210 @@ export const translations = {
       copied: ["Copied. Now write me ✉️", "Done! I'll be in my inbox 📬"],
     },
     about: {
-      "ariaLabel": "About me",
-      "slideNames": [
-        "Approach",
-        "Universe",
-        "Inspiration",
-        "Music"
-      ],
-      "title": "Design and code, from idea to deploy",
-      "lead": [
+      ariaLabel: "About me",
+      slideNames: ["Approach", "Universe", "Inspiration", "Music"],
+      title: "Design and code, from idea to deploy",
+      lead: [
         "I'm Julián, a UX/UI designer and frontend developer in Buenos Aires. I care about the point where a business problem becomes a clear interface, and that interface becomes a product that works.",
-        "I work on two kinds of projects: products for teams and companies, and custom builds for people starting out or growing their business."
+        "I work on two kinds of projects: products for teams and companies, and custom builds for people starting out or growing their business.",
       ],
-      "pathsTitle": "Two ways to work together",
-      "paths": [
+      pathsTitle: "Two ways to work together",
+      paths: [
         {
-          "title": "Teams and companies",
-          "text": "B2B products, SaaS and internal tools: research, design system and production-ready frontend, integrated with your team and the way you work.",
-          "tags": [
-            "B2B",
-            "SaaS",
-            "Design system",
-            "Frontend"
-          ]
+          title: "Teams and companies",
+          text: "B2B products, SaaS and internal tools: research, design system and production-ready frontend, integrated with your team and the way you work.",
+          tags: ["B2B", "SaaS", "Design system", "Frontend"],
         },
         {
-          "title": "Startups and local businesses",
-          "text": "From idea to deploy: a brand, website or custom app built from scratch, with a clear scope and short deliveries so you see progress every week.",
-          "tags": [
-            "Startups",
-            "Custom apps",
-            "Websites",
-            "Branding"
-          ]
-        }
+          title: "Startups and local businesses",
+          text: "From idea to deploy: a brand, website or custom app built from scratch, with a clear scope and short deliveries so you see progress every week.",
+          tags: ["Startups", "Custom apps", "Websites", "Branding"],
+        },
       ],
-      "processTitle": "How I work",
-      "process": [
+      factsTitle: "Quick facts",
+      facts: [
+        ["Name", "Julián Lipari"],
+        ["Role", "UX/UI designer and frontend developer"],
+        ["Location", "Buenos Aires, Argentina"],
+        ["Education", "Degree in Design, Universidad Maimónides"],
+        ["Languages", "Spanish and English"],
+        ["Work mode", "Remote or hybrid in Buenos Aires"],
+        ["Services", "UX/UI, branding, web design and development, SEO, prototyping, motion design"],
+        ["Contact", "julianlipari1@gmail.com"],
+      ],
+      faqTitle: "Frequently asked questions",
+      faq: [
+        {
+          q: "Who is Julián Lipari?",
+          a: "Julián Lipari is a UX/UI designer and frontend developer based in Buenos Aires, Argentina. He holds a degree in Design from Universidad Maimónides and takes projects from research to deploy.",
+        },
+        {
+          q: "What services does he offer?",
+          a: "UX/UI design, branding and brand identity, web design and development, SEO, prototyping and motion design, plus custom development: websites, applications, MVPs and SaaS products.",
+        },
+        {
+          q: "What kind of clients does he work with?",
+          a: "Teams and companies (B2B products, SaaS, design systems and frontend) and startups and local businesses that need a brand, a website or a custom application.",
+        },
+        {
+          q: "Where does he work and in which languages?",
+          a: "He works from Buenos Aires, remotely or hybrid in the city, and serves clients in Spanish and English.",
+        },
+        {
+          q: "What is the working process?",
+          a: "Four steps: understand (brief and discovery), design (flows, prototypes and design system), build (development with performance, accessibility and deploy) and support (metrics, tweaks and support).",
+        },
+        {
+          q: "How can I get in touch?",
+          a: "Through the form on the contact page or by email at julianlipari1@gmail.com. He replies within 48 hours.",
+        },
+      ],
+      processTitle: "How I work",
+      process: [
         [
           "Understand",
-          "Brief and discovery to define which problem we are solving and how we will measure that it worked."
+          "Brief and discovery to define which problem we are solving and how we will measure that it worked.",
         ],
         [
           "Design",
-          "Flows, prototypes and a design system, validated with real feedback before writing code."
+          "Flows, prototypes and a design system, validated with real feedback before writing code.",
         ],
         [
           "Build",
-          "Frontend and custom development, with performance, accessibility and deploy included."
+          "Frontend and custom development, with performance, accessibility and deploy included.",
         ],
         [
           "Support",
-          "Metrics, tweaks and support so the product keeps growing after launch."
-        ]
+          "Metrics, tweaks and support so the product keeps growing after launch.",
+        ],
       ],
-      "universe": {
-        "ariaLabel": "Concept map of terms",
-        "title": "My universe of terms",
-        "lead": "The words I use to think about design, working with clients and development.",
-        "hint": "Pick a term to see how it connects to the rest.",
-        "center": "Julián",
-        "connects": "Connects with:",
-        "groups": {
-          "design": "Design",
-          "clients": "Clients",
-          "dev": "Development",
-          "business": "Business"
+      universe: {
+        ariaLabel: "Concept map of terms",
+        title: "My universe of terms",
+        lead: "The words I use to think about design, working with clients and development.",
+        hint: "Pick a term to see how it connects to the rest.",
+        center: "Julián",
+        connects: "Connects with:",
+        groups: {
+          design: "Design",
+          clients: "Clients",
+          dev: "Development",
+          business: "Business",
         },
-        "blurbs": {
-          "design": "How a product looks and feels, and why.",
-          "clients": "How we work together, from the first chat to delivery.",
-          "dev": "How it is built and taken to production.",
-          "business": "Who it is built for and what results it aims for.",
-          "center": "Design, clients, code and business: everything is connected."
+        blurbs: {
+          design: "How a product looks and feels, and why.",
+          clients: "How we work together, from the first chat to delivery.",
+          dev: "How it is built and taken to production.",
+          business: "Who it is built for and what results it aims for.",
+          center:
+            "Design, clients, code and business: everything is connected.",
         },
-        "nodes": {
+        nodes: {
           "ux-research": [
             "UX research",
-            "Understanding people before drawing: interviews, benchmarking and data."
+            "Understanding people before drawing: interviews, benchmarking and data.",
           ],
           "design-system": [
             "Design system",
-            "Shared components and rules so the product scales without losing coherence."
+            "Shared components and rules so the product scales without losing coherence.",
           ],
-          "prototyping": [
+          prototyping: [
             "Prototyping",
-            "Testing ideas quickly and cheaply before building them."
+            "Testing ideas quickly and cheaply before building them.",
           ],
-          "accessibility": [
+          accessibility: [
             "Accessibility",
-            "Interfaces that work for everyone: contrast, keyboard and screen readers."
+            "Interfaces that work for everyone: contrast, keyboard and screen readers.",
           ],
-          "branding": [
+          branding: [
             "Branding",
-            "The identity that makes a business recognizable, from the logo to the website."
+            "The identity that makes a business recognizable, from the logo to the website.",
           ],
-          "hierarchy": [
+          hierarchy: [
             "Visual hierarchy",
-            "Guiding the eye to what matters with size, weight and space."
+            "Guiding the eye to what matters with size, weight and space.",
           ],
-          "brief": [
+          brief: [
             "Brief",
-            "The starting point: what is needed, for whom and by when."
+            "The starting point: what is needed, for whom and by when.",
           ],
-          "discovery": [
+          discovery: [
             "Discovery",
-            "Exploring the problem before proposing the solution."
+            "Exploring the problem before proposing the solution.",
           ],
-          "scope": [
+          scope: [
             "Scope",
-            "Agreeing on what is in and what is out, to meet deadlines and budget."
+            "Agreeing on what is in and what is out, to meet deadlines and budget.",
           ],
-          "feedback": [
+          feedback: [
             "Feedback",
-            "Short review cycles to correct course in time."
+            "Short review cycles to correct course in time.",
           ],
-          "proposal": [
+          proposal: [
             "Proposal",
-            "A clear plan with deliverables, timeline and costs."
+            "A clear plan with deliverables, timeline and costs.",
           ],
-          "trust": [
+          trust: [
             "Trust",
-            "Honest communication and on-time deliveries: the base of a long relationship."
+            "Honest communication and on-time deliveries: the base of a long relationship.",
           ],
-          "frontend": [
+          frontend: [
             "Frontend",
-            "The layer people see and touch: React, Next.js and careful CSS."
+            "The layer people see and touch: React, Next.js and careful CSS.",
           ],
-          "mvp": [
+          mvp: [
             "MVP",
-            "The minimum version that already solves the problem and lets you learn."
+            "The minimum version that already solves the problem and lets you learn.",
           ],
           "custom-apps": [
             "Custom apps",
-            "Software built for each business's real process, from scratch."
+            "Software built for each business's real process, from scratch.",
           ],
-          "saas": [
+          saas: [
             "SaaS",
-            "Subscription products: onboarding, plans, dashboards and scale."
+            "Subscription products: onboarding, plans, dashboards and scale.",
           ],
-          "performance": [
+          performance: [
             "Performance",
-            "Fast sites that convert better and rank better."
+            "Fast sites that convert better and rank better.",
           ],
-          "deploy": [
+          deploy: [
             "Deploy",
-            "Taking the product to production safely and repeatably."
+            "Taking the product to production safely and repeatably.",
           ],
-          "b2b": [
+          b2b: [
             "B2B",
-            "Selling to other companies: complex flows, roles and long decisions."
+            "Selling to other companies: complex flows, roles and long decisions.",
           ],
-          "startups": [
+          startups: [
             "Startups",
-            "Validating fast, iterating and building with limited resources."
+            "Validating fast, iterating and building with limited resources.",
           ],
           "local-business": [
             "Local businesses",
-            "Simple, effective digital presence for neighborhood shops and services."
+            "Simple, effective digital presence for neighborhood shops and services.",
           ],
-          "conversion": [
+          conversion: [
             "Conversion",
-            "Turning more visits into inquiries, sales or sign-ups."
+            "Turning more visits into inquiries, sales or sign-ups.",
           ],
-          "scalability": [
+          scalability: [
             "Scalability",
-            "Designing and coding today with tomorrow's growth in mind."
+            "Designing and coding today with tomorrow's growth in mind.",
           ],
-          "metrics": [
+          metrics: [
             "Metrics",
-            "Measuring what matters to decide with data, not hunches."
-          ]
-        }
+            "Measuring what matters to decide with data, not hunches.",
+          ],
+        },
       },
-      "spotify": {
-        "ariaLabel": "Artists on Spotify",
-        "title": "What plays while I work",
-        "lead": "The artists that keep me company while I design, code and drink mate.",
-        "prev": "Previous artist",
-        "next": "Next artist"
-      }
+      spotify: {
+        ariaLabel: "Artists on Spotify",
+        title: "What plays while I work",
+        lead: "The artists that keep me company while I design, code and drink mate.",
+        prev: "Previous artist",
+        next: "Next artist",
+      },
     },
     menu: {
       open: "Open menu",
@@ -660,6 +722,7 @@ export const translations = {
       switchToLight: "Switch to light theme",
     },
     emailCopy: {
+      iconAlt: "Icon of two overlapping sheets meaning copy the email",
       copyLabel: "Copy email to clipboard",
       copiedLabel: "Email copied",
       liveMessage: "Email copied to clipboard",
@@ -673,7 +736,8 @@ export const translations = {
       listAriaLabel: "Project list",
       carouselAriaLabel: "Navigation between projects",
       goToProject: (title) => `Go to project: ${title}`,
-      imageAlt: (title) => `Project ${title}`,
+      imageAlt: (title) => `Main image of the ${title} project`,
+      uiKitImageAlt: (title) => `${title} component from the UI kit`,
       filterBy: (label) => `Filter by: ${label}`,
       removeFilter: (label) => `Remove filter: ${label}`,
       all: "All",
@@ -685,6 +749,8 @@ export const translations = {
       scope: "Scope",
       description: "Project description",
       otherProjects: "Other projects",
+      ctaTitle: "Got a similar idea?",
+      ctaText: "Tell me what you want to build and let's take it from idea to deploy.",
       gallery: "Gallery",
       process: "Process",
       palette: "Color palette",
@@ -702,6 +768,7 @@ export const translations = {
       zoomOut: "Zoom out",
       zoomReset: "Fit to screen",
     },
+    techIconAlt: (name) => `${name} logo`,
     techIcons: {
       figma: "Figma",
       visual: "Visual Studio Code",
