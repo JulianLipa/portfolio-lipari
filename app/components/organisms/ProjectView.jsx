@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+import { skel } from "../../lib/skel";
 import RollText from "../atoms/RollText";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +19,7 @@ import LogoFigure from "../molecules/LogoFigure";
 import GalleryCarousel from "../molecules/GalleryCarousel";
 import UiKitCard from "../molecules/UiKitCard";
 import OtherProjects from "../molecules/OtherProjects";
+import ProjectCta from "../molecules/ProjectCta";
 
 const GALLERY_SLIDE = "galeria";
 
@@ -61,7 +64,7 @@ export default function ProjectView({ slug }) {
   const links = proyecto.links?.filter((l) => l.href) ?? [];
 
   const linksNode = links.length > 0 && (
-    <ul className="txt flex flex-wrap gap-3 mt-8">
+    <ul className="txt flex list-none flex-wrap gap-3">
       {links.map((l) => (
         <li key={l.label}>
           <a
@@ -77,11 +80,18 @@ export default function ProjectView({ slug }) {
     </ul>
   );
 
+  // End of the project: invitation to get in touch, then the other projects.
+  const closing = (
+    <div className="flex flex-col gap-8">
+      <ProjectCta />
+      <OtherProjects currentSlug={proyecto.slug} />
+    </div>
+  );
+
   const slideFor = (id) => {
     // The "other projects" slide (mobile only; on desktop it is a separate panel below) comes after the last content slide.
     const isLast = id === anchors[anchors.length - 2];
-    if (id === OTHERS_ANCHOR)
-      return <OtherProjects currentSlug={proyecto.slug} />;
+    if (id === OTHERS_ANCHOR) return closing;
     if (id === GALLERY_SLIDE) {
       return <GalleryCarousel items={proyecto.gallery} />;
     }
@@ -91,22 +101,36 @@ export default function ProjectView({ slug }) {
           <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-(--surface-muted)">
             <Image
               src={proyecto.image}
-              alt={t.projects.imageAlt(proyecto.title)}
+              alt={proyecto.imageAlt ?? t.projects.imageAlt(proyecto.title)}
               fill
               sizes="(min-width: 640px) 60vw, 100vw"
-              className="object-cover"
+              className="img-skel object-cover"
+              {...skel}
               priority
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <h1 className="titulo text-4xl">{proyecto.title}</h1>
-            <p className="txt text-(--gris)">{displayTags.join(" · ")}</p>
+            <h1 className="titulo text-3xl leading-[1.1] sm:text-4xl">{proyecto.title}</h1>
+            <p className="txt text-(--gris)">
+              {/* The separator stays with its tag, so no line starts with a dot. */}
+              {displayTags.map((tag, i) => (
+                <Fragment key={tag}>
+                  {/* The space sits outside the nowrap span: it is the break point. */}
+                  <span className="whitespace-nowrap">
+                    {tag}
+                    {i < displayTags.length - 1 ? " ·" : ""}
+                  </span>{" "}
+                </Fragment>
+              ))}
+            </p>
           </div>
+
+          {linksNode}
 
           {proyecto.oneLiner && (
             <>
-              <p className="txt text-xl">{proyecto.oneLiner}</p>
+              <p className="txt text-lg sm:text-xl">{proyecto.oneLiner}</p>
 
               <dl className="txt grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-x-8">
                 {[
@@ -122,7 +146,7 @@ export default function ProjectView({ slug }) {
               </dl>
 
               <section className="flex flex-col gap-2">
-                <h2 className="titulo text-2xl">{t.projects.description}</h2>
+                <h2 className="titulo text-xl sm:text-2xl">{t.projects.description}</h2>
                 <p className="txt">{proyecto.description}</p>
               </section>
 
@@ -133,7 +157,6 @@ export default function ProjectView({ slug }) {
               )}
             </>
           )}
-          {isLast && linksNode}
         </div>
       );
     }
@@ -198,6 +221,7 @@ export default function ProjectView({ slug }) {
                   <UiKitCard
                     title={item.title}
                     image={item.image}
+                    alt={item.alt}
                     href={`${section.uiKit.url}#${item.anchor}`}
                   />
                 </li>
@@ -214,7 +238,6 @@ export default function ProjectView({ slug }) {
             </a>
           </div>
         )}
-        {isLast && linksNode}
       </section>
     );
   };
@@ -245,7 +268,7 @@ export default function ProjectView({ slug }) {
         }))}
       />
       <div id={OTHERS_ANCHOR} className="hidden sm:block panel scroll-mt-8">
-        <OtherProjects currentSlug={proyecto.slug} />
+        {closing}
       </div>
     </div>
   );
