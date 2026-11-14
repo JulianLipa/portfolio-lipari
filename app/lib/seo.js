@@ -1,10 +1,23 @@
 import { locales, localizePath } from "../i18n/config";
-import { proyectos } from "../data/proyectos";
+import { proyectos, getProyectos } from "../data/proyectos";
 import { getTranslations } from "../i18n/translations";
 
+// Production domain by default; set NEXT_PUBLIC_SITE_URL to override it (and to
+// http://localhost:3000 in local development if you want absolute URLs there).
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.julianlipari.com"
 ).replace(/\/$/, "");
+
+// Bump when content changes meaningfully: feeds sitemap `lastModified`.
+export const LAST_UPDATED = "2026-11-12";
+
+// Public profiles (entity signals for Google and AI engines: `sameAs`).
+export const SOCIALS = [
+  "https://www.instagram.com/julian.lipari",
+  "https://github.com/JulianLipa",
+  "https://www.pinterest.com/julianLipari/",
+];
+export const CONTACT_EMAIL = "julianlipari1@gmail.com";
 
 export const SITE_NAME = "Julián Lipari";
 const OG_LOCALE = { es: "es_AR", en: "en_US" };
@@ -14,9 +27,9 @@ export const toOgLocale = (lang) => OG_LOCALE[lang];
 // metadata read from this so they stay consistent.
 export const seo = {
   es: {
-    title: "Julián Lipari | Diseñador UX/UI y desarrollador web en Buenos Aires",
+    title: "Julián Lipari | Diseñador UX/UI y desarrollador web, Buenos Aires",
     description:
-      "Diseñador UX/UI, de branding y desarrollador frontend en Buenos Aires. Diseño y construyo sitios web, productos digitales e identidades de marca con foco en las metas de tu negocio.",
+      "Diseñador UX/UI y desarrollador frontend en Buenos Aires. Diseño y construyo sitios web, productos digitales e identidades de marca para tu negocio.",
     keywords: [
       "diseñador UX/UI Buenos Aires",
       "diseñador de productos digitales",
@@ -37,14 +50,12 @@ export const seo = {
       "Motion design",
     ],
     about: {
-      title:
-        "Sobre mí | Diseñador UX/UI y desarrollador web en Buenos Aires — Julián Lipari",
+      title: "Sobre mí | Julián Lipari — Diseño UX/UI y desarrollo web",
       description:
-        "Cómo trabajo: diseño de producto, desarrollo a medida, SaaS y B2B para empresas, startups y negocios locales. Mi enfoque, mis referencias y mi universo de términos.",
+        "Quién soy y cómo trabajo: diseño de producto, desarrollo a medida, SaaS y B2B para empresas, startups y negocios locales en Buenos Aires.",
     },
     contact: {
-      title:
-        "Contacto | Diseñador UX/UI y desarrollador web en Buenos Aires — Julián Lipari",
+      title: "Contacto | Julián Lipari — Diseño y desarrollo web",
       description:
         "Contame tu proyecto: diseño UX/UI, branding, sitios web y productos digitales en Buenos Aires. Respondo con una propuesta a tu medida.",
     },
@@ -62,9 +73,9 @@ export const seo = {
     },
   },
   en: {
-    title: "Julián Lipari | UX/UI Designer and Web Developer in Buenos Aires",
+    title: "Julián Lipari | UX/UI Designer & Web Developer in Buenos Aires",
     description:
-      "UX/UI designer, brand designer and frontend developer in Buenos Aires. I design and build websites, digital products and brand identities focused on your business goals.",
+      "UX/UI designer and frontend developer in Buenos Aires. I design and build websites, digital products and brand identities for your business.",
     keywords: [
       "UX/UI designer Buenos Aires",
       "digital product designer",
@@ -85,14 +96,12 @@ export const seo = {
       "Motion design",
     ],
     about: {
-      title:
-        "About me | UX/UI Designer and Web Developer in Buenos Aires — Julián Lipari",
+      title: "About me | Julián Lipari — UX/UI and web development",
       description:
-        "How I work: product design, custom development, SaaS and B2B for companies, startups and local businesses. My approach, my references and my universe of terms.",
+        "Who I am and how I work: product design, custom development, SaaS and B2B for companies, startups and local businesses in Buenos Aires.",
     },
     contact: {
-      title:
-        "Contact | UX/UI Designer and Web Developer in Buenos Aires — Julián Lipari",
+      title: "Contact | Julián Lipari — Design and web development",
       description:
         "Tell me about your project: UX/UI design, branding, websites and digital products in Buenos Aires. I'll reply with a proposal tailored to you.",
     },
@@ -119,6 +128,8 @@ export function alternatesFor(lang, path = "/") {
       ...Object.fromEntries(locales.map((l) => [l, localizePath(l, path)])),
       "x-default": localizePath("es", path),
     },
+    // Machine-readable summary for AI assistants (app/llms.txt/route.js).
+    types: { "text/plain": [{ url: "/llms.txt", title: "llms.txt" }] },
   };
 }
 
@@ -149,6 +160,10 @@ const chipServices = (lang) => {
   );
 };
 
+const abs = (path) => `${SITE_URL}${path}`;
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
 export function personJsonLd(lang) {
   const s = seo[lang];
   const services = [...new Set([...s.services, ...chipServices(lang)])];
@@ -156,30 +171,56 @@ export function personJsonLd(lang) {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_URL,
+        name: SITE_NAME,
+        description: s.description,
+        inLanguage: ["es", "en"],
+        publisher: { "@id": PERSON_ID },
+      },
+      {
         "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
+        "@id": PERSON_ID,
         name: SITE_NAME,
         url: SITE_URL,
+        mainEntityOfPage: abs(localizePath(lang, "/sobre-mi")),
         jobTitle: s.role,
-        image: `${SITE_URL}/profile/portrait.webp`,
-        email: "mailto:julianlipari1@gmail.com",
+        description: s.description,
+        image: abs("/profile/portrait.webp"),
+        email: `mailto:${CONTACT_EMAIL}`,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Buenos Aires",
           addressCountry: "AR",
         },
-        alumniOf: "Universidad Maimónides",
+        homeLocation: { "@type": "City", name: "Buenos Aires" },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Universidad Maimónides",
+        },
         knowsAbout: services,
-        sameAs: [],
+        knowsLanguage: ["es", "en"],
+        sameAs: SOCIALS,
       },
       {
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}/#service`,
         name: `${SITE_NAME} — ${s.role}`,
         url: SITE_URL,
+        image: abs("/profile/portrait.webp"),
         description: s.description,
-        areaServed: { "@type": "City", name: "Buenos Aires" },
-        provider: { "@id": `${SITE_URL}/#person` },
+        areaServed: [
+          { "@type": "City", name: "Buenos Aires" },
+          { "@type": "Country", name: "Argentina" },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Buenos Aires",
+          addressCountry: "AR",
+        },
+        email: CONTACT_EMAIL,
+        provider: { "@id": PERSON_ID },
         serviceType: services,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -191,6 +232,127 @@ export function personJsonLd(lang) {
         },
         inLanguage: ["es", "en"],
       },
+    ],
+  };
+}
+
+const crumbs = (lang, items) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: abs(localizePath(lang, path)),
+  })),
+});
+
+const home = (lang) => (lang === "es" ? "Inicio" : "Home");
+
+// Page-level structured data. Each returns one JSON-LD object.
+export function homeJsonLd(lang) {
+  const list = getProyectos(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${abs(localizePath(lang, "/"))}#page`,
+    url: abs(localizePath(lang, "/")),
+    name: seo[lang].title,
+    description: seo[lang].description,
+    inLanguage: lang,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: list.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: abs(localizePath(lang, `/proyectos/${p.slug}`)),
+        name: p.title,
+      })),
+    },
+  };
+}
+
+export function aboutJsonLd(lang) {
+  const a = getTranslations(lang).about;
+  const url = abs(localizePath(lang, "/sobre-mi"));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${url}#page`,
+        url,
+        name: seo[lang].about.title,
+        description: seo[lang].about.description,
+        inLanguage: lang,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        breadcrumb: crumbs(lang, [
+          [home(lang), "/"],
+          [lang === "es" ? "Sobre mí" : "About me", "/sobre-mi"],
+        ]),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: a.faq.map(({ q, a: answer }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+    ],
+  };
+}
+
+export function contactJsonLd(lang) {
+  const url = abs(localizePath(lang, "/contacto"));
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${url}#page`,
+    url,
+    name: seo[lang].contact.title,
+    description: seo[lang].contact.description,
+    inLanguage: lang,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": PERSON_ID },
+    breadcrumb: crumbs(lang, [
+      [home(lang), "/"],
+      [lang === "es" ? "Contacto" : "Contact", "/contacto"],
+    ]),
+  };
+}
+
+export function projectJsonLd(lang, project) {
+  const url = abs(localizePath(lang, `/proyectos/${project.slug}`));
+  const tags = getTranslations(lang).tags;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        url,
+        name: project.title,
+        headline: seo[lang].projects[project.slug]?.title ?? project.title,
+        description: project.oneLiner,
+        image: abs(project.image),
+        inLanguage: lang,
+        keywords: project.tags.map((t) => tags[t] ?? t).join(", "),
+        genre: project.tags.map((t) => tags[t] ?? t),
+        creator: { "@id": PERSON_ID },
+        author: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        locationCreated: { "@type": "City", name: "Buenos Aires" },
+      },
+      crumbs(lang, [
+        [home(lang), "/"],
+        [lang === "es" ? "Proyectos" : "Projects", "/"],
+        [project.title, `/proyectos/${project.slug}`],
+      ]),
     ],
   };
 }

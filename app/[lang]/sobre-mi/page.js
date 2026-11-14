@@ -1,5 +1,6 @@
 import AboutView from "../../components/organisms/AboutView";
-import { pageMetadata, seo } from "../../lib/seo";
+import JsonLd from "../../components/atoms/JsonLd";
+import { aboutJsonLd, pageMetadata, seo } from "../../lib/seo";
 import { getPins } from "../../lib/pinterest";
 
 export async function generateMetadata({ params }) {
@@ -7,6 +8,12 @@ export async function generateMetadata({ params }) {
   return pageMetadata(lang, "/sobre-mi", seo[lang].about);
 }
 
-export default async function SobreMiPage() {
-  return <AboutView pins={await getPins()} />;
+export default async function SobreMiPage({ params }) {
+  const { lang } = await params;
+  return (
+    <>
+      <JsonLd data={aboutJsonLd(lang)} />
+      <AboutView pins={await getPins()} />
+    </>
+  );
 }
