@@ -85,7 +85,7 @@ export default function ContactView() {
     <div className="flex h-full flex-col gap-6 overflow-y-auto scroll-thin sm:h-auto sm:overflow-visible">
       <Confetti fire={status === "sent"} />
       <div className="flex flex-col gap-2">
-        <h1 className="titulo text-4xl">{c.heading}</h1>
+        <h1 className="titulo text-3xl leading-[1.1] sm:text-4xl">{c.heading}</h1>
         <p className="txt text-(--gris)">{c.lead}</p>
       </div>
       <form data-cursor="form" noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
