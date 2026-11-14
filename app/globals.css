@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -6,11 +5,16 @@
   --negro: #212121;
   --azul: #0000ff;
   --error: #d92d20;
+  --indicator: 6px;
   --success: #16a34a;
+  --choice: #166534;
+  --choice-bg: rgba(22, 163, 74, 0.16);
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-muted: #f3f3f3;
   --shadow-color: rgba(0, 0, 0, 0.2);
+  --sk-base: #e6e6e9;
+  --sk-line: #c6c6cb;
   --tooltip-bg: #212121;
   --tooltip-fg: #ffffff;
 }
@@ -21,10 +25,14 @@
   --azul: #0000ff;
   --error: #f97066;
   --success: #4ade80;
+  --choice: #4ade80;
+  --choice-bg: rgba(74, 222, 128, 0.16);
   --bg: #121212;
   --surface: #1c1c1e;
   --surface-muted: #232326;
   --shadow-color: rgba(0, 0, 0, 0.6);
+  --sk-base: #2d2d31;
+  --sk-line: #1c1c1f;
   --tooltip-bg: #f2f2f2;
   --tooltip-fg: #121212;
 }
@@ -38,7 +46,8 @@ body {
 }
 
 .titulo {
-  font-family: "Stack Sans Headline", sans-serif;
+  text-wrap: balance; /* even line lengths: fewer one-word lines on phones */
+  font-family: var(--font-stack-sans), "Stack Sans Headline", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
 }
@@ -137,6 +146,43 @@ body {
   }
 }
 
+/* Skeleton / image loading: a flat gray base with one darker gray band that
+   fades in and out as it sweeps across, then loops. Plain background (no extra
+   elements). `.skeleton` = flat block (SkeletonLayout); `.img-skel` = image
+   still loading (the class is removed on load, see lib/skel.js). */
+.skeleton,
+.img-skel {
+  background-color: var(--sk-base);
+  background-image: linear-gradient(
+    100deg,
+    transparent 0%,
+    var(--sk-line) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 45% 100%;
+  background-position: -60% 0;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+.skeleton {
+  border-radius: 0.75rem;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    background-position: 160% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .img-skel {
+    animation: none;
+    background-image: none;
+  }
+}
+
 /* Keyboard focus ring shared by interactive controls. */
 .focus-ring:focus-visible {
   outline: none;
@@ -162,11 +208,18 @@ body {
                   it on the card itself: use an inner div (see STYLES.md).
    .no-scrollbar  scrollable but with the bar hidden (carousels, chip rows). */
 .scroll-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--gris) transparent;
   scrollbar-gutter: stable;
   margin-right: -1rem;
   padding-right: 1rem;
+}
+
+/* Chrome/Safari: exact thumb thickness (--indicator).
+   Firefox has no ::-webkit-scrollbar, so it falls back to `thin`. */
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gris) transparent;
+  }
 }
 
 .no-scrollbar {
@@ -179,11 +232,13 @@ body {
 }
 
 .scroll-thin::-webkit-scrollbar {
-  width: 6px;
+  width: var(--indicator);
 }
 
 .scroll-thin::-webkit-scrollbar-track {
   background: transparent;
+  /* Shorter bar: it stops short of the card's rounded corners. */
+  margin-block: 0.75rem;
 }
 
 .scroll-thin::-webkit-scrollbar-thumb {
@@ -221,7 +276,9 @@ body {
 .roll-char-inner {
   display: inline-block;
   position: relative;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+  /* No delay by default: when the hover ends (even mid-roll) every char
+     settles back at the same time. */
 }
 
 .roll-char-inner::after {
@@ -234,6 +291,8 @@ body {
 @media (hover: hover) and (min-width: 640px) {
   .roll-host:hover .roll-char-inner {
     transform: translateY(calc(-100% - 0.15em));
+    /* The per-char stagger only applies on the way in. */
+    transition-delay: var(--roll-delay, 0ms);
   }
 }
 
@@ -294,11 +353,22 @@ body {
 }
 
 @keyframes label-shake {
-  0%, 100% { transform: translateX(0); }
-  15% { transform: translateX(-3px); }
-  35% { transform: translateX(3px); }
-  55% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-3px);
+  }
+  35% {
+    transform: translateX(3px);
+  }
+  55% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
 }
 
 .animate-label-shake {
@@ -322,4 +392,28 @@ body {
 [data-cursor="pinterest"] [class$="_hd"],
 [data-cursor="pinterest"] [class$="_ft"] {
   display: none !important;
+}
+
+/* Tap feedback (TapFeedback.jsx): a subtle shrink and return, never larger than rest. Uses the `scale`
+   property so it never fights the transforms/translates already on controls. */
+@keyframes tap-bounce {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 0.95;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.tap-bounce {
+  animation: tap-bounce 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-bounce {
+    animation: none;
+  }
 }
