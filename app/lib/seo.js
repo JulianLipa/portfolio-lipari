@@ -9,7 +9,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 // Bump when content changes meaningfully: feeds sitemap `lastModified`.
-export const LAST_UPDATED = "2026-11-12";
+export const LAST_UPDATED = "2026-12-16";
 
 // Public profiles (entity signals for Google and AI engines: `sameAs`).
 export const SOCIALS = [
@@ -27,10 +27,12 @@ export const toOgLocale = (lang) => OG_LOCALE[lang];
 // metadata read from this so they stay consistent.
 export const seo = {
   es: {
-    title: "Julián Lipari | Diseñador UX/UI y desarrollador web, Buenos Aires",
+    title: "Julián Lipari | Diseño y marketing para startups, Buenos Aires",
     description:
-      "Diseñador UX/UI y desarrollador frontend en Buenos Aires. Diseño y construyo sitios web, productos digitales e identidades de marca para tu negocio.",
+      "Tu partner creativo en Buenos Aires: estrategia, marketing y diseño para que tu startup o app consiga usuarios, clientes y leads.",
     keywords: [
+      "marketing para startups Buenos Aires",
+      "estrategia de comunicación para apps",
       "diseñador UX/UI Buenos Aires",
       "diseñador de productos digitales",
       "diseño web Buenos Aires",
@@ -40,8 +42,9 @@ export const seo = {
       "desarrollo web Next.js",
       "diseñador freelance Argentina",
     ],
-    role: "Diseñador UX/UI y desarrollador web en Buenos Aires",
+    role: "Licenciado en Diseño y desarrollador creativo en Buenos Aires",
     services: [
+      "Estrategia de comunicación y marketing",
       "Diseño UX/UI",
       "Branding e identidad de marca",
       "Diseño y desarrollo web",
@@ -70,12 +73,17 @@ export const seo = {
         description:
           "Caso de estudio: identidad de marca, diseño UX/UI, business pitch y motion design para Barrial, un proyecto de Buenos Aires.",
       },
+      graffo: {
+        title: "Graffo: exploración de graffiti en realidad aumentada",
+        description:
+          "Side project sobre graffiti en realidad aumentada: trazo, distancia y difuminado, y el concepto de una red social que une la ciudad y sus artistas.",
+      },
     },
   },
   en: {
-    title: "Julián Lipari | UX/UI Designer & Web Developer in Buenos Aires",
+    title: "Julián Lipari | Design & marketing for startups, Buenos Aires",
     description:
-      "UX/UI designer and frontend developer in Buenos Aires. I design and build websites, digital products and brand identities for your business.",
+      "Your creative partner in Buenos Aires: strategy, marketing and design so your startup or app wins users, customers and leads.",
     keywords: [
       "UX/UI designer Buenos Aires",
       "digital product designer",
@@ -86,8 +94,9 @@ export const seo = {
       "Next.js web development",
       "freelance designer Argentina",
     ],
-    role: "UX/UI designer and web developer in Buenos Aires",
+    role: "Design graduate and creative developer in Buenos Aires",
     services: [
+      "Communication and marketing strategy",
       "UX/UI design",
       "Branding and brand identity",
       "Web design and development",
@@ -115,6 +124,11 @@ export const seo = {
         title: "Barrial: UX/UI, branding and motion design",
         description:
           "Case study: brand identity, UX/UI design, business pitch and motion design for Barrial, a Buenos Aires project.",
+      },
+      graffo: {
+        title: "Graffo: an augmented reality graffiti exploration",
+        description:
+          "A side project on AR graffiti: stroke, distance and blur, and a concept for a social network joining the city and its artists.",
       },
     },
   },
@@ -348,6 +362,24 @@ export function projectJsonLd(lang, project) {
         isPartOf: { "@id": WEBSITE_ID },
         locationCreated: { "@type": "City", name: "Buenos Aires" },
       },
+      ...(project.video
+        ? [
+            {
+              "@type": "VideoObject",
+              "@id": `${url}#video`,
+              name: project.video.title,
+              description: project.video.description,
+              thumbnailUrl: abs(project.video.poster),
+              contentUrl: abs(project.video.src),
+              uploadDate: `${project.video.uploadDate}T00:00:00-03:00`,
+              duration: project.video.duration,
+              width: project.video.width,
+              height: project.video.height,
+              creator: { "@id": PERSON_ID },
+              about: { "@id": `${url}#work` },
+            },
+          ]
+        : []),
       crumbs(lang, [
         [home(lang), "/"],
         [lang === "es" ? "Proyectos" : "Projects", "/"],

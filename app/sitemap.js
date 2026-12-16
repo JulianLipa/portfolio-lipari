@@ -15,17 +15,30 @@ const entries = [
     priority: 0.8,
     changeFrequency: "yearly",
     images: [`${SITE_URL}${p.image}`],
+    ...(p.video
+      ? {
+          videos: [
+            {
+              title: p.video.title,
+              description: p.video.description,
+              thumbnail_loc: `${SITE_URL}${p.video.poster}`,
+              content_loc: `${SITE_URL}${p.video.src}`,
+            },
+          ],
+        }
+      : {}),
   })),
 ];
 
 export default function sitemap() {
-  return entries.flatMap(({ path, priority, changeFrequency, images }) =>
+  return entries.flatMap(({ path, priority, changeFrequency, images, videos }) =>
     locales.map((lang) => ({
       url: url(lang, path),
       lastModified: LAST_UPDATED,
       changeFrequency,
       priority,
       ...(images ? { images } : {}),
+      ...(videos ? { videos } : {}),
       alternates: {
         languages: Object.fromEntries(
           [...locales.map((l) => [l, url(l, path)]), ["x-default", url("es", path)]],
