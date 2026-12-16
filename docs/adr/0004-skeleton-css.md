@@ -8,7 +8,7 @@ re-renders.
 
 ## Decisión
 `.skeleton` y `.img-skel` son fondos CSS animados (una banda gris más oscura que
-cruza una base gris). `Skeleton` y `SkeletonLayout` son componentes de servidor
+cruza una base gris). `Skeleton` y los skeletons por ruta (`PageSkeletons`) son componentes (el layout genérico `SkeletonLayout` original se retiró: ver docs/retirado.md)
 sin hooks. En imágenes, la clase se quita en `onLoad` directamente del DOM
 (`lib/skel.js`), sin estado de React. El título del hero espera a las fuentes y
 muestra un skeleton que reserva su espacio (CLS ≈ 0).

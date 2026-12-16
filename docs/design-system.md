@@ -29,7 +29,7 @@ cualquier persona (o agente) pueda construir una pantalla nueva sin inventar.
 | Superficies (`.panel`, `.slide-panel`, `.panel-sm`) | `globals.css` | Estable |
 | Componentes (atoms/molecules/organisms) | `app/components` · [COMPONENTS.md](../COMPONENTS.md) | Estable |
 | Patrones (scrollbars, foco en contenedores que recortan, sin botones subrayados) | [STYLES.md](../STYLES.md) | Estable |
-| Estados de carga (`Skeleton`, `SkeletonLayout`, `.img-skel`) | `atoms/Skeleton`, `organisms/SkeletonLayout` | Estable |
+| Estados de carga (`Skeleton`, `PageSkeletons`, `.img-skel`) | `atoms/Skeleton`, `organisms/PageSkeletons` | Estable |
 | Documentación viva | `/ui-kit` | Estable |
 
 ## Gobierno

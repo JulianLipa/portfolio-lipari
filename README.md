@@ -26,7 +26,7 @@ estudio, un perfil profesional (Sobre mí), un formulario de contacto y un
 | --- | --- |
 | Framework | Next.js 16 (App Router, SSG con `generateStaticParams`, `proxy.js`) |
 | UI | React 19 · Tailwind CSS v4 · tokens CSS propios |
-| Tipografías | Stack Sans Headline (títulos, `next/font/google`) · 42dot Sans (texto, local) |
+| Tipografías | Stack Sans Headline (títulos) · 42dot Sans (texto); ambas locales (`app/fonts/`, `next/font/local`) |
 | Contenido | Archivos de datos (`app/data`) + traducciones (`app/i18n`) |
 | Email | Resend (`/api/contact`) |
 | Hosting | Vercel (recomendado) |
