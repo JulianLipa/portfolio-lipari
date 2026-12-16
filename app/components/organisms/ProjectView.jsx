@@ -2,17 +2,17 @@
 
 import { Fragment } from "react";
 import { skel } from "../../lib/skel";
+import { animateScroll } from "../../lib/animateScroll";
 import RollText from "../atoms/RollText";
 import Image from "next/image";
 import Link from "next/link";
 import {
   getProyectoBySlug,
   getAnchors,
-  getAnchorLabel,
   OTHERS_ANCHOR,
 } from "../../data/proyectos";
 import { useLanguage } from "../../i18n/LanguageContext";
-import SlideCarousel from "./SlideCarousel";
+import SubPage from "./SubPage";
 import DocumentCard from "../molecules/DocumentCard";
 import ColorPalette from "../molecules/ColorPalette";
 import LogoFigure from "../molecules/LogoFigure";
@@ -20,8 +20,6 @@ import GalleryCarousel from "../molecules/GalleryCarousel";
 import UiKitCard from "../molecules/UiKitCard";
 import OtherProjects from "../molecules/OtherProjects";
 import ProjectCta from "../molecules/ProjectCta";
-
-const GALLERY_SLIDE = "galeria";
 
 // Renders `code` spans from backtick-delimited text.
 const RichText = ({ text }) =>
@@ -45,7 +43,7 @@ export default function ProjectView({ slug }) {
         <p className="titulo text-2xl">{t.projects.notFound}</p>
         <Link
           href={localize("/")}
-          className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring"
+          className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) inline-flex h-10 items-center justify-center px-4 transition-colors duration-300 sm:hover:border-(--negro) focus-ring"
         >
           <RollText text={t.projects.backToProjects} />
         </Link>
@@ -56,22 +54,34 @@ export default function ProjectView({ slug }) {
   const displayTags = proyecto.tags.map((tag) => t.tags[tag] ?? tag);
 
   const anchors = getAnchors(proyecto);
-  // Mobile only: the gallery gets its own slide right after the overview.
-  // On desktop it stays inline in the overview.
-  const slideIds = proyecto.gallery
-    ? [anchors[0], GALLERY_SLIDE, ...anchors.slice(1)]
-    : anchors;
   const links = proyecto.links?.filter((l) => l.href) ?? [];
 
+  // Index links: eased glide to the section, leaving the hash in the address.
+  const goToSection = (e, id) => {
+    const target = document.getElementById(id);
+    if (!target || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const root = document.scrollingElement;
+    const top = Math.min(
+      root.scrollTop + target.getBoundingClientRect().top - 32,
+      root.scrollHeight - root.clientHeight,
+    );
+    animateScroll(window, top, { axis: "y", duration: 900 }).then(() => {
+      window.history.replaceState(null, "", `#${id}`);
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
+  };
+
   const linksNode = links.length > 0 && (
-    <ul className="txt flex list-none flex-wrap gap-3">
+    <ul className="txt flex list-none flex-wrap gap-3 max-sm:flex-col">
       {links.map((l) => (
         <li key={l.label}>
           <a
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring"
+            className="btn-pill roll-host txt focus-ring max-sm:w-full"
           >
             <RollText text={l.label} />
           </a>
@@ -89,21 +99,19 @@ export default function ProjectView({ slug }) {
   );
 
   const slideFor = (id) => {
-    // The "other projects" slide (mobile only; on desktop it is a separate panel below) comes after the last content slide.
-    const isLast = id === anchors[anchors.length - 2];
-    if (id === OTHERS_ANCHOR) return closing;
-    if (id === GALLERY_SLIDE) {
-      return <GalleryCarousel items={proyecto.gallery} />;
-    }
     if (id === "overview") {
       return (
-        <div className="flex flex-col gap-8 sm:gap-10">
+        <div className="flex flex-col gap-8">
+          <Link href={`${localize("/")}#proyectos`} className="btn-pill roll-host txt focus-ring w-fit">
+            <span aria-hidden="true">←</span>
+            <RollText text={t.projects.backToProjects} />
+          </Link>
           <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-(--surface-muted)">
             <Image
               src={proyecto.image}
               alt={proyecto.imageAlt ?? t.projects.imageAlt(proyecto.title)}
               fill
-              sizes="(min-width: 640px) 60vw, 100vw"
+              sizes="(min-width: 640px) 40rem, 100vw"
               className="img-skel object-cover"
               {...skel}
               priority
@@ -112,14 +120,14 @@ export default function ProjectView({ slug }) {
 
           <div className="flex flex-col gap-2">
             <h1 className="titulo text-3xl leading-[1.1] sm:text-4xl">{proyecto.title}</h1>
-            <p className="txt text-(--gris)">
+            <p className="txt text-(--suave)">
               {/* The separator stays with its tag, so no line starts with a dot. */}
               {displayTags.map((tag, i) => (
                 <Fragment key={tag}>
                   {/* The space sits outside the nowrap span: it is the break point. */}
                   <span className="whitespace-nowrap">
                     {tag}
-                    {i < displayTags.length - 1 ? " ·" : ""}
+                    {i < displayTags.length - 1 ? " /" : ""}
                   </span>{" "}
                 </Fragment>
               ))}
@@ -135,11 +143,11 @@ export default function ProjectView({ slug }) {
               <dl className="txt grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-x-8">
                 {[
                   [t.projects.role, proyecto.role],
-                  [t.projects.stack, proyecto.stack.join(" · ")],
+                  [t.projects.stack, proyecto.stack.join(" / ")],
                   [t.projects.scope, proyecto.scope],
                 ].map(([label, value]) => (
                   <div key={label} className="contents">
-                    <dt className="text-(--gris)">{label}</dt>
+                    <dt className="text-(--suave)">{label}</dt>
                     <dd>{value}</dd>
                   </div>
                 ))}
@@ -151,10 +159,29 @@ export default function ProjectView({ slug }) {
               </section>
 
               {proyecto.gallery && (
-                <div className="hidden sm:block">
-                  <GalleryCarousel items={proyecto.gallery} />
-                </div>
+                <GalleryCarousel
+                  items={
+                    proyecto.video
+                      ? [{ ...proyecto.video, type: "video", alt: proyecto.video.title }, ...proyecto.gallery]
+                      : proyecto.gallery
+                  }
+                />
               )}
+              {/* Visible text about the video, for search and AI engines. */}
+              {proyecto.video && <p className="txt text-sm text-(--suave)">{proyecto.video.description}</p>}
+
+              <nav aria-label={proyecto.title}>
+                <ol className="txt flex list-none flex-col gap-1">
+                  {proyecto.sections.map((s, n) => (
+                    <li key={s.slug} className="flex gap-3">
+                      <span className="w-4 shrink-0 text-(--azul)">{n + 1}</span>
+                      <a href={`#${s.slug}`} onClick={(e) => goToSection(e, s.slug)} className="rounded-sm underline-offset-4 focus-ring sm:hover:text-(--azul) sm:hover:underline">
+                        {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             </>
           )}
         </div>
@@ -165,7 +192,7 @@ export default function ProjectView({ slug }) {
     return (
       <section className="flex flex-col gap-3">
         <h2 className="titulo text-2xl">
-          {i + 1}. {section.title}
+          <span className="text-(--azul)">{i + 1}.</span> {section.title}
         </h2>
         {section.intro && <p className="txt">{section.intro}</p>}
         <ul className="flex flex-col gap-3">
@@ -200,7 +227,7 @@ export default function ProjectView({ slug }) {
         </ul>
         {section.documents && (
           <div className="mt-2 flex flex-col gap-3">
-            <h3 className="titulo text-lg text-(--gris)">
+            <h3 className="titulo text-lg text-(--suave)">
               {t.projects.process}
             </h3>
             <ul className="grid list-none gap-4 sm:grid-cols-2">
@@ -214,7 +241,7 @@ export default function ProjectView({ slug }) {
         )}
         {section.uiKit && (
           <div className="mt-2 flex flex-col gap-3">
-            <h3 className="titulo text-lg text-(--gris)">{t.projects.uiKit}</h3>
+            <h3 className="titulo text-lg text-(--suave)">{t.projects.uiKit}</h3>
             <ul className="grid list-none gap-4 sm:grid-cols-2">
               {section.uiKit.items.map((item) => (
                 <li key={item.title}>
@@ -231,7 +258,7 @@ export default function ProjectView({ slug }) {
               href={section.uiKit.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="roll-host txt mt-1 inline-flex w-fit items-center gap-2 rounded-full border border-(--gris) px-4 py-2 focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
+              className="btn-pill roll-host txt focus-ring w-fit max-sm:w-full"
             >
               <RollText text={t.projects.openUiKit} />
               <span aria-hidden="true">↗</span>
@@ -243,33 +270,14 @@ export default function ProjectView({ slug }) {
   };
 
   return (
-    <div className="w-full h-full flex flex-col sm:h-auto sm:gap-8">
-      <SlideCarousel
-        homeHref={localize("/")}
-        className="panel-sm"
-        names={slideIds.map((id) =>
-          id === GALLERY_SLIDE
-            ? t.projects.gallery
-            : getAnchorLabel(proyecto, id, {
-                overview: t.projects.description,
-                others: t.projects.otherProjects,
-              }),
-        )}
-        desktopClassName="sm:flex sm:flex-col sm:gap-10"
-        slides={slideIds.map((id) => ({
-          key: id,
-          id: id === OTHERS_ANCHOR || id === GALLERY_SLIDE ? undefined : id,
-          node: (
-            <div className="h-full overflow-y-auto scroll-thin sm:h-auto sm:overflow-visible">
-              {slideFor(id)}
-            </div>
-          ),
-          className: `slide-panel scroll-mt-8 ${id === OTHERS_ANCHOR || id === GALLERY_SLIDE ? "sm:hidden" : ""}`,
-        }))}
-      />
-      <div id={OTHERS_ANCHOR} className="hidden sm:block panel scroll-mt-8">
+    <SubPage
+      pages={anchors
+        .filter((id) => id !== OTHERS_ANCHOR)
+        .map((id) => ({ key: id, id, node: slideFor(id) }))}
+    >
+      <div id={OTHERS_ANCHOR} className="scroll-mt-8 border-t border-(--gris) pt-8">
         {closing}
       </div>
-    </div>
+    </SubPage>
   );
 }

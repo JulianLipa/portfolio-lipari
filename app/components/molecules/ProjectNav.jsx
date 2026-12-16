@@ -66,7 +66,7 @@ export default function ProjectNav({ project }) {
               className={`roll-host txt block py-1 transition-colors duration-300 ${
                 id === active
                   ? "text-(--negro)"
-                  : "text-(--gris) sm:hover:text-(--negro)"
+                  : "text-(--suave) sm:hover:text-(--negro)"
               }`}
             >
               <RollText
