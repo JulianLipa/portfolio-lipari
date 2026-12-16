@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 const COLORS = ["#16a34a", "#0000ff", "#f59e0b", "#ef4444", "#ec4899", "#06b6d4"];
@@ -11,9 +11,11 @@ const DURATION = 3500;
 // value; skipped entirely under prefers-reduced-motion.
 export default function Confetti({ fire }) {
   const canvasRef = useRef(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!fire || !mounted) return;

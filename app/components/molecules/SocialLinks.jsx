@@ -6,7 +6,7 @@ import Tooltip from "../atoms/Tooltip";
 const SOCIALS = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/julianlipari",
+    href: "https://www.instagram.com/julian.lipari",
     icon: (
       <>
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -58,7 +58,7 @@ export default function SocialLinks() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={name}
-              className="flex items-center justify-center w-8 h-8 rounded-full border border-(--gris) text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
+              className="flex items-center justify-center h-10 w-10 rounded-full border border-(--gris) text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
             >
               <svg
                 width="16"
