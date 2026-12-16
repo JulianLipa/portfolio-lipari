@@ -62,7 +62,6 @@ export const VERSIONING = [
 export const COMPONENT_INDEX = [
   ["Tooltip", "Átomo", "Etiqueta de un control (cartel del mouse o foco de teclado).", "Solo teclado/mouse; nunca al tocar."],
   ["IconButton", "Átomo", "Botón circular con ícono.", "Requiere label."],
-  ["FilterChip", "Átomo", "Chip de filtro con unión entre activos.", "aria-pressed."],
   ["RollText", "Átomo", "Texto con efecto slot al hover.", "Copia accesible con sr-only."],
   ["TransitionText", "Átomo", "Entrada carácter a carácter.", "Respeta reduced-motion."],
   ["Collapse", "Átomo", "Altura animada con inert al cerrar.", "Contenido oculto fuera del orden de tab."],
@@ -78,13 +77,14 @@ export const COMPONENT_INDEX = [
   ["RotatingWords", "Molécula", "Palabras rotativas.", "Versión estática para lectores."],
   ["SiteMenu", "Molécula", "Menú ☰ con navegación y ajustes.", "aria-expanded, inert al cerrar."],
   ["TechStack", "Molécula", "Íconos de herramientas.", "alt con el nombre de la herramienta."],
-  ["SlideCarousel / MobileHeader", "Organismo", "Carrusel mobile con paginador y ajustes.", "Pestañas con aria-selected."],
+  ["SlideCarousel / MobileHeader", "Organismo", "Carrusel mobile con paginador; el header vive en AppShell.", "Pestañas con aria-selected."],
   ["HeroPanel / IntroPanel", "Organismo", "Presentación y panel persistente.", "El h1 no vive aquí."],
   ["ProjectsCarousel / ProjectView", "Organismo", "Listado y caso de estudio.", "Un h1 por página."],
   ["AboutView / ConceptMap", "Organismo", "Sobre mí y mapa de términos.", "Teclado y aria-pressed."],
   ["PinterestPanel / SpotifyPanel", "Organismo", "Referencias y música.", "alt por pin; iframes con title."],
-  ["ContactView", "Organismo", "Formulario de contacto.", "Errores anunciados, honeypot."],
-  ["SkeletonLayout", "Organismo", "Layout universal de carga.", "role=status."],
+  ["ContactView / ContactChat", "Organismo", "Contacto como chat conversacional.", "role=log, Enter seguro con IME, honeypot."],
+  ["PageSkeletons", "Organismo", "Skeletons por ruta sobre el mismo shell que la página.", "role=status, sin saltos de layout."],
+  ["LinkPending", "Átomo", "Atenúa un link mientras navega.", "Anuncia \"Cargando…\"."],
 ];
 
 export const CHANGELOG = [

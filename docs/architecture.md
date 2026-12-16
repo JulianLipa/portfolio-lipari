@@ -68,9 +68,9 @@ Catálogo completo en [COMPONENTS.md](../COMPONENTS.md).
 | `LanguageContext` | idioma activo | URL + cookie `language` |
 | `CursorTagContext` | cartel que sigue al mouse | `localStorage` |
 
-## Formulario de contacto
+## Contacto (chat)
 
-`ContactView` (cliente) y `/api/contact` (servidor) comparten `lib/contact.js`:
+`ContactChat` (cliente) y `/api/contact` (servidor) comparten `lib/contact.js`:
 mismos límites y saneado. El servidor suma CORS, límite de tasa y honeypot, y
 envía con Resend a la casilla del titular.
 

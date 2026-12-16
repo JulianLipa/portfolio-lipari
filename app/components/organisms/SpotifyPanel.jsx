@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { stepItem, useScrollEdges, useSnapSettle } from "../../lib/hScroll";
+import RollText from "../atoms/RollText";
+import { SPOTIFY_URL } from "../../lib/socials";
 import CarouselArrows from "../molecules/CarouselArrows";
 import { ARTISTS } from "../../data/artistas";
 import { useLanguage } from "../../i18n/LanguageContext";
+
+const ROW = { align: "start", axis: "x" };
 
 // Horizontal carousel of Spotify artist embeds (the tall player: top tracks
 // list). Native scroll-snap on touch; arrows on desktop.
@@ -11,42 +16,22 @@ export default function SpotifyPanel() {
   const { t } = useLanguage();
   const s = t.about.spotify;
   const trackRef = useRef(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const update = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 0);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
-  };
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const step = (dir) => {
-    const el = trackRef.current;
-    const card = el.firstElementChild;
-    el.scrollBy({
-      left: dir * (card.offsetWidth + 12),
-      behavior: "smooth",
-    });
-  };
+  const { canPrev, canNext } = useScrollEdges(trackRef, ROW);
+  useSnapSettle(trackRef, ROW);
+  const step = (dir) => stepItem(trackRef.current, dir, ROW);
 
   return (
     <section
       data-cursor="spotify"
-      className="panel flex h-full flex-col sm:h-auto"
+      className="flex flex-col"
       aria-label={s.ariaLabel}
     >
       {/* The scroller sits inside the card's padding (see "Scrollbars" in STYLES.md). */}
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
+      <div className="flex flex-col gap-4">
         <div className="flex shrink-0 items-start justify-between gap-4">
           <div>
             <h2 className="titulo text-[1.625rem] leading-[1.15] sm:text-3xl">{s.title}</h2>
-            <p className="txt mt-2 text-(--gris)">{s.lead}</p>
+            <p className="txt mt-2 text-(--suave)">{s.lead}</p>
           </div>
           <div className="hidden sm:block">
             <CarouselArrows
@@ -62,8 +47,7 @@ export default function SpotifyPanel() {
 
         <ul
           ref={trackRef}
-          onScroll={update}
-          className="no-scrollbar flex list-none snap-x snap-mandatory gap-3 overflow-x-auto"
+          className="no-scrollbar flex list-none snap-x snap-mandatory gap-4 overflow-x-auto"
         >
           {ARTISTS.map((a) => (
             <li key={a.id} className="w-[min(18.5rem,80%)] shrink-0 snap-start">
@@ -77,6 +61,11 @@ export default function SpotifyPanel() {
             </li>
           ))}
         </ul>
+        {SPOTIFY_URL && (
+          <a href={SPOTIFY_URL} target="_blank" rel="noopener noreferrer" className="btn-pill roll-host txt focus-ring w-fit max-sm:w-full">
+            <RollText text={s.follow} />
+          </a>
+        )}
       </div>
     </section>
   );

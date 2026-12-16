@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useCursorTagSetting } from "../../prefs/CursorTagContext";
 import { photoHotspotAt } from "../../data/photoHotspots";
@@ -24,6 +24,8 @@ const targetFor = (el, x, y) => {
       key: `tip:${tipped.dataset.cursorTip}`,
       tip: tipped.dataset.cursorTip,
     };
+  // Buttons and links explain themselves (HoverTip): no chatter over them.
+  if (el.closest("button, a, [role=slider]")) return null;
   const zone = el.closest("[data-cursor]");
   if (!zone) return null;
   const key = zone.dataset.cursor;
@@ -41,15 +43,24 @@ const targetFor = (el, x, y) => {
   return { key };
 };
 
+const HOVER = "(hover: hover) and (pointer: fine)";
+const subscribeHover = (cb) => {
+  const q = window.matchMedia(HOVER);
+  q.addEventListener("change", cb);
+  return () => q.removeEventListener("change", cb);
+};
+
 // Pill that trails the mouse: short messages in a few key zones plus the hover
 // hints of every Tooltip. Pointer devices only; can be turned off in settings.
 export default function CursorTag() {
   const { t } = useLanguage();
   const { enabled: allowed } = useCursorTagSetting();
   const copyRef = useRef(t.cursor);
-  copyRef.current = t.cursor;
+  useEffect(() => {
+    copyRef.current = t.cursor;
+  });
 
-  const [canHover, setCanHover] = useState(false);
+  const canHover = useSyncExternalStore(subscribeHover, () => window.matchMedia(HOVER).matches, () => false);
   const [text, setText] = useState("");
   const [visible, setVisible] = useState(false);
   const [pop, setPop] = useState(0);
@@ -57,14 +68,6 @@ export default function CursorTag() {
   const shown = useRef(false);
   const pos = useRef({ x: -200, y: -200, tx: -200, ty: -200 });
   const state = useRef({ key: null, last: "", holdUntil: 0 });
-
-  useEffect(() => {
-    const q = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setCanHover(q.matches);
-    const onChange = (e) => setCanHover(e.matches);
-    q.addEventListener("change", onChange);
-    return () => q.removeEventListener("change", onChange);
-  }, []);
 
   const active = canHover && allowed;
 

@@ -56,7 +56,7 @@ export default function SiteMenu() {
 
   const linkClass = (active) =>
     `roll-host txt flex w-fit items-center transition-colors duration-300 focus-ring rounded ${
-      active ? "text-(--negro)" : "text-(--gris) sm:hover:text-(--negro)"
+      active ? "text-(--negro)" : "text-(--suave) sm:hover:text-(--negro)"
     }`;
   const navLink = (href, active, label) => (
     <Link
@@ -80,7 +80,7 @@ export default function SiteMenu() {
           <nav aria-label={s.title} className="flex flex-col gap-2">
             {navLink("/", path === "/", s.home)}
             {navLink("/sobre-mi", path === "/sobre-mi", s.about)}
-            <p className="txt mt-1 text-[.85em] text-(--gris)">{s.projects}</p>
+            <p className="txt mt-1 text-[.85em] text-(--suave)">{s.projects}</p>
             <ul className="flex list-none flex-col gap-2 pl-3">
               {getProyectos(lang).map((p) => (
                 <li key={p.slug}>
@@ -105,10 +105,10 @@ export default function SiteMenu() {
               aria-label={s.cursorTag}
               data-cursor="switch"
               onClick={toggleCursorTag}
-              className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 focus-ring ${
+              className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 focus-ring ${
                 checked
                   ? "border-[#0445af] bg-[#0445af] text-white"
-                  : "border-(--gris) text-(--gris) sm:hover:border-(--negro) sm:hover:text-(--negro)"
+                  : "border-(--gris) text-(--suave) sm:hover:border-(--negro) sm:hover:text-(--negro)"
               }`}
             >
               <CursorClickIcon />

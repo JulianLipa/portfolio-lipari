@@ -26,7 +26,32 @@ const clean = (value, { multiline = false } = {}) => {
 };
 
 // Returns { values, invalid } where `invalid` lists the failing field names.
-export function validateContact(input = {}) {
+export const MAX_LINKS = 5;
+export const MAX_FILES = 5;
+// Base64 characters across all files: hosts cap a request body near 4.5 MB.
+export const MAX_ATTACHMENT_CHARS = 4_000_000;
+export const FILE_TYPES =
+  /^(image\/(jpeg|png|webp|gif)|audio\/(webm|mp4|ogg|mpeg|wav))(;.*)?$/;
+
+export const isEmail = (value) =>
+  EMAIL_RE.test(clean(value).slice(0, MAX_EMAIL));
+
+// http(s) addresses only; "www.x.com" and "x.com/page" get https.
+export function normalizeLink(value) {
+  const raw = clean(value);
+  if (!raw || /\s/.test(raw) || raw.length > 500) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`);
+    return /^https?:$/.test(url.protocol) && url.hostname.includes(".")
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+// `hasAudio`: a voice message stands in for the written description.
+export function validateContact(input = {}, { hasAudio = false } = {}) {
   const name = clean(input.name).slice(0, MAX_NAME);
   const email = clean(input.email).slice(0, MAX_EMAIL).toLowerCase();
   const description = clean(input.description, { multiline: true });
@@ -36,7 +61,7 @@ export function validateContact(input = {}) {
   if (!name || !NAME_RE.test(name)) invalid.push("name");
   if (!EMAIL_RE.test(email)) invalid.push("email");
   if (
-    description.length < MIN_DESCRIPTION ||
+    (!hasAudio && description.length < MIN_DESCRIPTION) ||
     description.length > MAX_DESCRIPTION
   )
     invalid.push("description");

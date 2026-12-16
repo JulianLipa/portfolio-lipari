@@ -9,7 +9,7 @@ export default function ColorPalette({ palettes }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <h3 className="titulo text-lg text-(--gris)">{t.projects.palette}</h3>
+      <h3 className="titulo text-lg text-(--suave)">{t.projects.palette}</h3>
       {palettes.map((palette, i) => (
         <div key={palette.title ?? i} className="flex flex-col gap-3">
           {palette.title && (
@@ -19,17 +19,17 @@ export default function ColorPalette({ palettes }) {
             {palette.colors.map((color) => (
               <li
                 key={color.name}
-                className="flex flex-col overflow-hidden rounded-2xl border border-(--gris) bg-(--surface)"
+                className="flex flex-col gap-2"
               >
                 <div
                   role="img"
                   aria-label={`${color.name} ${color.value}`}
-                  className="h-16 w-full border-b border-(--gris)"
+                  className="h-16 w-full rounded-xl border border-(--gris)"
                   style={{ backgroundColor: color.value }}
                 />
-                <div className="txt flex flex-col gap-0.5 p-3">
+                <div className="txt flex flex-col gap-0.5">
                   <span className="font-semibold">{color.name}</span>
-                  <span className="text-[.85em] text-(--gris)">
+                  <span className="text-[.85em] text-(--suave)">
                     {color.role}
                   </span>
                   <code className="text-[.85em]">{color.value}</code>

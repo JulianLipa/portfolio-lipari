@@ -13,7 +13,7 @@ export default function ProjectCta() {
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col items-start gap-3 rounded-2xl border border-(--gris) p-5"
+      className="flex flex-col items-start gap-3 max-sm:items-stretch"
     >
       <h2 id={titleId} className="titulo text-xl sm:text-2xl">
         {t.projects.ctaTitle}
@@ -22,7 +22,7 @@ export default function ProjectCta() {
       <Link
         data-cursor="cta"
         href={localize("/contacto")}
-        className="roll-host txt rounded-full border border-(--negro) bg-(--negro) px-4 py-2 text-(--surface) focus-ring"
+        className="roll-host txt rounded-full border border-(--azul) bg-(--azul) inline-flex h-10 items-center justify-center px-4 text-white focus-ring max-sm:flex max-sm:w-full max-sm:justify-center max-sm:text-center"
       >
         <RollText text={t.intro.workTogether} />
       </Link>

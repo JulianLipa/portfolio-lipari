@@ -11,7 +11,10 @@
    ```
 2. **Datos** en `app/data/proyectos.js`: `slug`, `title`, `tags`, `image`,
    **`imageAlt`**, `oneLiner`, `role`, `stack`, `scope`, `description`,
-   `gallery`, `sections`, `links`.
+   `gallery`, `sections`, `links`. Cada ítem de `gallery` lleva `title` (corto y
+   descriptivo, es lo que muestra el visor a pantalla completa; máx. 2 renglones
+   en móvil) y `alt` (descripción completa para lectores de pantalla). Ambos se
+   traducen en `proyectos.en.js`.
 3. **Inglés** en `app/data/proyectos.en.js`, por el mismo `slug`: solo textos y
    `alt` (mismo largo y orden que el original).
 4. **SEO** en `app/lib/seo.js` → `seo.es.projects[slug]` y `seo.en.projects[slug]`
@@ -46,3 +49,18 @@
 `docs/presupuestos/editor.html` es un editor autocontenido (abrir en Chrome):
 edita el contenido, previsualiza y exporta a PDF con cada página ajustada a su
 contenido. Guarda en el navegador y permite exportar/importar JSON.
+
+
+## CV descargable (Sobre mí)
+
+El botón "Descargar CV" del Resumen aparece solo si existe el archivo. Copiarlo en
+`public/cv/` con estos nombres (`lib/cv.js` elige el del idioma de la visita, o el
+otro si falta):
+
+```
+public/cv/julian-lipari-cv-es.pdf
+public/cv/julian-lipari-cv-en.pdf
+```
+
+Sin archivos no hay botón ni link roto. Los datos del Resumen (título secundario,
+certificación, idiomas…) están en `about.facts` de `i18n/translations.js`.

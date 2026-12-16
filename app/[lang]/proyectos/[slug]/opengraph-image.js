@@ -16,6 +16,6 @@ export default async function Image({ params }) {
   return ogCard({
     eyebrow: lang === "es" ? "Caso de estudio" : "Case study",
     title: project?.title ?? "Julián Lipari",
-    subtitle: project ? project.tags.map((t) => tags[t] ?? t).join(" · ") : "",
+    subtitle: project ? project.tags.map((t) => tags[t] ?? t).join(" / ") : "",
   });
 }

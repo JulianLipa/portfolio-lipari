@@ -167,7 +167,7 @@ export default function ZoomableImage({ src, alt }) {
   };
 
   const controlClass =
-    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-(--gris) bg-(--surface) text-(--negro) text-lg leading-none focus-ring";
+    "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-(--gris) bg-(--surface) text-(--negro) text-lg leading-none focus-ring";
 
   return (
     <div className="relative h-full w-full">

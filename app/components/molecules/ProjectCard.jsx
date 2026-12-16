@@ -4,6 +4,7 @@ import Image from "next/image";
 import { skel } from "../../lib/skel";
 import Link from "next/link";
 import TransitionText from "../atoms/TransitionText";
+import LinkPending from "../atoms/LinkPending";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 export default function ProjectCard({ slug, title, tags, image, imageAlt }) {
@@ -14,7 +15,7 @@ export default function ProjectCard({ slug, title, tags, image, imageAlt }) {
     <Link
       data-cursor="card"
       href={localize(`/proyectos/${slug}`)}
-      className="block w-full h-full overflow-hidden bg-(--surface) rounded-2xl border border-(--gris) sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
+      className="relative block w-full h-full overflow-hidden bg-(--surface) rounded-2xl border border-(--gris) sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
     >
       <article className="w-full h-full">
         <div className="relative w-full aspect-video overflow-hidden bg-(--surface-muted)">
@@ -32,12 +33,13 @@ export default function ProjectCard({ slug, title, tags, image, imageAlt }) {
           <h3 className="titulo text-xl">{title}</h3>
           <TransitionText
             as="p"
-            className="txt text-[.85em] text-(--gris)"
-            text={displayTags.join(" · ")}
+            className="txt text-[.85em] text-(--suave)"
+            text={displayTags.join(" / ")}
             charDelay={6}
           />
         </div>
       </article>
+      <LinkPending overlay />
     </Link>
   );
 }

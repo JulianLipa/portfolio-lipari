@@ -1,6 +1,7 @@
 "use client";
 
-import ArrowUpRightIcon from "../atoms/ArrowUpRightIcon";
+import { useState } from "react";
+import Lightbox from "../molecules/Lightbox";
 import { skel } from "../../lib/skel";
 import RollText from "../atoms/RollText";
 import { BOARD_URL } from "../../lib/pinterest";
@@ -8,31 +9,37 @@ import { useLanguage } from "../../i18n/LanguageContext";
 
 const alt = (title) => (title.length > 100 ? `${title.slice(0, 97)}…` : title);
 
-// Masonry of the board's pins. Each image links to its own pin.
+// Masonry of the board's pins. Images open in the site's full-screen viewer.
 export default function PinterestPanel({ pins = [] }) {
   const { t } = useLanguage();
   const p = t.pinterest;
+  const [index, setIndex] = useState(null);
+  const items = pins.map((pin) => ({
+    src: pin.src.replace("/474x/", "/736x/"),
+    alt: p.pinAlt(alt(pin.title)),
+    title: alt(pin.title) || p.title,
+  }));
 
   return (
     <section
       data-cursor="pinterest"
-      className="panel flex h-full flex-col sm:h-auto"
+      className="flex flex-col"
       aria-label={p.ariaLabel}
     >
       {/* The scroller sits inside the card's padding (see "Scrollbars" in STYLES.md). */}
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
+      <div className="flex flex-col gap-4">
         <h2 className="titulo shrink-0 text-[1.625rem] leading-[1.15] sm:text-3xl">{p.title}</h2>
 
         {pins.length > 0 && (
-          <ul className="columns-2 gap-3 sm:columns-3 lg:columns-4">
-            {pins.map((pin) => (
+          <ul className="columns-2 gap-3 sm:columns-3 lg:columns-3">
+            {pins.map((pin, i) => (
               <li key={pin.href} className="mb-3 break-inside-avoid">
-                <a
-                  href={pin.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${p.viewPin}: ${alt(pin.title)}`}
-                  className="roll-host group relative block overflow-hidden rounded-2xl focus-ring"
+                <button
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-haspopup="dialog"
+                  aria-label={t.projects.openImage(p.pinAlt(alt(pin.title)))}
+                  className="block w-full cursor-zoom-in overflow-hidden rounded-2xl focus-ring focus-ring-inset"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -43,15 +50,7 @@ export default function PinterestPanel({ pins = [] }) {
                     className="img-skel block h-auto min-h-32 w-full"
                     {...skel}
                   />
-                  <span className="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-black/50 text-white opacity-0 transition-opacity duration-300 group-focus-visible:opacity-100 sm:flex sm:group-hover:opacity-100">
-                    <span className="txt whitespace-nowrap text-sm">
-                      <RollText text={p.viewPin} />
-                    </span>
-                    <span className="flex size-8 items-center justify-center rounded-full bg-white text-black">
-                      <ArrowUpRightIcon />
-                    </span>
-                  </span>
-                </a>
+                </button>
               </li>
             ))}
           </ul>
@@ -61,11 +60,12 @@ export default function PinterestPanel({ pins = [] }) {
           href={BOARD_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="roll-host txt cursor-pointer rounded-full border border-(--gris) bg-(--surface) px-4 py-2 transition-colors duration-300 sm:hover:border-(--negro) focus-ring w-fit"
+          className="btn-pill roll-host txt focus-ring w-fit max-sm:w-full"
         >
           <RollText text={pins.length > 0 ? p.cta : p.fallback} />
         </a>
       </div>
+      <Lightbox items={items} index={index} setIndex={setIndex} />
     </section>
   );
 }

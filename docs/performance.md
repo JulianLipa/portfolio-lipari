@@ -27,7 +27,7 @@
 
 - **Fuentes:** autoalojadas con `next/font` (sin requests a Google Fonts); `display: swap`.
 - **LCP:** la imagen principal usa `priority`; el resto, carga diferida.
-- **Skeleton:** `Skeleton`/`SkeletonLayout` y `.img-skel` (solo CSS, opacidad y
+- **Skeleton:** `Skeleton`, `PageSkeletons` y `.img-skel` (solo CSS, opacidad y
   posición de fondo; la clase se quita al cargar, sin estado de React).
 - **Hero sin parpadeo:** el título espera a que las fuentes estén cargadas y un
   skeleton reserva su lugar (CLS ≈ 0).

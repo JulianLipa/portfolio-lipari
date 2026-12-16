@@ -143,14 +143,14 @@ export default function ConceptMap() {
   return (
     <section
       data-cursor="universe"
-      className="panel flex h-full flex-col sm:h-auto"
+      className="flex flex-col"
       aria-label={u.ariaLabel}
     >
       {/* The scroller sits inside the card's padding (see "Scrollbars" in STYLES.md). */}
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto scroll-thin sm:overflow-visible">
+      <div className="flex flex-col gap-4">
         <div className="shrink-0">
           <h2 className="titulo text-[1.625rem] leading-[1.15] sm:text-3xl">{u.title}</h2>
-          <p className="txt mt-2 text-(--gris)">{u.lead}</p>
+          <p className="txt mt-2 text-(--suave)">{u.lead}</p>
         </div>
 
         <div
@@ -204,13 +204,13 @@ export default function ConceptMap() {
             <>
               <p>{blurb}</p>
               {related.length > 0 && (
-                <p className="mt-1 text-sm text-(--gris)">
-                  {u.connects} {related.map((id) => u.nodes[id][0]).join(" · ")}
+                <p className="mt-1 text-sm text-(--suave)">
+                  {u.connects} {related.map((id) => u.nodes[id][0]).join(" / ")}
                 </p>
               )}
             </>
           ) : (
-            <p className="text-(--gris)">{u.hint}</p>
+            <p className="text-(--suave)">{u.hint}</p>
           )}
         </div>
       </div>
