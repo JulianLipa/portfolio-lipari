@@ -50,5 +50,5 @@ export function proxy(request) {
 export const config = {
   // Skip API routes, Next internals and any file with an extension (images,
   // sitemap.xml, robots.txt, favicon…).
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|apple-icon|.*\\..*).*)"],
 };
