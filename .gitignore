@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.next-prod
+
+# Video originals: only the compressed .mp4 is published
+public/projects/graffo/gallery/graffo-video.MP4
