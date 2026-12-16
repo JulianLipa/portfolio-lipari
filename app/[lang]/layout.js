@@ -1,12 +1,11 @@
 import localFont from "next/font/local";
-import { Stack_Sans_Headline } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { LanguageProvider } from "../i18n/LanguageContext";
 import { ThemeProvider } from "../theme/ThemeContext";
 import { CursorTagProvider } from "../prefs/CursorTagContext";
 import AppShell from "../components/organisms/AppShell";
-import Script from "next/script";
+import { getCvHref } from "../lib/cv";
 import JsonLd from "../components/atoms/JsonLd";
 import { hasLocale, locales } from "../i18n/config";
 import {
@@ -23,15 +22,16 @@ const dotSans = localFont({
   display: "swap",
 });
 
-// Headings. Self-hosted by next/font: no request to fonts.googleapis.com.
-const stackSans = Stack_Sans_Headline({
-  subsets: ["latin", "latin-ext"],
+// Headings: Stack Sans Headline (OFL), self-hosted. It is a local file, not
+// next/font/google, because next/font has no fallback-font metrics for this
+// family and Turbopack prints "Failed to find font override values" on every
+// start. The file is Google Fonts' own Latin subset (variable, weight 200-700):
+// it covers Spanish and English text, accents, ¿¡, «», · and the ellipsis.
+const stackSans = localFont({
+  src: "../fonts/StackSansHeadline-Variable.woff2",
   variable: "--font-stack-sans",
+  weight: "200 700",
   display: "swap",
-  // next/font has no size-adjust metrics for this family. Turbopack still
-  // prints "Failed to find font override values" (harmless: it only skips the
-  // automatic fallback-font tuning); webpack honours this flag and stays quiet.
-  adjustFontFallback: false,
 });
 
 // Only /es and /en exist: anything else (a stray /favicon.svg, a typo) is a
@@ -78,11 +78,11 @@ export async function generateMetadata({ params }) {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
+  // The on-screen keyboard resizes the page (Android), so the chat's text box
+  // stays above it.
+  interactiveWidget: "resizes-content",
+  colorScheme: "light",
+  themeColor: "#ffffff",
 };
 
 export default async function RootLayout({ children, params }) {
@@ -97,15 +97,13 @@ export default async function RootLayout({ children, params }) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        {/* Sets the saved theme before hydration to avoid a flash. */}
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`}
-        </Script>
         <JsonLd data={personJsonLd(lang)} />
         <ThemeProvider>
           <LanguageProvider initialLang={lang}>
             <CursorTagProvider>
-              <AppShell>{children}</AppShell>
+              <AppShell cvHrefs={{ es: getCvHref("es"), en: getCvHref("en") }}>
+                {children}
+              </AppShell>
             </CursorTagProvider>
           </LanguageProvider>
         </ThemeProvider>

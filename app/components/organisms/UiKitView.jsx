@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Tooltip from "../atoms/Tooltip";
 import IconButton from "../atoms/IconButton";
-import FilterChip from "../atoms/FilterChip";
 import LanguageSwitcher from "../atoms/LanguageSwitcher";
 import ThemeSwitcher from "../atoms/ThemeSwitcher";
 import TransitionText from "../atoms/TransitionText";
@@ -16,7 +15,7 @@ import ChevronIcon from "../atoms/ChevronIcon";
 import CloseIcon from "../atoms/CloseIcon";
 import SunIcon from "../atoms/SunIcon";
 import MoonIcon from "../atoms/MoonIcon";
-import { fieldClass, choiceChipClass } from "../atoms/formStyles";
+import { fieldClass } from "../atoms/formStyles";
 import CarouselArrows from "../molecules/CarouselArrows";
 import CopyToggleIcon from "../molecules/CopyToggleIcon";
 import EmailCopy from "../molecules/EmailCopy";
@@ -27,7 +26,6 @@ import ProjectCard from "../molecules/ProjectCard";
 import UiKitCard from "../molecules/UiKitCard";
 import ColorPalette from "../molecules/ColorPalette";
 import Skeleton from "../atoms/Skeleton";
-import SkeletonLayout from "./SkeletonLayout";
 import {
   AUDIENCE,
   CHANGELOG,
@@ -43,7 +41,7 @@ import {
   VERSIONING,
 } from "../../data/uiKitDocs";
 import { useLanguage } from "../../i18n/LanguageContext";
-import { BUDGETS, MIN_DESCRIPTION } from "../../lib/contact";
+import { MIN_DESCRIPTION } from "../../lib/contact";
 
 const SECTIONS = [
   ["documentacion", "Documentación"],
@@ -91,7 +89,7 @@ const TYPE_SCALE = [
 ];
 
 const SURFACES = [
-  ["panel", "Card flotante siempre", "padding 2rem · radio 1.5rem · sombra"],
+  ["panel", "Card flotante siempre", "padding 2rem / radio 1.5rem / sombra"],
   [
     "slide-panel",
     "Card en móvil, plana desde sm",
@@ -148,7 +146,7 @@ function Section({ id, title, intro, children }) {
     <section id={id} className="panel scroll-mt-8 flex flex-col gap-6">
       <header className="flex flex-col gap-2">
         <h2 className="titulo text-2xl">{title}</h2>
-        {intro && <p className="txt text-(--gris)">{intro}</p>}
+        {intro && <p className="txt text-(--suave)">{intro}</p>}
       </header>
       {children}
     </section>
@@ -187,7 +185,7 @@ function Block({ title, children }) {
 
 function StateLabel({ children }) {
   return (
-    <span className="txt block w-full text-xs tracking-wide text-(--gris) uppercase">
+    <span className="txt block w-full text-xs tracking-wide text-(--suave) uppercase">
       {children}
     </span>
   );
@@ -196,13 +194,10 @@ function StateLabel({ children }) {
 export default function UiKitView() {
   const { localize } = useLanguage();
   const [activeSection, setActiveSection] = useState(SECTIONS[0][0]);
-  const [chip, setChip] = useState("UX/UI");
   const [open, setOpen] = useState(false);
   const [confetti, setConfetti] = useState(0);
   const [word, setWord] = useState(0);
-  const [budget, setBudget] = useState(BUDGETS[1]);
   const [desc, setDesc] = useState("");
-  const [shake, setShake] = useState(0);
   const [copied, setCopied] = useState(false);
   const words = ["Diseño", "Design", "Diseñar"];
 
@@ -238,7 +233,7 @@ export default function UiKitView() {
         <div className="flex flex-col gap-2">
           <Link
             href={localize("/")}
-            className="roll-host txt flex w-fit items-center gap-1 text-(--gris) transition-colors duration-300 sm:hover:text-(--negro) focus-ring rounded"
+            className="roll-host txt flex w-fit items-center gap-1 text-(--suave) transition-colors duration-300 sm:hover:text-(--negro) focus-ring rounded"
           >
             <ChevronIcon direction="left" />
             <RollText text="Volver al portfolio" />
@@ -268,7 +263,7 @@ export default function UiKitView() {
                   className={`roll-host txt block py-1 transition-colors duration-300 ${
                     id === activeSection
                       ? "text-(--negro)"
-                      : "text-(--gris) sm:hover:text-(--negro)"
+                      : "text-(--suave) sm:hover:text-(--negro)"
                   }`}
                 >
                   <RollText text={label} />
@@ -283,7 +278,7 @@ export default function UiKitView() {
           <Section
             id="documentacion"
             title="Documentación"
-            intro={`Versión ${UI_KIT_VERSION} · actualizado ${UI_KIT_UPDATED}. Fuente de verdad de la interfaz del sitio: tokens, componentes, reglas de uso y de calidad.`}
+            intro={`Versión ${UI_KIT_VERSION} / actualizado ${UI_KIT_UPDATED}. Fuente de verdad de la interfaz del sitio: tokens, componentes, reglas de uso y de calidad.`}
           >
             <Block title="Objetivo">
               <p className="txt">{OBJECTIVE}</p>
@@ -294,7 +289,7 @@ export default function UiKitView() {
                 {AUDIENCE.map(([who, what]) => (
                   <div key={who} className="contents">
                     <dt className="font-semibold">{who}</dt>
-                    <dd className="text-(--gris)">{what}</dd>
+                    <dd className="text-(--suave)">{what}</dd>
                   </div>
                 ))}
               </dl>
@@ -307,7 +302,7 @@ export default function UiKitView() {
                     key={name}
                     className="flex gap-3 rounded-2xl border border-(--gris) p-4"
                   >
-                    <span className="titulo text-(--gris)">{i + 1}</span>
+                    <span className="titulo text-(--suave)">{i + 1}</span>
                     <span className="txt">
                       <strong className="font-semibold">{name}.</strong> {text}
                     </span>
@@ -330,7 +325,7 @@ export default function UiKitView() {
                     {SUPPORT.map(([a, b, c]) => (
                       <tr key={a} className="border-t border-(--gris)">
                         <td className="p-3">{a}</td>
-                        <td className="p-3 text-(--gris)">{b}</td>
+                        <td className="p-3 text-(--suave)">{b}</td>
                         <td className="p-3">{c}</td>
                       </tr>
                     ))}
@@ -365,7 +360,7 @@ export default function UiKitView() {
                 {VERSIONING.map(([k, v]) => (
                   <div key={k} className="contents">
                     <dt className="font-semibold">{k}</dt>
-                    <dd className="text-(--gris)">{v}</dd>
+                    <dd className="text-(--suave)">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -405,7 +400,7 @@ export default function UiKitView() {
                   />
                   <div className="txt flex flex-col gap-1 p-3">
                     <code className="font-semibold">{name}</code>
-                    <span className="text-[.85em] text-(--gris)">{use}</span>
+                    <span className="text-[.85em] text-(--suave)">{use}</span>
                     <span className="text-[.85em]">
                       Claro <code>{light}</code>
                     </span>
@@ -433,15 +428,15 @@ export default function UiKitView() {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-2 rounded-2xl border border-(--gris) p-5">
-                <code className="txt text-[.85em] text-(--gris)">.titulo</code>
+                <code className="txt text-[.85em] text-(--suave)">.titulo</code>
                 <p className="titulo text-4xl">Aa Bb Cc</p>
-                <p className="titulo text-lg">Stack Sans Headline · 200–700</p>
+                <p className="titulo text-lg">Stack Sans Headline / 200–700</p>
                 <p className="titulo text-lg font-black">Black 900 (nombre)</p>
               </div>
               <div className="flex flex-col gap-2 rounded-2xl border border-(--gris) p-5">
-                <code className="txt text-[.85em] text-(--gris)">.txt</code>
+                <code className="txt text-[.85em] text-(--suave)">.txt</code>
                 <p className="txt text-4xl">Aa Bb Cc</p>
-                <p className="txt text-lg">42dot Sans · 100–900 variable</p>
+                <p className="txt text-lg">42dot Sans / 100–900 variable</p>
                 <p className="txt text-lg font-semibold">Semibold 600</p>
               </div>
             </div>
@@ -453,7 +448,7 @@ export default function UiKitView() {
                   className="flex flex-col gap-1 p-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
                 >
                   <p className={`${family} ${cls} min-w-0`}>{use}</p>
-                  <code className="txt shrink-0 text-[.85em] text-(--gris)">
+                  <code className="txt shrink-0 text-[.85em] text-(--suave)">
                     .{family} {size}
                   </code>
                 </div>
@@ -490,8 +485,8 @@ export default function UiKitView() {
                         style={{ width: px }}
                       />
                       <code>{cls}</code>
-                      <span className="text-(--gris)">
-                        {px} · {use}
+                      <span className="text-(--suave)">
+                        {px} / {use}
                       </span>
                     </li>
                   ))}
@@ -510,7 +505,7 @@ export default function UiKitView() {
                         }`}
                       />
                       <code>{cls}</code>
-                      <span className="text-(--gris)">{use}</span>
+                      <span className="text-(--suave)">{use}</span>
                     </li>
                   ))}
                 </ul>
@@ -537,7 +532,7 @@ export default function UiKitView() {
                 >
                   <div className={`${cls} txt`}>
                     <code>.{cls}</code>
-                    <p className="mt-2 text-(--gris)">{detail}</p>
+                    <p className="mt-2 text-(--suave)">{detail}</p>
                   </div>
                   <p className="txt text-[.85em]">{desc}</p>
                 </div>
@@ -585,7 +580,7 @@ export default function UiKitView() {
             <Demo title="Enlace con ícono" code="roll-host … <ChevronIcon />">
               <Link
                 href={localize("/")}
-                className="roll-host txt flex items-center gap-1 text-(--gris) transition-colors duration-300 sm:hover:text-(--negro) focus-ring rounded"
+                className="roll-host txt flex items-center gap-1 text-(--suave) transition-colors duration-300 sm:hover:text-(--negro) focus-ring rounded"
               >
                 <ChevronIcon direction="left" />
                 <RollText text="Volver a proyectos" />
@@ -616,62 +611,8 @@ export default function UiKitView() {
           <Section
             id="chips"
             title="Chips y badges"
-            intro="Pastillas compactas para filtros, opciones y metadatos."
+            intro="Pastillas compactas para metadatos."
           >
-            <Demo title="FilterChip" code="<FilterChip label active />">
-              {["UX/UI", "Branding", "SEO"].map((label) => (
-                <FilterChip
-                  key={label}
-                  label={label}
-                  active={chip === label}
-                  onClick={() => setChip(chip === label ? "" : label)}
-                />
-              ))}
-            </Demo>
-            <Demo
-              title="Chips unidos"
-              code="joinLeft / joinRight"
-              className="gap-0"
-            >
-              <FilterChip
-                label="Uno"
-                active={chip === "Uno"}
-                joinRight
-                onClick={() => setChip("Uno")}
-              />
-              <FilterChip
-                label="Dos"
-                active={chip === "Dos"}
-                joinLeft
-                joinRight
-                onClick={() => setChip("Dos")}
-              />
-              <FilterChip
-                label="Tres"
-                active={chip === "Tres"}
-                joinLeft
-                onClick={() => setChip("Tres")}
-              />
-            </Demo>
-            <Demo title="Chip de opción (radio)" code="choiceChipClass + peer">
-              <div role="radiogroup" className="flex flex-wrap gap-2">
-                {BUDGETS.map((b) => (
-                  <label key={b} className="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="kit-budget"
-                      value={b}
-                      checked={budget === b}
-                      onChange={() => setBudget(b)}
-                      className="peer sr-only"
-                    />
-                    <span className={choiceChipClass}>
-                      <RollText text={b} />
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </Demo>
             <Demo title="Badge" code="rounded-full border text-xs">
               <span className="txt rounded-full border border-(--gris) px-2 py-0.5 text-xs font-semibold tracking-wide">
                 UI Kit
@@ -679,8 +620,8 @@ export default function UiKitView() {
               <span className="txt rounded-full border border-(--gris) px-2 py-0.5 text-xs font-semibold tracking-wide">
                 PDF
               </span>
-              <span className="txt text-[.85em] text-(--gris)">
-                UX/UI · Branding · SEO
+              <span className="txt text-[.85em] text-(--suave)">
+                UX/UI / Branding / SEO
               </span>
             </Demo>
           </Section>
@@ -689,7 +630,7 @@ export default function UiKitView() {
           <Section
             id="formularios"
             title="Formularios"
-            intro="Validación propia (noValidate): al fallar, el label vibra y se pone rojo 3 s sin mover el layout. Mismas reglas en front y back (app/lib/contact.js)."
+            intro="Controles de texto y estados. El contacto es un chat (ContactChat); sus reglas de validación son las mismas en front y back (app/lib/contact.js)."
           >
             <Demo title="Campo de texto" code="fieldClass" className="block">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -709,26 +650,6 @@ export default function UiKitView() {
                     defaultValue="Julián Lipari"
                   />
                 </label>
-                <label className="txt flex flex-col gap-1">
-                  <span
-                    key={shake}
-                    className={`inline-block self-start text-(--error) ${
-                      shake ? "animate-label-shake" : ""
-                    }`}
-                  >
-                    Error (label rojo + vibración)
-                  </span>
-                  <input className={fieldClass} defaultValue="mail-invalido" />
-                </label>
-                <div className="flex items-end">
-                  <button
-                    type="button"
-                    className={btn.secondary}
-                    onClick={() => setShake((s) => s + 1)}
-                  >
-                    <RollText text="Reproducir vibración" />
-                  </button>
-                </div>
               </div>
             </Demo>
             <Demo
@@ -741,7 +662,7 @@ export default function UiKitView() {
                   <span className="inline-block">Descripción del proyecto</span>
                   <span
                     className={`txt text-sm ${
-                      descOk ? "text-(--success)" : "text-(--gris)"
+                      descOk ? "text-(--success)" : "text-(--suave)"
                     }`}
                   >
                     <span
@@ -823,7 +744,7 @@ export default function UiKitView() {
             >
               <div className="txt flex flex-col gap-1 rounded-2xl border border-(--gris) bg-(--surface) p-4 transition-colors duration-300 sm:hover:border-(--negro)">
                 <h4 className="titulo text-lg">Título</h4>
-                <p className="text-(--gris)">Descripción breve de la card.</p>
+                <p className="text-(--suave)">Descripción breve de la card.</p>
               </div>
             </Demo>
             <Demo title="Herramientas" code="<TechStack />" className="block">
@@ -857,7 +778,7 @@ export default function UiKitView() {
               >
                 <CopyToggleIcon copied={copied} />
               </button>
-              <span className="txt text-[.85em] text-(--gris)">
+              <span className="txt text-[.85em] text-(--suave)">
                 {copied ? "copied=true" : "copied=false"}
               </span>
             </Demo>
@@ -873,7 +794,7 @@ export default function UiKitView() {
               <CarouselArrows canPrev canNext />
               <CarouselArrows canPrev={false} canNext />
             </Demo>
-            <Demo title="Paginador (móvil)" code="activo w-6 / h-6 · inactivo w-3 / h-3">
+            <Demo title="Paginador (móvil)" code="activo w-6 / h-6 / inactivo w-3 / h-3">
               <div className="flex gap-1.5" aria-hidden="true">
                 <span className="h-1 w-6 rounded-full bg-(--negro)" />
                 <span className="h-1 w-3 rounded-full bg-(--gris)" />
@@ -887,7 +808,7 @@ export default function UiKitView() {
             </Demo>
             <Demo
               title="Subnavegación de proyecto"
-              code="activo --negro · resto --gris"
+              code="activo --negro / resto --gris"
               className="block"
             >
               <ul className="flex flex-col gap-1">
@@ -898,7 +819,7 @@ export default function UiKitView() {
                       className={`roll-host txt block py-1 transition-colors duration-300 ${
                         i === 0
                           ? "text-(--negro)"
-                          : "text-(--gris) sm:hover:text-(--negro)"
+                          : "text-(--suave) sm:hover:text-(--negro)"
                       }`}
                     >
                       <RollText text={l} />
@@ -921,7 +842,7 @@ export default function UiKitView() {
                   <RollText text="Pasá el mouse" />
                 </button>
               </Tooltip>
-              <span className="txt text-[.85em] text-(--gris)">
+              <span className="txt text-[.85em] text-(--suave)">
                 También aparece con foco de teclado.
               </span>
             </Demo>
@@ -988,23 +909,6 @@ export default function UiKitView() {
                 Diseño con foco en <RotatingWords className="text-(--azul)" />
               </p>
             </Demo>
-            <Demo title="Vibración de label" code=".animate-label-shake">
-              <button
-                type="button"
-                className={btn.secondary}
-                onClick={() => setShake((s) => s + 1)}
-              >
-                <RollText text="Reproducir" />
-              </button>
-              <span
-                key={shake}
-                className={`txt inline-block text-(--error) ${
-                  shake ? "animate-label-shake" : ""
-                }`}
-              >
-                Mail de contacto
-              </span>
-            </Demo>
             <ul className="txt flex list-none flex-col gap-1 text-[.9em]">
               <li>
                 <code>.animate-char-sweep</code> — carácter entra con blur +
@@ -1013,10 +917,6 @@ export default function UiKitView() {
               <li>
                 <code>.animate-page-enter</code> — fade + subida de 1rem al
                 cambiar de ruta.
-              </li>
-              <li>
-                <code>.animate-label-shake</code> — vibración horizontal lenta
-                (1,2 s × 2).
               </li>
               <li>
                 <code>.roll-host</code> / <code>.roll-char</code> — rodillo por
@@ -1041,19 +941,10 @@ export default function UiKitView() {
             <Demo title="Imagen cargando" code=".img-skel">
               <div className="img-skel aspect-video w-full max-w-sm rounded-2xl" />
             </Demo>
-            <Demo
-              title="Layout universal"
-              code='<SkeletonLayout preset="page" />'
-              className="block"
-            >
-              <SkeletonLayout preset="page" />
-            </Demo>
-            <p className="txt text-(--gris)">
-              Presets: <code>home</code>, <code>project</code> y <code>page</code>.
-              Bloques disponibles: <code>title</code>, <code>text:n</code>,{" "}
-              <code>image</code>, <code>chips</code>, <code>cards:n</code> y{" "}
-              <code>tags</code>. Las imágenes usan <code>.img-skel</code> hasta
-              que cargan (<code>lib/skel.js</code>).
+            <p className="txt text-(--suave)">
+              Cada ruta tiene su skeleton (<code>PageSkeletons</code>), armado
+              sobre el mismo shell que la página real. Las imágenes usan{" "}
+              <code>.img-skel</code> hasta que cargan (<code>lib/skel.js</code>).
             </p>
           </Section>
 
@@ -1118,9 +1009,9 @@ export default function UiKitView() {
                   {COMPONENT_INDEX.map(([name, level, purpose, a11y]) => (
                     <tr key={name} className="border-t border-(--gris) align-top">
                       <td className="p-3 font-semibold">{name}</td>
-                      <td className="p-3 text-(--gris)">{level}</td>
+                      <td className="p-3 text-(--suave)">{level}</td>
                       <td className="p-3">{purpose}</td>
-                      <td className="p-3 text-(--gris)">{a11y}</td>
+                      <td className="p-3 text-(--suave)">{a11y}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1142,12 +1033,12 @@ export default function UiKitView() {
                 >
                   <div className="flex items-baseline gap-3">
                     <span className="titulo text-xl">v{version}</span>
-                    <span className="txt text-(--gris)">{date}</span>
+                    <span className="txt text-(--suave)">{date}</span>
                   </div>
                   <ul className="txt flex flex-col gap-1">
                     {notes.map((n) => (
                       <li key={n} className="flex gap-2">
-                        <span aria-hidden="true" className="text-(--gris)">
+                        <span aria-hidden="true" className="text-(--suave)">
                           •
                         </span>
                         {n}

@@ -18,14 +18,10 @@ export default function DocumentCard({ title, image, alt, background = "#fff" })
   const [opened, setOpened] = useState(false);
 
   const open = () => {
-    document.body.style.overflow = "hidden";
     setOpened(true);
     dialogRef.current?.showModal();
   };
   const close = () => dialogRef.current?.close();
-  const restoreScroll = () => {
-    document.body.style.overflow = "";
-  };
 
   return (
     <>
@@ -34,11 +30,11 @@ export default function DocumentCard({ title, image, alt, background = "#fff" })
         onClick={open}
         aria-haspopup="dialog"
         aria-label={t.projects.openDocument(title)}
-        className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-(--gris) bg-(--surface) text-left focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)"
+        className="group flex h-full w-full cursor-pointer flex-col text-left focus-ring sm:hover:text-(--azul)"
       >
         {/* Documents are drawn on white, so the preview stays white in dark mode. */}
         <div
-          className="relative h-48 w-full"
+          className="relative h-48 w-full overflow-hidden rounded-2xl"
           style={{ backgroundColor: background }}
         >
           <Image
@@ -52,7 +48,7 @@ export default function DocumentCard({ title, image, alt, background = "#fff" })
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2 p-4">
+        <div className="flex items-center justify-between gap-2 py-3">
           <h4 className="titulo text-lg">{title}</h4>
         </div>
       </button>
@@ -60,7 +56,6 @@ export default function DocumentCard({ title, image, alt, background = "#fff" })
       <dialog
         ref={dialogRef}
         aria-label={title}
-        onClose={restoreScroll}
         // A click on the dialog itself (outside the inner sheet) is a backdrop click.
         onClick={(e) => e.target === dialogRef.current && close()}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex"
@@ -75,7 +70,7 @@ export default function DocumentCard({ title, image, alt, background = "#fff" })
                 type="button"
                 onClick={close}
                 aria-label={t.projects.closeDocument}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-(--gris) transition-colors duration-300 focus-ring sm:hover:border-(--negro)"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-(--gris) transition-colors duration-300 focus-ring sm:hover:border-(--negro)"
               >
                 <CloseIcon />
               </button>

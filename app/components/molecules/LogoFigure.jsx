@@ -23,14 +23,10 @@ export default function LogoFigure({
   const [opened, setOpened] = useState(false);
 
   const open = () => {
-    document.body.style.overflow = "hidden";
     setOpened(true);
     dialogRef.current?.showModal();
   };
   const close = () => dialogRef.current?.close();
-  const restoreScroll = () => {
-    document.body.style.overflow = "";
-  };
 
   return (
     <figure className="flex h-full flex-col gap-2" style={{ maxWidth }}>
@@ -39,7 +35,7 @@ export default function LogoFigure({
         onClick={open}
         aria-haspopup="dialog"
         aria-label={t.projects.openImage(alt)}
-        className={`flex w-full cursor-zoom-in ${large ? "overflow-hidden" : "h-32 p-4"} items-center justify-center rounded-2xl border border-(--gris) focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)`}
+        className={`flex w-full cursor-zoom-in ${large ? "overflow-hidden" : "h-32 p-4"} items-center justify-center rounded-2xl focus-ring`}
         style={{ backgroundColor: background }}
       >
         <Image
@@ -53,14 +49,13 @@ export default function LogoFigure({
           unoptimized
         />
       </button>
-      <figcaption className="txt text-[.85em] text-(--gris)">
+      <figcaption className="txt text-[.85em] text-(--suave)">
         {caption}
       </figcaption>
 
       <dialog
         ref={dialogRef}
         aria-label={alt}
-        onClose={restoreScroll}
         onClick={(e) => e.target === dialogRef.current && close()}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex"
       >
@@ -72,7 +67,7 @@ export default function LogoFigure({
                 type="button"
                 onClick={close}
                 aria-label={t.projects.closeDocument}
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--gris) transition-colors duration-300 focus-ring sm:hover:border-(--negro)"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--gris) transition-colors duration-300 focus-ring sm:hover:border-(--negro)"
               >
                 <CloseIcon />
               </button>

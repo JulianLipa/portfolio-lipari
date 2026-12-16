@@ -1,53 +1,49 @@
 "use client";
 
-import { useState } from "react";
 import { usePathname } from "next/navigation";
-import IntroPanel from "./IntroPanel";
-import CursorTag from "../atoms/CursorTag";
+import SiteHeader from "./SiteHeader";
+import SiteFooter from "./SiteFooter";
+import OfflineNotice from "../atoms/OfflineNotice";
 import TapFeedback from "../atoms/TapFeedback";
-import { getProyectoBySlug } from "../../data/proyectos";
+import HoverTip from "../atoms/HoverTip";
+import CursorTag from "../atoms/CursorTag";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { splitLocale } from "../../i18n/config";
 
-// Persistent frame: the intro panel lives here so it survives navigation and
-// can animate between its full (home) and compact (project) states.
-export default function AppShell({ children }) {
-  const { lang } = useLanguage();
-  // Routes live under /es and /en; match on the path without the locale.
+// One centered column: header, page, footer.
+export default function AppShell({ children, cvHrefs }) {
+  const { t } = useLanguage();
   const { path: pathname } = splitLocale(usePathname());
-  const slug = pathname.split("/")[2];
-  const isProject = pathname.startsWith("/proyectos/") && !!slug;
-  const proyecto = isProject ? getProyectoBySlug(slug, lang) : null;
-  const isHome = (pathname === "/" || pathname === "");
-  const isContact = pathname === "/contacto";
-  const isAbout = pathname === "/sobre-mi";
 
-  // Keep the last project so the sub-navigation can animate out on the way home.
-  const [lastProject, setLastProject] = useState(proyecto);
-  if (proyecto && proyecto !== lastProject) setLastProject(proyecto);
-
-  // The UI kit is a standalone documentation page: no intro panel.
+  // The UI kit is a standalone documentation page.
   if (pathname.startsWith("/ui-kit"))
     return (
       <main>
         {children}
-        <CursorTag />
         <TapFeedback />
+        <HoverTip />
       </main>
     );
 
   return (
-    <main className="p-8 flex items-center justify-center h-dvh overflow-hidden sm:grid sm:grid-cols-[2fr_5fr] sm:gap-x-4 sm:items-start sm:h-auto sm:min-h-dvh sm:overflow-visible">
-      <div className="hidden sm:block sm:sticky sm:top-8">
-        <IntroPanel
-          compact={!isHome && !isContact && !isAbout}
-          contact={isContact || isAbout}
-          project={proyecto ?? lastProject}
-        />
+    <>
+      <a
+        href="#contenido"
+        className="txt sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-200 focus:inline-flex focus:h-10 focus:items-center focus:rounded-full focus:bg-(--negro) focus:px-4 focus:text-(--surface) focus-ring"
+      >
+        {t.home.skipToContent}
+      </a>
+      <div className="mx-auto flex w-full max-w-[42rem] flex-col gap-14 px-6 py-8">
+        <SiteHeader cvHrefs={cvHrefs} />
+        <main id="contenido" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        {pathname !== "/contacto" && <SiteFooter />}
       </div>
-      {children}
       <CursorTag />
       <TapFeedback />
-    </main>
+      <HoverTip />
+      <OfflineNotice />
+    </>
   );
 }

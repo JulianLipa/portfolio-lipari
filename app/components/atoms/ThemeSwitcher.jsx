@@ -24,7 +24,7 @@ export default function ThemeSwitcher() {
         type="button"
         onClick={toggleTheme}
         aria-label={label}
-        className="txt flex items-center justify-center w-8 h-8 rounded-full border border-(--gris) text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
+        className="txt flex items-center justify-center h-10 w-10 rounded-full border border-(--gris) text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
       >
         <span className="relative block w-4 h-4">
           <span className={`${iconClass} ${dark ? shown : hidden}`}>
