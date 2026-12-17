@@ -13,6 +13,7 @@ const es = {
     availability: "Tomando proyectos nuevos / Remoto o híbrido en CABA",
     mates: "Mates hoy:",
     toolsAriaLabel: "Herramientas de trabajo",
+    toolGroups: { design: "Diseño", code: "Desarrollo", workflow: "Flujo de trabajo" },
   },
   tips: {
     home: "Volver al inicio",
@@ -494,6 +495,7 @@ const es = {
     mongodb: "MongoDB",
     tailwind: "Tailwind CSS",
     javascript: "JavaScript",
+    typescript: "TypeScript",
     react: "React",
   },
   tags: {
