@@ -47,6 +47,7 @@ export default function HoverTip() {
     const box = boxRef.current;
     let timer;
     let current = null;
+    let pressed = null; // just clicked: no tip until the pointer goes elsewhere
 
     const hide = () => {
       clearTimeout(timer);
@@ -70,7 +71,8 @@ export default function HoverTip() {
     };
 
     const arm = (el) => {
-      if (el === current) return;
+      if (el !== pressed) pressed = null;
+      if (el === current || (el && el === pressed)) return;
       hide();
       if (!el) return;
       current = el;
@@ -79,13 +81,17 @@ export default function HoverTip() {
 
     const over = (e) => e.pointerType !== "touch" && arm(e.target.closest?.(TARGETS) ?? null);
     const focus = (e) => e.target.matches?.(":focus-visible") && arm(e.target.closest(TARGETS));
+    const press = (e) => {
+      hide();
+      pressed = e.target.closest?.(TARGETS) ?? null;
+    };
     const key = (e) => e.key === "Escape" && hide();
 
     const events = [
       ["pointerover", over],
       ["focusin", focus],
       ["focusout", hide],
-      ["pointerdown", hide],
+      ["pointerdown", press],
       ["keydown", key],
       ["scroll", hide],
     ];

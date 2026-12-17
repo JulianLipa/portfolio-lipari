@@ -196,7 +196,7 @@
 /* The page list behind the hamburger (see MobileMenu). */
 .mobile-menu {
   position: fixed;
-  inset: 5rem 1.5rem auto;
+  inset: 5.75rem 1.5rem auto;
   width: auto;
   margin: 0;
   border: 1px solid var(--gris);
