@@ -79,11 +79,12 @@ app/
   [lang]/            páginas bajo /es y /en (layout raíz, loading, opengraph-image)
   api/contact/       endpoint del formulario
   components/        atoms · molecules · organisms (Atomic Design)
-  data/              proyectos (es + overlay en), universo de términos, artistas
-  i18n/              config de idiomas y traducciones es/en
-  lib/               seo, llms, contact, pinterest, skel, ogCard…
+  data/              projects/<nombre>.js (+ .en.js), universo, artistas
+  i18n/              config de idiomas y locales/{es,en}.js
+  lib/               seo, llms, contact, pinterest, voz, adjuntos…
   prefs/ · theme/    contextos (cartel del mouse, tema)
-  globals.css        tokens, superficies, animaciones, skeleton
+  globals.css        solo importa styles/ (un archivo por tema, en orden)
+  styles/            base, components, motion, loading, accessibility, animations
 proxy.js             redirección por idioma
 public/              brand · icons/{tech,ui} · profile · projects/<slug>/…
 docs/                documentación (ver abajo)
@@ -100,6 +101,7 @@ docs/                documentación (ver abajo)
 | [COMPONENTS.md](COMPONENTS.md) | Catálogo de componentes y su API |
 | [docs/i18n.md](docs/i18n.md) | Cómo se traduce y se agrega contenido |
 | [docs/accessibility.md](docs/accessibility.md) | Política de accesibilidad y de textos alternativos |
+| [docs/security.md](docs/security.md) | Defensas, datos personales y secretos |
 | [docs/performance.md](docs/performance.md) | Presupuesto de rendimiento y pipeline de imágenes |
 | [docs/content-guide.md](docs/content-guide.md) | Cómo agregar un proyecto o una imagen |
 | [SEO.md](SEO.md) | Auditoría y estrategia SEO + GEO |

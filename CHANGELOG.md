@@ -5,6 +5,14 @@ versionado semántico del sistema de diseño y del sitio.
 
 ## [Sin publicar]
 
+### Limpieza, orden y seguridad
+
+- Se quitaron 16 componentes y módulos sin uso, con su CSS y sus textos.
+- Chat dividido en vistas y hooks; un archivo por proyecto, por idioma y por tema de estilos.
+- Arreglo: en inglés faltaban textos del cartel del cursor y podía fallar.
+- Mails con acentos, espacios o punto final se corrigen solos.
+- Seguridad: entradas que no son texto, `script-src-attr 'none'`, enlaces de Pinterest verificados, `security.txt` y [docs/security.md](docs/security.md).
+
 ### Graffo: pruebas de usabilidad
 
 - Pruebas a cargo de @kattarsis.dsg en la galería y el caso de estudio, aclarando que la interfaz es una versión anterior a la final.
