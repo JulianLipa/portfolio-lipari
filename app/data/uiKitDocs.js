@@ -75,15 +75,10 @@ export const COMPONENT_INDEX = [
   ["DocumentCard / UiKitCard", "Molécula", "Documento o tarjeta ampliable.", "alt por documento."],
   ["GalleryCarousel / ZoomableImage", "Molécula", "Galería con modal y zoom.", "dialog nativo, Esc y flechas."],
   ["RotatingWords", "Molécula", "Palabras rotativas.", "Versión estática para lectores."],
-  ["SiteMenu", "Molécula", "Menú ☰ con navegación y ajustes.", "aria-expanded, inert al cerrar."],
   ["TechStack", "Molécula", "Íconos de herramientas.", "alt con el nombre de la herramienta."],
-  ["SlideCarousel / MobileHeader", "Organismo", "Carrusel mobile con paginador; el header vive en AppShell.", "Pestañas con aria-selected."],
-  ["HeroPanel / IntroPanel", "Organismo", "Presentación y panel persistente.", "El h1 no vive aquí."],
-  ["ProjectsCarousel / ProjectView", "Organismo", "Listado y caso de estudio.", "Un h1 por página."],
   ["AboutView / ConceptMap", "Organismo", "Sobre mí y mapa de términos.", "Teclado y aria-pressed."],
   ["PinterestPanel / SpotifyPanel", "Organismo", "Referencias y música.", "alt por pin; iframes con title."],
   ["ContactView / ContactChat", "Organismo", "Contacto como chat conversacional.", "role=log, Enter seguro con IME, honeypot."],
-  ["PageSkeletons", "Organismo", "Skeletons por ruta sobre el mismo shell que la página.", "role=status, sin saltos de layout."],
   ["LinkPending", "Átomo", "Atenúa un link mientras navega.", "Anuncia \"Cargando…\"."],
 ];
 

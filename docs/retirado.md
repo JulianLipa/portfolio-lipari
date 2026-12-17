@@ -84,3 +84,11 @@ era y recuperarlo (el código completo está en el historial de git, por la ruta
 
 - `tags.Naming` y `tags.Packaging` en `i18n/translations.js`: vocabulario de
   etiquetas para proyectos futuros; ningún proyecto actual las usa todavía.
+
+## Carrusel móvil de la home, paginador y skeletons por ruta
+
+- **Qué era:** `organisms/HomeCarousel`, `organisms/MobileHeader`,
+  `molecules/NextSectionButton`, `organisms/PageSkeletons` y
+  `atoms/ArrowUpRightIcon`.
+- **Por qué se retiró:** el sitio pasó a una sola columna con header fijo y ya
+  ningún archivo los importaba.

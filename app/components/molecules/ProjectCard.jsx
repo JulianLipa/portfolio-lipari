@@ -46,7 +46,7 @@ export default function ProjectCard({ slug, title, tags, image, imageAlt }) {
 
 // List item that sizes the card: full width on mobile, 60% of the row from
 // `sm`, so the next card peeks in. Shared by the home carousel and "Otros proyectos".
-export function ProjectCardItem(props) {
+function ProjectCardItem(props) {
   return (
     <li className="w-full shrink-0 snap-start sm:w-[60%]">
       <ProjectCard {...props} />
