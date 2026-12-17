@@ -827,6 +827,20 @@ export const proyectos = [
     },
     gallery: [
       {
+        src: "/projects/graffo/prototype/usability-marker.webp",
+        title: "Versión de prueba: el marcador",
+        alt: "El prototipo en el celular apuntando a un marcador apoyado en una mesa. Prueba de usabilidad a cargo de @kattarsis.dsg",
+        width: 900,
+        height: 1527,
+      },
+      {
+        src: "/projects/graffo/prototype/usability-painting.webp",
+        title: "Versión de prueba: pintando",
+        alt: "Una flor pintada en realidad aumentada con el prototipo. Prueba de usabilidad a cargo de @kattarsis.dsg",
+        width: 900,
+        height: 1527,
+      },
+      {
         src: "/projects/graffo/prototype/pipeline-limpio.svg",
         title: "Pipeline del prototipo",
         alt: "Pipeline del prototipo: cámara, tracking del marcador, raycast, coordenada UV, trazo, pincel, canvas y textura 3D",
@@ -1026,6 +1040,31 @@ export const proyectos = [
           {
             label: "Última iteración",
             text: 'Se sumaron el pincel Outliner, una confirmación antes de guardar o borrar y la vista previa del graffo guardado. Un parpadeo al redibujar se corrigió con `globalCompositeOperation = "copy"`.',
+          },
+          {
+            label: "Pruebas de usabilidad",
+            text: "Estuvieron a cargo de [@kattarsis.dsg](https://www.instagram.com/kattarsis.dsg/), que probó el prototipo en un celular: apuntar al marcador y pintar sobre él. La interfaz que se ve es una versión anterior a la final: fueron pruebas y testeos para validar el funcionamiento y la interfaz.",
+            figureColumns: 2,
+            figures: [
+              {
+                src: "/projects/graffo/prototype/usability-marker.webp",
+                alt: "El prototipo apuntando a un marcador sobre una mesa",
+                caption: "La cámara busca el marcador.",
+                width: 900,
+                height: 1527,
+                large: true,
+                background: "#fff",
+              },
+              {
+                src: "/projects/graffo/prototype/usability-painting.webp",
+                alt: "Una flor pintada en realidad aumentada",
+                caption: "Resultado pintado durante la prueba.",
+                width: 900,
+                height: 1527,
+                large: true,
+                background: "#fff",
+              },
+            ],
           },
         ],
       },
