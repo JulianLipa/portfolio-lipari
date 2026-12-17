@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Video originals: only the compressed .mp4 is published
 public/projects/graffo/gallery/graffo-video.MP4
+
+# Documentos comerciales: quedan solo en la computadora
+/docs/presupuestos/
