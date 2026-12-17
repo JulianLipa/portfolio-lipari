@@ -23,6 +23,10 @@ function transcriptOf(results) {
   return join(...parts);
 }
 
+// The browser allows one recogniser at a time: the previous one, even from an
+// earlier message, is aborted before the next starts.
+let current = null;
+
 // Records a voice note and, where the browser can (Chrome, Edge, Safari),
 // dictates it into the text box as you speak. `read`/`write` are the box;
 // `onDone(blob, { dictated, send })` receives the finished recording.
@@ -36,7 +40,7 @@ export function useVoiceNote({ lang, read, write, onDone, onError }) {
   const alive = useRef(true);
 
   // Starts a recogniser that writes after whatever the box holds right now.
-  const listen = (s) => {
+  const listen = (s, attempt = 0) => {
     const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Speech || s.speechFailed) return;
     const speech = new Speech();
@@ -60,16 +64,27 @@ export function useVoiceNote({ lang, read, write, onDone, onError }) {
     };
     // Browsers stop listening after a silence: carry on while still recording.
     speech.onend = () => {
+      if (s.speech !== speech) return;
       s.listening = false;
-      if (s.speech === speech && s.recorder.state === "recording" && !s.stopping) listen(s);
+      if (s.recorder.state === "recording" && !s.stopping) again(s, speech, 0);
       else s.ended?.();
     };
+    current?.abort?.();
+    current = speech;
     s.speech = speech;
     try {
       speech.start();
       s.listening = true;
-    } catch {}
+    } catch {
+      // Still busy letting go of the last one: try again shortly.
+      if (attempt < 8) again(s, speech, attempt + 1);
+    }
   };
+
+  const again = (s, speech, attempt) =>
+    setTimeout(() => {
+      if (s.speech === speech && !s.stopping && s.recorder.state === "recording") listen(s, attempt);
+    }, 200);
 
   const stop = ({ keep = true, send = false } = {}) => {
     const s = session.current;
@@ -144,6 +159,7 @@ export function useVoiceNote({ lang, read, write, onDone, onError }) {
           s.ended = resolve;
           setTimeout(resolve, 1500);
         });
+      s.speech?.abort?.();
       session.current = null;
       if (!alive.current) return;
       setStatus("idle");
