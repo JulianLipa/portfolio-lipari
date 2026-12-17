@@ -34,7 +34,7 @@ export default function SiteHeader({ cvHrefs }) {
                 <Link
                   href={localize(href)}
                   aria-current={current ? "page" : undefined}
-                  className={`roll-host inline-block whitespace-nowrap rounded-sm underline-offset-4 focus-ring sm:hover:text-(--azul) ${current ? "text-(--azul) underline" : ""}`}
+                  className={`roll-host relative inline-block whitespace-nowrap rounded-sm focus-ring sm:hover:text-(--azul) ${current ? "text-(--azul) after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-current" : ""}`}
                 >
                   <RollText text={label} />
                 </Link>
