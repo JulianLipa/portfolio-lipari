@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "../../lib/useReducedMotion";
 
 const DEFAULT_WORDS = [
   "las metas de tu negocio",
@@ -22,43 +23,34 @@ export default function RotatingWords({
   const items = [...words, words[0]];
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useReducedMotion();
   const [offset, setOffset] = useState(0);
   const [height, setHeight] = useState(0);
   const itemRefs = useRef([]);
   const textRefs = useRef([]);
 
-  const measure = () => {
+  const measure = useCallback(() => {
     const current = itemRefs.current[index];
     if (!current) return;
     setOffset(current.offsetTop);
     // Always as tall as the tallest word, so the title (and the panel around
     // it) never changes height while the words rotate.
     setHeight(Math.max(...textRefs.current.map((el) => el?.offsetHeight ?? 0)));
-  };
+  }, [index]);
 
   useLayoutEffect(() => {
     measure();
-  }, [index, words]);
+  }, [measure, words]);
 
   // Web fonts change line widths: measure again once they are in.
   useEffect(() => {
     document.fonts?.ready.then(measure);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [measure]);
 
   useEffect(() => {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [index]);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(query.matches);
-    const handleChange = (e) => setReducedMotion(e.matches);
-    query.addEventListener("change", handleChange);
-    return () => query.removeEventListener("change", handleChange);
-  }, []);
+  }, [measure]);
 
   useEffect(() => {
     if (reducedMotion) return;

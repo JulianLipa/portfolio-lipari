@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Tooltip from "../atoms/Tooltip";
+import { useReducedMotion } from "../../lib/useReducedMotion";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 const defaultIcons = [
@@ -64,15 +65,7 @@ export default function TechStack({ icons = defaultIcons }) {
   const { t } = useLanguage();
   const groups = chunk(icons, GROUP_SIZE);
   const [groupIndex, setGroupIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(query.matches);
-    const handleChange = (e) => setReducedMotion(e.matches);
-    query.addEventListener("change", handleChange);
-    return () => query.removeEventListener("change", handleChange);
-  }, []);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (reducedMotion || groups.length <= 1) return;
