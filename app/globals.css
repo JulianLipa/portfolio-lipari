@@ -580,14 +580,6 @@ a:has(> [data-link-pending]:not([data-overlay])) {
 /* The email address (molecules/EmailCopy): on mobile it scales to fill the bar
    (100cqw = the bar's container; 5rem = padding + copy button; 10.8 = the
    address' width in em), on desktop it is 1rem: the buttons' type size. */
-.email-fit {
-  font-size: clamp(0.5rem, calc((100cqw - 5rem) / 10.8), 1.5rem);
-}
-@media (min-width: 40rem) {
-  .email-fit {
-    font-size: 1rem;
-  }
-}
 
 /* "Julián is typing…" dots in the contact chat. */
 .typing-dot {
