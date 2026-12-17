@@ -19,8 +19,8 @@ const ROW = { align: "start", axis: "x" };
 // height); SVGs and items without known dimensions fall back to a plain <img>.
 const FIT = "max-w-none max-sm:max-w-[calc(100vw-5.5rem)] max-sm:object-contain";
 
-function GalleryImage({ item, height, px }) {
-  const className = `block ${height} w-auto ${FIT}`;
+function GalleryImage({ item, height, px, cap }) {
+  const className = `block ${height} w-auto ${FIT} ${cap}`;
   if (!item.width || !item.height) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -57,8 +57,10 @@ export default function GalleryCarousel({ items }) {
   const [index, setIndex] = useState(null);
   // A vertical video needs a taller row to be worth watching.
   const tall = items.some((item) => item.type === "video");
-  const height = tall ? "h-[28rem] max-sm:h-80" : "h-72 max-sm:h-52";
-  const px = tall ? 448 : 288;
+  const height = tall ? "h-96 max-sm:h-80" : "h-72 max-sm:h-52";
+  const px = tall ? 384 : 288;
+  // Next to the tall video, wide boards are limited in width on desktop.
+  const cap = tall ? "sm:max-w-[30rem] sm:bg-white sm:object-contain" : "";
   const open = setIndex;
   const arrowClass =
     "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-(--gris) bg-(--surface) text-(--negro) text-lg leading-none focus-ring sm:transition-colors sm:duration-300 sm:hover:border-(--negro)";
@@ -119,7 +121,7 @@ export default function GalleryCarousel({ items }) {
                     {...skelVideo}
                   />
                 ) : (
-                  <GalleryImage item={item} height={height} px={px} />
+                  <GalleryImage item={item} height={height} px={px} cap={cap} />
                 )}
               </button>
             )}
