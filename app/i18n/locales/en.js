@@ -13,6 +13,7 @@ const en = {
     availability: "Taking on new projects / Remote or hybrid in Buenos Aires",
     mates: "Mates today:",
     toolsAriaLabel: "Tools I work with",
+    toolGroups: { design: "Design", code: "Development", workflow: "Workflow" },
   },
   tips: {
     home: "Back to the home page",
@@ -489,6 +490,7 @@ const en = {
     mongodb: "MongoDB",
     tailwind: "Tailwind CSS",
     javascript: "JavaScript",
+    typescript: "TypeScript",
     react: "React",
   },
   tags: {

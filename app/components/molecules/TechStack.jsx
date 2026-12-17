@@ -17,6 +17,7 @@ const defaultIcons = [
   "mongodb",
   "tailwind",
   "javascript",
+  "typescript",
   "react",
 ];
 
@@ -31,6 +32,7 @@ const ICON_FILES = {
   mongodb: "mongodb.svg",
   tailwind: "tailwind.svg",
   javascript: "javascript.svg",
+  typescript: "typescript.svg",
   react: "react.svg",
 };
 
@@ -41,6 +43,7 @@ const FULL_BLEED = new Set([
   "nextjs",
   "tailwind",
   "javascript",
+  "typescript",
 ]);
 
 const GROUP_SIZE = 5;
