@@ -49,15 +49,19 @@ export default function SpotifyPanel() {
           ref={trackRef}
           className="no-scrollbar flex list-none snap-x snap-mandatory gap-4 overflow-x-auto"
         >
-          {ARTISTS.map((a) => (
+          {ARTISTS.map((a, i) => (
             <li key={a.id} className="w-[min(18.5rem,80%)] shrink-0 snap-start">
-              <iframe
-                title={a.name}
-                src={`https://open.spotify.com/embed/artist/${a.id}?utm_source=generator`}
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                className="block h-[352px] w-full rounded-xl border-0"
-              />
+              {/* The shimmer sits behind the player, which covers it once it paints. */}
+              <div className="skeleton h-[352px]">
+                <iframe
+                  title={a.name}
+                  src={`https://open.spotify.com/embed/artist/${a.id}?utm_source=generator`}
+                  // The players on screen load along with the page; the rest, on scroll.
+                  loading={i < 3 ? "eager" : "lazy"}
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  className="block h-full w-full rounded-xl border-0"
+                />
+              </div>
             </li>
           ))}
         </ul>
