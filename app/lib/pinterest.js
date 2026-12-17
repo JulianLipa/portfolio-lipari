@@ -23,7 +23,9 @@ export async function getPins() {
         const title = decode(
           item.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "",
         ).trim();
-        if (!link || !img) return null;
+        // The feed is third-party input: only Pinterest addresses get through.
+        if (!/^https:\/\/([a-z]+\.)?pinterest\.com\//.test(link ?? "")) return null;
+        if (!img?.startsWith("https://i.pinimg.com/")) return null;
         return {
           // Always the specific pin, on the main domain.
           href: link.replace(/^https:\/\/[a-z]{2}\.pinterest\.com/, "https://www.pinterest.com"),

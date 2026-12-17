@@ -14,7 +14,7 @@ import { animateScroll } from "./animateScroll";
 //        "center" the item is centred (whole-page carousels)
 // axis   "x" | "y" | "auto" (auto: follow the list's flex-direction)
 
-export const axisOf = (el, axis = "auto") =>
+const axisOf = (el, axis = "auto") =>
   axis !== "auto"
     ? axis
     : getComputedStyle(el).flexDirection.startsWith("column")
@@ -24,7 +24,7 @@ export const axisOf = (el, axis = "auto") =>
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, hi));
 
 // scrollLeft / scrollTop at which item `index` rests.
-export function targetScroll(el, index, { align = "start", axis = "auto" } = {}) {
+function targetScroll(el, index, { align = "start", axis = "auto" } = {}) {
   const children = el.children;
   if (!children.length) return null;
   const child = children[clamp(index, 0, children.length - 1)];
@@ -52,7 +52,7 @@ export function targetScroll(el, index, { align = "start", axis = "auto" } = {})
 }
 
 // Index of the item whose resting position is closest to where the list is.
-export function nearestIndex(el, opts = {}) {
+function nearestIndex(el, opts = {}) {
   const ax = axisOf(el, opts.axis);
   const current = ax === "x" ? el.scrollLeft : el.scrollTop;
   let best = 0;
@@ -67,7 +67,7 @@ export function nearestIndex(el, opts = {}) {
   return best;
 }
 
-export function scrollToItem(el, index, opts = {}) {
+function scrollToItem(el, index, opts = {}) {
   const to = targetScroll(el, index, opts);
   if (to === null) return Promise.resolve();
   return animateScroll(el, to, { axis: axisOf(el, opts.axis), duration: 900 });

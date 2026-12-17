@@ -3,20 +3,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useCursorTagSetting } from "../../prefs/CursorTagContext";
-import { photoHotspotAt } from "../../data/photoHotspots";
 import { splitGraphemes } from "../../lib/graphemes";
-import { timeSlot } from "../../lib/cursorTime";
 
 const OFFSET = 18;
 const EASE = 0.2;
-const DISCLAIMER_MS = 6500;
 const SAY_MS = 1800;
-const DISCLAIMER_FLAG = "cursorTagDisclaimer";
 
 // What the pointer is over: { key, tip }. `tip` is a literal label from a
 // Tooltip (data-cursor-tip, wins over zones); otherwise `key` selects a message
 // set from translations `cursor`. null = keep the tag hidden.
-const targetFor = (el, x, y) => {
+const targetFor = (el) => {
   if (!el?.closest) return null;
   const tipped = el.closest("[data-cursor-tip]");
   if (tipped)
@@ -27,20 +23,7 @@ const targetFor = (el, x, y) => {
   // Buttons and links explain themselves (HoverTip): no chatter over them.
   if (el.closest("button, a, [role=slider]")) return null;
   const zone = el.closest("[data-cursor]");
-  if (!zone) return null;
-  const key = zone.dataset.cursor;
-  // The mate counter's label reacts to how many mates there are.
-  if (key === "mates") {
-    const n = Number(zone.dataset.count);
-    const emoji = n > 9 ? "🫪" : n > 7 ? "😳" : n > 5 ? "😵‍💫" : "";
-    return { key: `mates-${emoji}`, mates: emoji };
-  }
-  // The profile photo has hotspots (mate, laptop…) inside it.
-  if (key === "photo") {
-    const spot = photoHotspotAt(zone.getBoundingClientRect(), x, y);
-    return { key: spot ? `photo-${spot}` : "photo" };
-  }
-  return { key };
+  return zone ? { key: zone.dataset.cursor } : null;
 };
 
 const HOVER = "(hover: hover) and (pointer: fine)";
@@ -95,17 +78,8 @@ export default function CursorTag() {
 
     const pickFor = (target) => {
       if (target.tip) return show(target.tip, target.key);
-      if (target.mates !== undefined)
-        return show(
-          `${copyRef.current.matesLabel} ${target.mates}`.trim(),
-          target.key,
-        );
-      const copy = copyRef.current;
-      // The hero background also gets lines for the time of day.
-      const list =
-        target.key === "hero"
-          ? [...copy.hero, ...copy.time[timeSlot()]]
-          : copy[target.key];
+      const list = copyRef.current[target.key];
+      if (!list) return hide();
       const options = list.filter((x) => x !== s.last);
       show(options[Math.floor(Math.random() * options.length)], target.key);
     };
@@ -125,18 +99,6 @@ export default function CursorTag() {
         s.holdUntil = 0;
         s.key = null; // re-evaluate on the next move
       }, ms);
-    };
-
-    // First time the tag appears in a session: say how to turn it off.
-    const maybeDisclaimer = () => {
-      try {
-        if (window.sessionStorage.getItem(DISCLAIMER_FLAG)) return false;
-        window.sessionStorage.setItem(DISCLAIMER_FLAG, "1");
-      } catch {
-        return false;
-      }
-      hold(copyRef.current.disclaimer, "disclaimer", DISCLAIMER_MS);
-      return true;
     };
 
     // Other components can make the tag say something ("cursortag:say").
@@ -163,7 +125,7 @@ export default function CursorTag() {
       p.tx = e.clientX;
       p.ty = e.clientY;
       wake();
-      const target = targetFor(e.target, e.clientX, e.clientY);
+      const target = targetFor(e.target);
       const holding = Date.now() < s.holdUntil;
       if (!target && !holding) {
         if (shown.current) hide();
@@ -174,23 +136,10 @@ export default function CursorTag() {
         p.x = e.clientX;
         p.y = e.clientY;
         setVisible(true);
-        if (maybeDisclaimer()) return;
       }
       if (holding) return;
       if (!target) return hide();
       if (target.key !== s.key) pickFor(target);
-    };
-
-    // Easter egg: hammering the photo.
-    let clicks = [];
-    const onDown = (e) => {
-      if (!e.target.closest?.("[data-cursor=photo]")) return;
-      const now = Date.now();
-      clicks = [...clicks.filter((c) => now - c < 2000), now];
-      if (clicks.length >= 5) {
-        clicks = [];
-        pickFor({ key: "photo-clicks" });
-      }
     };
 
     const onLeave = (e) => {
@@ -218,13 +167,11 @@ export default function CursorTag() {
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("cursortag:say", onSay);
     document.addEventListener("mouseout", onLeave);
     wake();
     return () => {
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("cursortag:say", onSay);
       document.removeEventListener("mouseout", onLeave);
       cancelAnimationFrame(raf);

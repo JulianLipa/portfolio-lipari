@@ -18,7 +18,7 @@ export const NODES = {
 
 // Links between terms of different groups (the hubs and the center are
 // connected automatically).
-export const CROSS_LINKS = [
+const CROSS_LINKS = [
   ["ux-research", "discovery"],
   ["design-system", "scalability"],
   ["design-system", "frontend"],

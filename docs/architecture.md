@@ -32,20 +32,18 @@ redirige las rutas sin prefijo según cookie `language` → `Accept-Language` �
 conservar el estado y las animaciones del shell persistente. Ver
 [i18n.md](i18n.md) y el [ADR 0001](adr/0001-idioma-en-la-url.md).
 
-## Shell persistente
+## Shell
 
-`AppShell` mantiene montado el panel izquierdo (`IntroPanel`) entre
-navegaciones y lo anima entre sus estados (completo en home, compacto en
-proyecto). Cada página renderiza solo su columna derecha. En mobile el panel
-pasa a ser una pantalla más del carrusel (`SlideCarousel`).
+`AppShell` monta una sola vez lo que comparten las páginas (header fijo, footer,
+ayudas y avisos). El sitio es una sola columna.
 
 ## Flujo de datos
 
 ```
-app/data/proyectos.js      (fuente, español)
-app/data/proyectos.en.js   (overlay en inglés: solo campos traducibles)
-        └─ getProyectos(lang) mezcla objetos por clave y arreglos por índice
-app/i18n/translations.js   (todos los textos de UI, es + en)
+app/data/projects/<nombre>.js     (un proyecto, fuente en español)
+app/data/projects/<nombre>.en.js  (overlay en inglés: solo campos traducibles)
+app/data/proyectos.js             (lista ordenada y getProyectos(lang))
+app/i18n/locales/{es,en}.js       (todos los textos de UI)
 app/lib/seo.js             (metadatos, JSON-LD) ◀── lee de los dos anteriores
 app/lib/llms.js            (llms.txt) ◀── lee de los mismos datos
 ```
@@ -70,15 +68,16 @@ Catálogo completo en [COMPONENTS.md](../COMPONENTS.md).
 
 ## Contacto (chat)
 
-`ContactChat` (cliente) y `/api/contact` (servidor) comparten `lib/contact.js`:
-mismos límites y saneado. El servidor suma CORS, límite de tasa y honeypot, y
-envía con Resend a la casilla del titular.
+`organisms/ContactChat` lleva el flujo; las piezas están en
+`organisms/contact/` (vistas `*.jsx`, estado en hooks `use*.js`). Cliente y
+servidor comparten `lib/contact.js`. Las defensas del endpoint están en
+[security.md](security.md).
 
 ## Límites y convenciones
 
 - Estilos solo con Tailwind + tokens (`var(--…)`); sin CSS por componente. Las
   excepciones (skeleton, scrollbars, botón de marca, roll) viven en
-  `globals.css` y se documentan en [STYLES.md](../STYLES.md).
+  `app/styles/` y se documentan en [STYLES.md](../STYLES.md).
 - Hover solo en `sm+` (`sm:hover:`); todo control interactivo lleva `.focus-ring`.
-- Ningún texto de UI hardcodeado en componentes: va a `translations.js`.
+- Ningún texto de UI hardcodeado en componentes: va a `i18n/locales/`.
 - Nada de `<h1>` en componentes compartidos: cada página tiene el suyo.

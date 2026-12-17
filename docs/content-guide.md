@@ -9,17 +9,18 @@
    gallery/            carrusel del resumen (webp, svg, mp4)
    research/ solution/ architecture/ identity/ ui-kit/    según las secciones
    ```
-2. **Datos** en `app/data/proyectos.js`: `slug`, `title`, `tags`, `image`,
+2. **Datos** en `app/data/projects/<nombre>.js` (y sumarlo a la lista de
+   `app/data/proyectos.js`): `slug`, `title`, `tags`, `image`,
    **`imageAlt`**, `oneLiner`, `role`, `stack`, `scope`, `description`,
    `gallery`, `sections`, `links`. Cada ítem de `gallery` lleva `title` (corto y
    descriptivo, es lo que muestra el visor a pantalla completa; máx. 2 renglones
    en móvil) y `alt` (descripción completa para lectores de pantalla). Ambos se
-   traducen en `proyectos.en.js`.
-3. **Inglés** en `app/data/proyectos.en.js`, por el mismo `slug`: solo textos y
+   traducen en `<nombre>.en.js`.
+3. **Inglés** en `app/data/projects/<nombre>.en.js` (registrado en `overlays`): solo textos y
    `alt` (mismo largo y orden que el original).
 4. **SEO** en `app/lib/seo.js` → `seo.es.projects[slug]` y `seo.en.projects[slug]`
    (título ≤ 65 y descripción ≤ 155 caracteres).
-5. **Tags nuevos** en `translations.tags` (es + en).
+5. **Tags nuevos** en `tags` de `i18n/locales/{es,en}.js` (es + en).
 6. Verificar: `npm run build`, `/es/proyectos/<slug>`, `/en/proyectos/<slug>`,
    `/llms.txt`, `/sitemap.xml`.
 
@@ -63,4 +64,4 @@ public/cv/julian-lipari-cv-en.pdf
 ```
 
 Sin archivos no hay botón ni link roto. Los datos del Resumen (título secundario,
-certificación, idiomas…) están en `about.facts` de `i18n/translations.js`.
+certificación, idiomas…) están en `about.facts` de `i18n/locales/`.

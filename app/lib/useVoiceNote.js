@@ -25,7 +25,12 @@ function transcriptOf(results) {
 
 // The browser allows one recogniser at a time: the previous one, even from an
 // earlier message, is aborted before the next starts.
-let current = null;
+const active = { recognizer: null };
+// Only one recogniser may listen at a time: stop the previous one.
+const claim = (speech) => {
+  active.recognizer?.abort?.();
+  active.recognizer = speech;
+};
 
 // Records a voice note and, where the browser can (Chrome, Edge, Safari),
 // dictates it into the text box as you speak. `read`/`write` are the box;
@@ -69,8 +74,7 @@ export function useVoiceNote({ lang, read, write, onDone, onError }) {
       if (s.recorder.state === "recording" && !s.stopping) again(s, speech, 0);
       else s.ended?.();
     };
-    current?.abort?.();
-    current = speech;
+    claim(speech);
     s.speech = speech;
     try {
       speech.start();
@@ -188,6 +192,7 @@ export function useVoiceNote({ lang, read, write, onDone, onError }) {
       alive.current = false;
       stop({ keep: false });
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- unmount only
   }, []);
 
   return { recording: status !== "idle", paused: status === "paused", seconds, stream, canDictate, start, stop, pause, resume };

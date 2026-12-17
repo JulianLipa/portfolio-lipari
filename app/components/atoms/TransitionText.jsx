@@ -22,7 +22,10 @@ export default function TransitionText({
   }, [text]);
 
   const words = displayText.split(" ");
-  let charIndex = 0;
+  // Position of each word's first character in the text (a space counts as one).
+  const starts = words.map((_, i) =>
+    words.slice(0, i).reduce((n, w) => n + splitGraphemes(w).length + 1, 0),
+  );
 
   return (
     <Component className={className} aria-label={displayText} {...rest}>
@@ -31,8 +34,7 @@ export default function TransitionText({
           const wordSpan = (
             <span key={wi} className="inline-block whitespace-nowrap">
               {splitGraphemes(word).map((char, ci) => {
-                const delay = charIndex * charDelay;
-                charIndex += 1;
+                const delay = (starts[wi] + ci) * charDelay;
                 return (
                   <span
                     key={ci}
@@ -57,7 +59,6 @@ export default function TransitionText({
               })}
             </span>
           );
-          charIndex += 1; // account for the space after this word
           return (
             <span key={`w-${wi}`}>
               {wordSpan}

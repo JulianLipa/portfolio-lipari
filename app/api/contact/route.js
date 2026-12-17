@@ -49,7 +49,9 @@ const rateLimited = (key, limit) => {
 const escapeHtml = (s) =>
   s.replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const fail = (error, status) => Response.json({ error }, { status });
+const reply = (body, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+const fail = (error, status) => reply({ error }, status);
 
 const sameOrigin = (request) => {
   try {
@@ -76,7 +78,7 @@ const cleanFiles = (files) => {
     const [extension, matches] = KINDS[f.type.split(";")[0]] ?? [];
     const head = Buffer.from(f.content.slice(0, 24), "base64");
     if (!extension || head.length < 12 || !matches(head)) return null;
-    const base = String(f.name ?? "adjunto")
+    const base = (typeof f.name === "string" ? f.name : "adjunto")
       .replace(/\.[^.]*$/, "")
       .replace(/[^\p{L}\p{N}_ -]/gu, "_")
       .slice(-60);
@@ -107,7 +109,7 @@ export async function POST(request) {
     return fail("invalid", 400);
 
   // Honeypot: real users never fill this hidden field. Pretend success to bots.
-  if (body.website) return Response.json({ ok: true });
+  if (body.website) return reply({ ok: true });
 
   const lead = body.type === "lead";
   if (lead && JSON.stringify(body).length > MAX_LEAD_BYTES)
@@ -122,7 +124,7 @@ export async function POST(request) {
   // An incomplete lead only needs a way to write back.
   const blocking = lead ? invalid.filter((f) => f === "email") : invalid;
   if (blocking.length)
-    return Response.json({ error: "invalid", invalid: blocking }, { status: 400 });
+    return reply({ error: "invalid", invalid: blocking }, 400);
 
   // The host's own header first: x-forwarded-for can be typed by the sender.
   const ip =
@@ -188,5 +190,5 @@ export async function POST(request) {
   }
 
   if (!res.ok) return fail("send_failed", 502);
-  return Response.json({ ok: true });
+  return reply({ ok: true });
 }

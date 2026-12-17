@@ -9,7 +9,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 // Bump when content changes meaningfully: feeds sitemap `lastModified`.
-export const LAST_UPDATED = "2026-12-16";
+export const LAST_UPDATED = "2026-12-17";
 
 // Public profiles (entity signals for Google and AI engines: `sameAs`).
 export const SOCIALS = [
@@ -21,7 +21,7 @@ export const CONTACT_EMAIL = "julianlipari1@gmail.com";
 
 export const SITE_NAME = "Julián Lipari";
 const OG_LOCALE = { es: "es_AR", en: "en_US" };
-export const toOgLocale = (lang) => OG_LOCALE[lang];
+const toOgLocale = (lang) => OG_LOCALE[lang];
 
 // Niche keywords live here, in one place, per language. Visible copy and
 // metadata read from this so they stay consistent.
@@ -135,7 +135,7 @@ export const seo = {
 };
 
 // Canonical + hreflang for a locale-less `path` ("/", "/contacto", …).
-export function alternatesFor(lang, path = "/") {
+function alternatesFor(lang, path = "/") {
   return {
     canonical: localizePath(lang, path),
     languages: {
