@@ -47,7 +47,7 @@
 
 ## Presupuestos en PDF
 
-`docs/presupuestos/editor.html` es un editor autocontenido (abrir en Chrome):
+`docs/presupuestos/editor.html` (solo en la computadora, fuera del repositorio) es un editor autocontenido (abrir en Chrome):
 edita el contenido, previsualiza y exporta a PDF con cada página ajustada a su
 contenido. Guarda en el navegador y permite exportar/importar JSON.
 

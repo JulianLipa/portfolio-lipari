@@ -14,7 +14,7 @@ Mapa de la documentación del proyecto, ordenada por pregunta.
 | Publicar | [deployment.md](deployment.md) |
 | Contribuir | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Ver qué cambió | [CHANGELOG.md](../CHANGELOG.md) |
-| Armar un presupuesto en PDF | `docs/presupuestos/editor.html` (abrir en Chrome) |
+| Armar un presupuesto en PDF | `docs/presupuestos/editor.html` (abrir en Chrome; no está en el repositorio) |
 
 ## Convenciones de esta documentación
 
