@@ -21,17 +21,23 @@ import UiKitCard from "../molecules/UiKitCard";
 import OtherProjects from "../molecules/OtherProjects";
 import ProjectCta from "../molecules/ProjectCta";
 
-// Renders `code` spans from backtick-delimited text.
+// Renders `code` spans and [label](https://…) links.
 const RichText = ({ text }) =>
-  text.split("`").map((part, i) =>
-    i % 2 ? (
-      <code key={i} className="rounded bg-(--surface-muted) px-1 text-[0.9em]">
-        {part}
-      </code>
-    ) : (
-      part
-    ),
-  );
+  text.split(/(`[^`]*`|\[[^\]]+\]\(https:[^)\s]+\))/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith("`"))
+      return (
+        <code key={i} className="rounded bg-(--surface-muted) px-1 text-[0.9em]">
+          {part.slice(1, -1)}
+        </code>
+      );
+    const [, label, href] = part.match(/^\[(.+)\]\((.+)\)$/);
+    return (
+      <a key={i} href={href} target="_blank" rel="noopener noreferrer" className="text-(--azul) underline focus-ring">
+        {label}
+      </a>
+    );
+  });
 
 export default function ProjectView({ slug }) {
   const { t, localize, lang } = useLanguage();

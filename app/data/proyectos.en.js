@@ -448,6 +448,8 @@ const en = {
         "iPhone screen recording: painting in augmented reality over a marker on the wall, switching color and brush and saving the graffo.",
     },
     gallery: [
+      { title: "Test version: the marker", alt: "The prototype on a phone pointing at a marker standing on a table. Usability test run by @kattarsis.dsg" },
+      { title: "Test version: painting", alt: "A flower painted in augmented reality with the prototype. Usability test run by @kattarsis.dsg" },
       { title: "Prototype pipeline", alt: "Prototype pipeline: camera, marker tracking, raycast, UV coordinate, stroke, brush, canvas and 3D texture" },
       { title: "Working prototype on iPhone", alt: "The working prototype on an iPhone: a drawing painted in augmented reality over a Hiro marker on the wall" },
       { title: "Hiro marker", alt: "AR.js Hiro marker, the anchor of the virtual canvas" },
@@ -553,6 +555,14 @@ const en = {
           {
             label: "Latest iteration",
             text: "Added the Outliner brush, a confirmation before saving or clearing and a preview of the saved graffo. A flicker on redraw was fixed with `globalCompositeOperation = \"copy\"`.",
+          },
+          {
+            label: "Usability testing",
+            text: "Run by [@kattarsis.dsg](https://www.instagram.com/kattarsis.dsg/), who tried the prototype on a phone: aiming at the marker and painting on it. The interface shown is an earlier version, not the final one: these were tests to validate how it worked and its interface.",
+            figures: [
+              { alt: "The prototype pointing at a marker on a table", caption: "The camera looks for the marker." },
+              { alt: "A flower painted in augmented reality", caption: "What was painted during the test." },
+            ],
           },
         ],
       },

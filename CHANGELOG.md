@@ -5,6 +5,11 @@ versionado semántico del sistema de diseño y del sitio.
 
 ## [Sin publicar]
 
+### Graffo: pruebas de usabilidad
+
+- Pruebas a cargo de @kattarsis.dsg en la galería y el caso de estudio, aclarando que la interfaz es una versión anterior a la final.
+- Galería de Graffo con cuadros más chicos en escritorio.
+
 ### Mobile y chat de contacto
 
 - Chat: micrófono/avión como en WhatsApp (mantener para grabar, soltar para pausar), fotos como mensajes, dictado que vuelve a funcionar en cada mensaje y proyectos al terminar el formulario.
