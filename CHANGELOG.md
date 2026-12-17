@@ -5,6 +5,12 @@ versionado semántico del sistema de diseño y del sitio.
 
 ## [Sin publicar]
 
+### Mobile y chat de contacto
+
+- Chat: micrófono/avión como en WhatsApp (mantener para grabar, soltar para pausar), fotos como mensajes, dictado que vuelve a funcionar en cada mensaje y proyectos al terminar el formulario.
+- Mobile: opciones del chat de borde a borde, cards de proyecto unificadas y botones de 48 px.
+- Header fijo, redes en el menú hamburguesa y mail del footer al tamaño del resto.
+
 ### Hero, errores y video de Graffo
 
 - Hero: foto con anillo animado dentro de la tarjeta, íconos bajo el titular, CTA imantado y botón 📦.

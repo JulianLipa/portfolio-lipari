@@ -46,17 +46,12 @@ export default function EmailCopy({ email }) {
       : t.emailCopy.copyLabel;
 
   return (
-    // The outer box is the container the text measures itself against (a
-    // container query needs a definite width, so it can't be the fit-content one).
-    // Mobile: the bar takes the full width and the address scales to fill it,
-    // whatever that width is (.email-fit). Desktop: the bar is as wide as its
-    // content, with the same 16px type as the buttons.
-    <div className="w-full max-sm:@container sm:w-auto">
-    <div className="flex h-10 w-full sm:w-fit">
+    // As wide as its content, with the same type size as the buttons.
+    <div className="flex h-10 w-fit max-w-full">
       <div
-        className={`flex min-w-0 flex-1 items-center overflow-hidden border-l border-t border-b rounded-l-full pl-4 pr-2 transition-colors duration-500 ease-in-out sm:flex-none ${borderColor}`}
+        className={`flex min-w-0 items-center overflow-hidden border-l border-t border-b rounded-l-full pl-4 pr-2 transition-colors duration-500 ease-in-out ${borderColor}`}
       >
-        <p className="email-fit txt whitespace-nowrap leading-tight">
+        <p className="txt truncate">
           {email}
         </p>
       </div>
@@ -81,7 +76,6 @@ export default function EmailCopy({ email }) {
             ? t.emailCopy.failedMessage
             : ""}
       </span>
-    </div>
     </div>
   );
 }

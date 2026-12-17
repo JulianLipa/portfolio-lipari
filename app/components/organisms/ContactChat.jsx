@@ -21,12 +21,14 @@ import {
 } from "../../lib/contact";
 import { prepareAudio, prepareImage } from "../../lib/attachments";
 import { useVoiceNote } from "../../lib/useVoiceNote";
-import { ClipIcon, ImageIcon, LinkIcon, PlaneIcon, WaveIcon, CameraIcon, SendIcon } from "../atoms/ChatIcons";
+import { ClipIcon, ImageIcon, LinkIcon, PlaneIcon, WaveIcon, CameraIcon, SendIcon, MicIcon } from "../atoms/ChatIcons";
 import StoryAvatar from "../molecules/StoryAvatar";
 import SelfieCamera from "../molecules/SelfieCamera";
 import VoiceMessage from "../molecules/VoiceMessage";
 import { LiveDictation, LiveWave } from "../molecules/LiveDictation";
 import SocialButtons from "../molecules/SocialButtons";
+import ProjectTile from "../molecules/ProjectTile";
+import { getProyectos } from "../../data/proyectos";
 import { useLanguage } from "../../i18n/LanguageContext";
 
 // The contact page as a conversation: the "bot" (Julián) asks one thing at a
@@ -42,7 +44,7 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const reply =
-  "roll-host txt inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-4 py-2 focus-ring sm:transition-colors sm:duration-300";
+  "roll-host txt inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border px-4 py-2 focus-ring max-sm:min-h-12 max-sm:font-medium sm:transition-colors sm:duration-300";
 const replySecondary = `${reply} border-(--gris) bg-(--surface) sm:hover:border-(--negro)`;
 const replyPrimary = `${reply} border-(--negro) bg-(--negro) text-(--surface)`;
 const replyIcon = `${replySecondary} gap-2`;
@@ -76,7 +78,7 @@ function flyPlane(from) {
   setTimeout(() => el.remove(), 2000);
 }
 
-function Bubble({ from, text, time, deliveredLabel }) {
+function Bubble({ from, text, image, time, deliveredLabel, removeLabel, onRemove }) {
   const mine = from === "me";
   return (
     <li className={`animate-page-enter flex ${mine ? "justify-end" : "justify-start"}`}>
@@ -87,7 +89,19 @@ function Bubble({ from, text, time, deliveredLabel }) {
             : "rounded-bl-md bg-(--surface-muted)"
         }`}
       >
-        <p className="txt whitespace-pre-wrap break-words">{text}</p>
+        {image ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} alt="" className="-mx-2 max-h-60 min-w-40 rounded-xl object-cover" />
+            {onRemove && (
+              <button type="button" onClick={onRemove} className="txt cursor-pointer self-start rounded-sm text-xs underline focus-ring">
+                {removeLabel}
+              </button>
+            )}
+          </>
+        ) : (
+          <p className="txt whitespace-pre-wrap break-words">{text}</p>
+        )}
         <p
           className={`txt flex items-center justify-end gap-1 text-xs ${
             mine ? "opacity-70" : "text-(--suave)"
@@ -273,7 +287,7 @@ export default function ContactChat() {
     const item = { ...file, blob, id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`, url: URL.createObjectURL(blob) };
     filesRef.current = [...filesRef.current, item];
     setFiles(filesRef.current);
-    return true;
+    return item;
   };
 
   const removeFile = (id) => {
@@ -281,6 +295,7 @@ export default function ContactChat() {
     if (gone) URL.revokeObjectURL(gone.url);
     filesRef.current = filesRef.current.filter((f) => f.id !== id);
     setFiles(filesRef.current);
+    setMessages((m) => m.filter((x) => x.fileId !== id));
     setNotice("");
   };
 
@@ -289,15 +304,23 @@ export default function ContactChat() {
     const images = [...list].filter((f) => f.type.startsWith("image/"));
     if (images.length < list.length) setNotice(chat.onlyImages);
     setBusy((n) => n + 1);
+    let shown = 0;
     for (const image of images) {
       try {
         const file = await prepareImage(image);
-        if (!addFile(file, image)) break;
+        const item = addFile(file, image);
+        if (!item) break;
+        // The photo goes into the conversation as a message of its own.
+        started.current = true;
+        const mine = { ...message("me", ""), image: item.url, fileId: item.id };
+        setMessages((m) => [...m, mine]);
+        shown += 1;
       } catch {
         setNotice(chat.badImage);
       }
     }
     setBusy((n) => n - 1);
+    if (shown && chat.afterPhoto[step]) say(chat.afterPhoto[step]);
   };
 
   const addLink = (raw) => {
@@ -345,15 +368,46 @@ export default function ContactChat() {
     },
   });
   useEffect(() => {
-    if (!sendVoice.current || busy || voice.recording) return;
+    // While the bot is typing a submit is ignored: wait for it.
+    if (!sendVoice.current || busy || voice.recording || waiting) return;
     sendVoice.current = false;
     inputRef.current?.form?.requestSubmit();
-  }, [busy, voice.recording]);
+  }, [busy, voice.recording, waiting]);
   const startVoice = () => {
     setDictation(inputRef.current?.value ?? "");
-    voice.start();
+    return voice.start();
   };
   const hasAudio = files.some((f) => f.type.startsWith("audio/"));
+
+  // The microphone, as in WhatsApp: hold to record and let go to pause, hold
+  // again to carry on. A quick tap records hands-free.
+  const press = useRef(null);
+  const micDown = (e) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const h = { at: Date.now(), released: false, toggles: voice.recording && !voice.paused };
+    press.current = h;
+    if (!voice.recording)
+      startVoice().then(() => {
+        if (h.released) voice.pause();
+      });
+    else if (voice.paused) voice.resume();
+  };
+  const micUp = () => {
+    const h = press.current;
+    if (!h) return;
+    press.current = null;
+    const held = Date.now() - h.at > 400;
+    if (held) h.released = true;
+    if (held || h.toggles) voice.pause();
+  };
+  // Keyboard (no pointer): the same button starts, pauses and resumes.
+  const micKey = (e) => {
+    if (e.detail !== 0) return;
+    if (!voice.recording) startVoice();
+    else if (voice.paused) voice.resume();
+    else voice.pause();
+  };
 
   const say = (...texts) => setOutbox((o) => [...o, ...texts]);
   const sayMine = (text) => {
@@ -371,7 +425,10 @@ export default function ContactChat() {
     [
       chat.summary,
       ...STEPS.map((f) => `• ${chat.labels[f]}: ${d[f] || chat.audioOnly}`),
-      ...(filesRef.current.length ? [`• ${chat.labels.files}: ${filesRef.current.map((f) => f.name).join(", ")}`] : []),
+      // Voice notes go along without being listed.
+      ...(filesRef.current.some((f) => !f.type.startsWith("audio/"))
+        ? [`• ${chat.labels.files}: ${filesRef.current.filter((f) => !f.type.startsWith("audio/")).map((f) => f.name).join(", ")}`]
+        : []),
       ...(links.length ? [`• ${chat.labels.links}: ${links.join(", ")}`] : []),
     ].join("\n");
 
@@ -450,22 +507,6 @@ export default function ContactChat() {
     say(question(field, data));
   };
 
-  const restart = () => {
-    setMessages([]);
-    setData({});
-    setEditing(false);
-    filesRef.current.forEach((f) => URL.revokeObjectURL(f.url));
-    filesRef.current = [];
-    setFiles([]);
-    setLinks([]);
-    setNotice("");
-    setDraftLength(0);
-    emailDraft.current = "";
-    sent.current = false;
-    setStep("name");
-    setOutbox(chat.greeting);
-  };
-
   // Until React is listening, a submit would reload the page: keep Send off.
   const ready = useSyncExternalStore(
     () => () => {},
@@ -475,6 +516,8 @@ export default function ContactChat() {
 
   const submit = (e) => {
     e.preventDefault();
+    // A recording on pause: sending finishes it and sends it.
+    if (voice.paused) return voice.stop({ send: true });
     const value = inputRef.current?.value.trim() ?? "";
     if (waiting || voice.recording || busy) return;
     if (!value && !(step === "description" && hasAudio)) return;
@@ -492,6 +535,9 @@ export default function ContactChat() {
   };
 
   const written = WRITTEN.includes(step);
+  // Once sent, the chat stops being a fixed-height box and the page flows on.
+  const finished = step === "done" && !waiting;
+  const showMic = voice.recording || !(draftLength > 0 || (step === "description" && hasAudio));
   const actions = (
     <>
       <button type="button" onClick={voice.recording ? () => voice.stop() : startVoice} data-tip={voice.recording ? "stop" : step === "description" ? "record" : "dictate"} className={replyIcon}>
@@ -513,6 +559,12 @@ export default function ContactChat() {
     </>
   );
 
+  const bannerRef = useRef(null);
+  useEffect(() => {
+    if (finished)
+      bannerRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  }, [finished]);
+
   const fieldProps = {
     id: "chat-input",
     onKeyDown,
@@ -521,11 +573,12 @@ export default function ContactChat() {
   };
 
   return (
+    <>
     <section
       data-cursor="form"
       aria-label={chat.ariaLabel}
       // Fills the page: the whole screen on mobile, the card on desktop.
-      className="flex h-[calc(100dvh-9rem)] min-h-96 flex-col gap-4"
+      className={`flex flex-col gap-4 ${finished ? "" : "h-[calc(100dvh-9rem)] min-h-96 max-sm:h-[calc(100dvh-10.5rem)]"}`}
       onPaste={(e) => {
         if (WRITTEN.includes(step) && e.clipboardData.files.length) {
           e.preventDefault();
@@ -561,21 +614,27 @@ export default function ContactChat() {
         role="log"
         aria-label={chat.logLabel}
         tabIndex={0}
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain no-scrollbar focus-ring focus-ring-inset"
+        className={`flex flex-col no-scrollbar focus-ring focus-ring-inset ${finished ? "" : "min-h-0 flex-1 overflow-y-auto overscroll-contain"}`}
       >
         {/* mt-auto: a short conversation sits at the bottom, next to the box. */}
         <ul className="mt-auto flex list-none flex-col gap-2">
           <li className="txt self-center text-xs text-(--suave)">{chat.today}</li>
           {messages.map((m) => (
-            <Bubble key={m.id} {...m} deliveredLabel={chat.delivered} />
+            <Bubble
+              key={m.id}
+              {...m}
+              deliveredLabel={chat.delivered}
+              removeLabel={chat.removePhoto}
+              onRemove={m.fileId && step !== "sending" && step !== "done" ? () => removeFile(m.fileId) : undefined}
+            />
           ))}
           {!waiting && written && (
             <li className="animate-page-enter flex flex-wrap gap-2 max-sm:hidden" role="group" aria-label={chat.attachLabel}>
               {actions}
             </li>
           )}
-          {!waiting && step === "done" && (
-            <li className="animate-page-enter flex flex-col gap-3 rounded-2xl bg-(--azul) p-4 text-white">
+          {finished && (
+            <li ref={bannerRef} className="animate-page-enter flex flex-col gap-3 rounded-2xl bg-(--azul) p-4 text-white">
               <p className="titulo text-xl">{chat.bannerTitle}</p>
               <div className="banner-buttons">
                 <SocialButtons />
@@ -637,27 +696,13 @@ export default function ContactChat() {
             </a>
           </div>
         )}
-        {!waiting && step === "done" && (
-          <button type="button" onClick={restart} className={`${replySecondary} self-start`}>
-            <RollText text={chat.restart} />
-          </button>
-        )}
 
-        {(written || step === "confirm") && (files.length > 0 || links.length > 0) && (
+        {((step === "description" && hasAudio) || ((written || step === "confirm") && links.length > 0)) && (
           <ul className="flex list-none flex-wrap gap-2" aria-label={chat.attachLabel}>
-            {files.map((f) => (
-              f.type.startsWith("audio/") ? (
+            {step === "description" && files.filter((f) => f.type.startsWith("audio/")).map((f) => (
               <li key={f.id} className="w-full">
                 <VoiceMessage file={f} onRemove={() => removeFile(f.id)} />
               </li>
-              ) : (
-              <li key={f.id} className="txt flex items-center gap-2 rounded-2xl bg-(--surface-muted) p-1 pr-2 text-xs">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.url} alt="" className="h-10 w-10 rounded-xl object-cover" />
-                <span className="max-w-32 truncate">{f.name}</span>
-                <button type="button" onClick={() => removeFile(f.id)} aria-label={chat.remove(f.name)} className="cursor-pointer rounded-full px-1 text-base focus-ring">×</button>
-              </li>
-              )
             ))}
             {links.map((l) => (
               <li key={l} className="txt flex items-center gap-2 rounded-full bg-(--surface-muted) px-3 py-1 text-xs">
@@ -756,7 +801,7 @@ export default function ContactChat() {
         />
         {selfieOpen && <SelfieCamera onShot={(file) => addImages([file])} onClose={() => setSelfieOpen(false)} />}
         {written && !voice.recording && (
-          <div role="group" aria-label={chat.attachLabel} className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto p-1 *:shrink-0 sm:hidden">
+          <div role="group" aria-label={chat.attachLabel} className="no-scrollbar -mx-6 flex shrink-0 scroll-px-6 gap-2 overflow-x-auto px-6 py-1 *:shrink-0 sm:hidden">
             {actions}
           </div>
         )}
@@ -804,7 +849,10 @@ export default function ContactChat() {
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={step === "email" ? MAX_EMAIL : MAX_NAME}
-                onChange={step === "email" ? onEmailChange : undefined}
+                onChange={(e) => {
+                  setDraftLength(e.target.value.trim().length);
+                  if (step === "email") onEmailChange(e);
+                }}
                 onBlur={step === "email" ? (e) => saveLead(e.target.value) : undefined}
                 placeholder={chat.placeholder[step]}
                 className={`${fieldProps.className} ${voice.recording && !voice.paused && voice.canDictate ? "sr-only" : ""}`}
@@ -814,22 +862,52 @@ export default function ContactChat() {
               <button type="button" onClick={() => fileRef.current?.click()} aria-label={chat.addImages} data-tip="images" className={`${barButton} max-sm:hidden`}>
                 <ClipIcon />
               </button>
-              <button type="button" onClick={startVoice} aria-label={chat.dictate} data-tip={step === "description" ? "record" : "dictate"} className={`${barButton} max-sm:hidden`}>
-                <WaveIcon />
-              </button>
             </div>
-            <button
-              type="submit"
-              disabled={!ready}
-              aria-label={chat.sendMessage}
-              data-tip="sendText"
-              className={`h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--negro) bg-(--negro) text-lg text-(--surface) focus-ring ${voice.recording ? "hidden" : "flex"}`}
-            >
-              <SendIcon />
-            </button>
+            {showMic && (
+              <button
+                key="mic"
+                type="button"
+                disabled={!ready}
+                onPointerDown={micDown}
+                onPointerUp={micUp}
+                onPointerCancel={micUp}
+                onClick={micKey}
+                onContextMenu={(e) => e.preventDefault()}
+                aria-label={chat.holdToRecord}
+                data-tip="hold"
+                className={`flex h-10 w-10 shrink-0 cursor-pointer touch-none select-none items-center justify-center rounded-full border text-white transition-transform [-webkit-touch-callout:none] focus-ring active:scale-125 ${voice.recording && !voice.paused ? "border-(--error) bg-(--error)" : "border-(--negro) bg-(--negro)"}`}
+              >
+                <MicIcon />
+              </button>
+            )}
+            {(!showMic || voice.paused) && (
+              <button
+                key="send"
+                type="submit"
+                disabled={!ready}
+                aria-label={chat.sendMessage}
+                data-tip="sendText"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--negro) bg-(--negro) text-(--surface) focus-ring"
+              >
+                <SendIcon />
+              </button>
+            )}
           </form>
         )}
       </div>
     </section>
+    {finished && (
+      <section aria-labelledby="mientras" className="animate-page-enter mt-10 flex flex-col gap-6">
+        <h2 id="mientras" className="titulo text-2xl">{chat.projectsWhile}</h2>
+        <ul className="flex list-none flex-col gap-6">
+          {getProyectos(lang).map((p) => (
+            <li key={p.slug}>
+              <ProjectTile {...p} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    </>
   );
 }

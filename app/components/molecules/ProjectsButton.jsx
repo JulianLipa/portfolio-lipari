@@ -11,7 +11,7 @@ export default function ProjectsButton({ label }) {
     const root = document.scrollingElement;
     animateScroll(
       window,
-      Math.min(root.scrollTop + target.getBoundingClientRect().top - 32, root.scrollHeight - root.clientHeight),
+      Math.min(root.scrollTop + target.getBoundingClientRect().top - 80, root.scrollHeight - root.clientHeight),
       { axis: "y" },
     );
   };

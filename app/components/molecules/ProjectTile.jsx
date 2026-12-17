@@ -16,7 +16,7 @@ export default function ProjectTile({ slug, title, tags, image, imageAlt }) {
       href={localize(`/proyectos/${slug}`)}
       className="tile relative block rounded-2xl focus-ring"
     >
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-(--surface-muted)">
+      <div className="tile-media relative aspect-video w-full overflow-hidden rounded-2xl bg-(--surface-muted)">
         <Image
           src={image}
           alt={imageAlt ?? t.projects.imageAlt(title)}

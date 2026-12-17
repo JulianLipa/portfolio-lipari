@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { useLanguage } from "../../i18n/LanguageContext";
+import SocialLinks from "./SocialLinks";
 import { splitLocale } from "../../i18n/config";
 
 // Phones only: a hamburger that opens the list of pages. A native popover, so
@@ -29,7 +30,7 @@ export default function MobileMenu({ cvHref }) {
         popoverTarget="menu-mobile"
         aria-label={open ? t.home.closeMenu : t.home.openMenu}
         aria-expanded={open}
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-(--gris) bg-(--surface) focus-ring"
+        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-(--gris) bg-(--surface) focus-ring"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round">
           <path d={open ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
@@ -54,6 +55,9 @@ export default function MobileMenu({ cvHref }) {
             )}
           </ul>
         </nav>
+        <div className="mt-2 border-t border-(--gris) px-2 pb-1 pt-3">
+          <SocialLinks listed />
+        </div>
       </div>
     </div>
   );

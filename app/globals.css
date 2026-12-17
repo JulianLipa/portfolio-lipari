@@ -219,10 +219,16 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: var(--space-2);
   border: 1px solid var(--gris);
-  border-radius: 1rem;
+  border-top: 0;
+  border-radius: 0 0 1rem 1rem;
   padding: var(--space-4);
+}
+
+/* Image and text box read as one card: no corners or gap where they meet. */
+.tile-media {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .tile-chip {
@@ -233,6 +239,10 @@ body {
 }
 
 @media (hover: hover) and (min-width: 40rem) {
+  .tile-media {
+    border-radius: 1rem;
+  }
+
   .tile-info {
     margin: 0;
     border: 0;
@@ -580,14 +590,6 @@ a:has(> [data-link-pending]:not([data-overlay])) {
 /* The email address (molecules/EmailCopy): on mobile it scales to fill the bar
    (100cqw = the bar's container; 5rem = padding + copy button; 10.8 = the
    address' width in em), on desktop it is 1rem: the buttons' type size. */
-.email-fit {
-  font-size: clamp(0.5rem, calc((100cqw - 5rem) / 10.8), 1.5rem);
-}
-@media (min-width: 40rem) {
-  .email-fit {
-    font-size: 1rem;
-  }
-}
 
 /* "Julián is typing…" dots in the contact chat. */
 .typing-dot {
@@ -927,4 +929,19 @@ dialog::backdrop {
 /* No footer while a page is still a skeleton. */
 body:has([data-loading]) footer {
   display: none;
+}
+
+/* Anchors stop below the sticky header. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Phones: taller buttons with a heavier label. */
+@media (max-width: 39.99rem) {
+  .btn-pill,
+  .btn-brand,
+  .btn-send {
+    height: 3rem;
+    font-weight: 500;
+  }
 }
