@@ -14,7 +14,8 @@ const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u;
 // Drops control characters (keeps \n and \t in multi-line text), zero-width and
 // bidi override characters, normalises unicode and trims.
 const clean = (value, { multiline = false } = {}) => {
-  let s = String(value ?? "").normalize("NFKC");
+  // Anything but text (an object in a crafted request) counts as empty.
+  let s = (typeof value === "string" ? value : "").normalize("NFKC");
   s = s.replace(
     multiline
       ? /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁠-⁤﻿]/g
@@ -33,8 +34,19 @@ export const MAX_ATTACHMENT_CHARS = 4_000_000;
 export const FILE_TYPES =
   /^(image\/(jpeg|png|webp|gif)|audio\/(webm|mp4|ogg|mpeg|wav))(;.*)?$/;
 
-export const isEmail = (value) =>
-  EMAIL_RE.test(clean(value).slice(0, MAX_EMAIL));
+// Fixes what keyboards, autocorrect and dictation add to an address, so nobody
+// has to type it again: accents ("julián" → "julian", "ñ" → "n"), capitals,
+// spaces and a trailing full stop or comma.
+export const normalizeEmail = (value) =>
+  clean(value)
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/\s+/g, "")
+    .replace(/[.,;]+$/, "")
+    .toLowerCase()
+    .slice(0, MAX_EMAIL);
+
+export const isEmail = (value) => EMAIL_RE.test(normalizeEmail(value));
 
 // http(s) addresses only; "www.x.com" and "x.com/page" get https.
 export function normalizeLink(value) {
@@ -53,7 +65,7 @@ export function normalizeLink(value) {
 // `hasAudio`: a voice message stands in for the written description.
 export function validateContact(input = {}, { hasAudio = false } = {}) {
   const name = clean(input.name).slice(0, MAX_NAME);
-  const email = clean(input.email).slice(0, MAX_EMAIL).toLowerCase();
+  const email = normalizeEmail(input.email);
   const description = clean(input.description, { multiline: true });
   const budget = String(input.budget ?? "");
 
