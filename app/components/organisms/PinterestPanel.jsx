@@ -45,9 +45,11 @@ export default function PinterestPanel({ pins = [] }) {
                   <img
                     src={pin.src}
                     alt={p.pinAlt(alt(pin.title))}
-                    loading="lazy"
+                    // The first pins download along with the page, without competing with it.
+                    loading={i < 9 ? "eager" : "lazy"}
+                    fetchPriority="low"
                     decoding="async"
-                    className="img-skel block h-auto min-h-32 w-full"
+                    className="img-skel pin-img block h-auto w-full"
                     {...skel}
                   />
                 </button>

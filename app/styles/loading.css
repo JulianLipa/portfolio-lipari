@@ -21,6 +21,11 @@
   border-radius: 0.75rem;
 }
 
+/* Pins have no known size: hold a tall card until each one arrives. */
+.pin-img.img-skel {
+  aspect-ratio: 2 / 3;
+}
+
 @keyframes skeleton-sweep {
   to {
     background-position: 160% 0;
