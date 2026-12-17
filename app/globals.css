@@ -219,10 +219,16 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: var(--space-2);
   border: 1px solid var(--gris);
-  border-radius: 1rem;
+  border-top: 0;
+  border-radius: 0 0 1rem 1rem;
   padding: var(--space-4);
+}
+
+/* Image and text box read as one card: no corners or gap where they meet. */
+.tile-media {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .tile-chip {
@@ -233,6 +239,10 @@ body {
 }
 
 @media (hover: hover) and (min-width: 40rem) {
+  .tile-media {
+    border-radius: 1rem;
+  }
+
   .tile-info {
     margin: 0;
     border: 0;
@@ -919,4 +929,19 @@ dialog::backdrop {
 /* No footer while a page is still a skeleton. */
 body:has([data-loading]) footer {
   display: none;
+}
+
+/* Anchors stop below the sticky header. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Phones: taller buttons with a heavier label. */
+@media (max-width: 39.99rem) {
+  .btn-pill,
+  .btn-brand,
+  .btn-send {
+    height: 3rem;
+    font-weight: 500;
+  }
 }
