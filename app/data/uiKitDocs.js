@@ -75,7 +75,7 @@ export const COMPONENT_INDEX = [
   ["DocumentCard / UiKitCard", "Molécula", "Documento o tarjeta ampliable.", "alt por documento."],
   ["GalleryCarousel / ZoomableImage", "Molécula", "Galería con modal y zoom.", "dialog nativo, Esc y flechas."],
   ["RotatingWords", "Molécula", "Palabras rotativas.", "Versión estática para lectores."],
-  ["StackRow", "Molécula", "Herramientas agrupadas por tipo (home).", "Listas con título; nombre visible al enfocar."],
+  ["StackRow", "Molécula", "Herramientas que rotan por tipo (home).", "Lista completa para lectores; se pausa al enfocar."],
   ["TechStack", "Molécula", "Íconos de herramientas.", "alt con el nombre de la herramienta."],
   ["AboutView / ConceptMap", "Organismo", "Sobre mí y mapa de términos.", "Teclado y aria-pressed."],
   ["PinterestPanel / SpotifyPanel", "Organismo", "Referencias y música.", "alt por pin; iframes con title."],

@@ -13,7 +13,6 @@ const en = {
     availability: "Taking on new projects / Remote or hybrid in Buenos Aires",
     mates: "Mates today:",
     toolsAriaLabel: "Tools I work with",
-    toolGroups: { design: "Design", code: "Development", workflow: "Workflow" },
   },
   tips: {
     home: "Back to the home page",
@@ -484,6 +483,8 @@ const en = {
     visual: "Visual Studio Code",
     claude: "Claude",
     adobe: "Adobe Creative Cloud",
+    pinterest: "Pinterest",
+    mobbin: "Mobbin",
     github: "GitHub",
     vercel: "Vercel",
     nextjs: "Next.js",
