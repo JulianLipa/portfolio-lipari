@@ -19,7 +19,7 @@ export default function SiteHeader({ cvHrefs }) {
   ];
 
   return (
-    <header className="flex items-center justify-between gap-2">
+    <header className="sticky top-0 z-40 -mx-6 -my-3 flex items-center justify-between gap-2 bg-(--surface) px-6 py-3">
       <nav aria-label={t.home.carouselAriaLabel}>
         <ul className="txt flex list-none items-center gap-2 text-sm sm:gap-5 sm:text-base">
           <li>

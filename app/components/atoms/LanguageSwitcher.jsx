@@ -19,7 +19,7 @@ export default function LanguageSwitcher() {
       data-tip="language"
         onClick={toggleLang}
         aria-label={t.intro.switchToLabel}
-        className="roll-host txt flex items-center gap-1 rounded-full border border-(--gris) h-10 px-3 text-xs font-semibold sm:px-4 tracking-wide text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
+        className="roll-host txt flex items-center gap-1 rounded-full border border-(--gris) h-10 max-sm:h-12 px-3 text-xs font-semibold sm:px-4 tracking-wide text-(--negro) transition-all duration-300 ease-out sm:hover:border-(--negro) focus-ring"
       >
         <span className={`${langClass} ${lang === "es" ? active : inactive}`}>
           <RollText text="ES" />

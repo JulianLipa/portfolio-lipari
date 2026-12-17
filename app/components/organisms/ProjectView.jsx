@@ -63,7 +63,7 @@ export default function ProjectView({ slug }) {
     e.preventDefault();
     const root = document.scrollingElement;
     const top = Math.min(
-      root.scrollTop + target.getBoundingClientRect().top - 32,
+      root.scrollTop + target.getBoundingClientRect().top - 80,
       root.scrollHeight - root.clientHeight,
     );
     animateScroll(window, top, { axis: "y", duration: 900 }).then(() => {

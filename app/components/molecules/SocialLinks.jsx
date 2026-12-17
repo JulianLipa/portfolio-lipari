@@ -1,6 +1,7 @@
 "use client";
 
 import Tooltip from "../atoms/Tooltip";
+import { SOCIAL_LINKS } from "../../lib/socials";
 
 // Profile URLs: replace the handles with the real ones.
 const SOCIALS = [
@@ -47,10 +48,12 @@ const SOCIALS = [
   },
 ];
 
-export default function SocialLinks() {
+// `listed`: only the profiles the rest of the site shows (lib/socials).
+export default function SocialLinks({ listed = false }) {
+  const shown = listed ? SOCIALS.filter((s) => SOCIAL_LINKS.some((l) => l.name === s.name && l.href)) : SOCIALS;
   return (
     <ul className="flex flex-wrap gap-2 list-none">
-      {SOCIALS.map(({ name, href, icon, filled }) => (
+      {shown.map(({ name, href, icon, filled }) => (
         <li key={name}>
           <Tooltip label={name}>
             <a
