@@ -1,0 +1,86 @@
+:root {
+  --gris: #cfcfcf; /* decorative borders only */
+  --suave: #6b6b6b; /* secondary text: 5.3:1 on white */
+  --campo: #767676; /* input borders: 4.5:1, WCAG non-text 3:1 */
+  --negro: #212121;
+  --azul: #0000ff;
+  --error: #d92d20;
+  --indicator: 6px;
+  /* Spacing scale (see STYLES.md → Espaciado). Same steps as Tailwind's
+     gap-1/2/3/4/6/8; use these or those, nothing in between. */
+  --space-1: 0.25rem; /* 4  */
+  --space-2: 0.5rem; /* 8  */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --success: #15803d; /* 5:1 on white */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f3f3f3;
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --sk-base: #e6e6e9;
+  --sk-line: #c6c6cb;
+  --tooltip-bg: #212121;
+  --tooltip-fg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --gris: #4b4b4f;
+  --suave: #a0a0a5; /* 6.9:1 on --surface */
+  --campo: #8e8e93;
+  --negro: #f2f2f2;
+  --azul: #0000ff;
+  --error: #f97066;
+  --success: #4ade80;
+  --bg: #121212;
+  --surface: #1c1c1e;
+  --surface-muted: #232326;
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --sk-base: #2d2d31;
+  --sk-line: #1c1c1f;
+  --tooltip-bg: #f2f2f2;
+  --tooltip-fg: #121212;
+}
+
+/* The page is never wider than the screen: nothing can pan it sideways (the
+   page carousels scroll inside their own box; `clip` does not create a scroll
+   container, so the sticky intro panel keeps working). */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--negro);
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+}
+
+.titulo {
+  text-wrap: balance; /* even line lengths: fewer one-word lines on phones */
+  font-family: var(--font-stack-sans), "Stack Sans Headline", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* Emoji first: 42dot Sans can draw flag emoji as plain letters ("AR"), so emoji
+   code points are routed to the system color-emoji font (Apple Color Emoji on
+   Apple devices) before it. unicode-range keeps normal text on 42dot Sans. */
+@font-face {
+  font-family: "Emoji First";
+  src:
+    local("Apple Color Emoji"), local("Segoe UI Emoji"),
+    local("Noto Color Emoji");
+  unicode-range:
+    U+1F1E6-1F1FF, U+1F300-1FAFF, U+2600-27BF, U+2B50, U+2B55, U+2B1B-2B1C,
+    U+FE0F, U+200D, U+20E3;
+}
+
+.txt {
+  font-family: "Emoji First", var(--font-42dot-sans), sans-serif;
+}

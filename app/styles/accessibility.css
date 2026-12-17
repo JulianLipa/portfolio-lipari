@@ -1,0 +1,42 @@
+/* Keyboard focus ring shared by interactive controls. */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--azul);
+}
+
+/* Forced Colors (Windows high contrast) ignores box-shadow: draw a real outline. */
+@media (forced-colors: active) {
+  .focus-ring:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+/* A modal <dialog> must not scroll the page behind it (see STYLES.md). */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Same ring drawn inside the element, for controls whose parent clips
+   (overflow-hidden/auto): the outer ring of .focus-ring would be cut off. */
+.focus-ring-inset:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--azul);
+  outline-offset: -2px;
+}
+
+/* Scrollbars — see STYLES.md. `.no-scrollbar`: scrollable, bar hidden. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

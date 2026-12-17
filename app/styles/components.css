@@ -1,0 +1,167 @@
+/* Surfaces: the site is one flat column, so these no longer draw a box. The
+   classes stay as layout hooks. */
+.panel,
+.slide-panel,
+.panel-sm {
+  width: 100%;
+}
+
+/* Gallery: the row runs edge to edge of the screen while its first image stays
+   aligned with the column (42rem wide, 1.5rem of side padding). */
+.gallery-track {
+  --bleed: 0.25rem;
+  margin-inline: calc(-1 * var(--bleed));
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+}
+
+@media (min-width: 40rem) {
+  .gallery-track {
+    --bleed: max(1.5rem, calc(50vw - 19.5rem));
+  }
+}
+
+/* Contact chat: green send button with a halo that grows out of it. */
+.btn-send {
+  position: relative;
+  display: inline-flex;
+  height: 3rem;
+  cursor: pointer;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: 9999px;
+  background: #15803d;
+  color: #fff;
+  padding-inline: var(--space-6);
+}
+
+.btn-send::before,
+.btn-send::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #16a34a;
+  pointer-events: none;
+  animation: halo 2s ease-out infinite;
+}
+
+.btn-send::after {
+  animation-delay: 1s;
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25, 1.7);
+  }
+}
+
+.flying-plane {
+  position: fixed;
+  z-index: 300;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-send::before,
+  .btn-send::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The one pill button: the border darkens on hover, the label rolls. */
+.btn-pill {
+  display: inline-flex;
+  height: 2.5rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--gris);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--negro);
+  padding-inline: var(--space-4);
+  transition: border-color 0.3s;
+}
+
+@media (hover: hover) {
+  .btn-pill:hover {
+    border-color: var(--negro);
+  }
+}
+
+.story-ring {
+  background: linear-gradient(45deg, #ff6e00, #ff0000, #ff00d9, #0000ff);
+}
+
+/* The social buttons on the blue banner of the contact chat. */
+.banner-buttons .btn-pill {
+  border-color: transparent;
+  background: #fff;
+  color: #212121;
+}
+
+::selection {
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Project tile: title and chips under the image on touch screens; on a
+   pointer, a flat white box over the image, shown on hover and focus. */
+.tile-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 1px solid var(--gris);
+  border-top: 0;
+  border-radius: 0 0 1rem 1rem;
+  padding: var(--space-4);
+}
+
+/* Image and text box read as one card: no corners or gap where they meet. */
+.tile-media {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.tile-chip {
+  border: 1px solid var(--azul);
+  color: var(--azul);
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+}
+
+@media (hover: hover) and (min-width: 40rem) {
+  .tile-media {
+    border-radius: 1rem;
+  }
+
+  .tile-info {
+    margin: 0;
+    border: 0;
+    position: absolute;
+    inset: auto var(--space-4) var(--space-4);
+    padding: var(--space-4);
+    border-radius: 1rem;
+    background: #fff;
+    color: #212121;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
+  }
+
+  .tile:hover .tile-info,
+  .tile:focus-visible .tile-info {
+    opacity: 1;
+    transform: none;
+  }
+}
