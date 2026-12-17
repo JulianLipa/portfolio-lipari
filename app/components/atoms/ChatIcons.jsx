@@ -33,3 +33,10 @@ export const SendIcon = ({ className = "h-4 w-4" }) => (
     <path d="M3 3.5 22 12 3 20.5v-6.6L15 12 3 10.1Z" />
   </svg>
 );
+
+export const MicIcon = ({ className = "h-4 w-4" }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={`pointer-events-none ${className} fill-none stroke-current`} strokeWidth="2" strokeLinecap="round">
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </svg>
+);

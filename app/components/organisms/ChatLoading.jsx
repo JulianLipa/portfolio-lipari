@@ -2,7 +2,7 @@
 // at the same height as the chat.
 export default function ChatLoading() {
   return (
-    <div className="flex h-[calc(100dvh-9rem)] min-h-96 flex-col gap-4" aria-busy="true" data-loading="">
+    <div className="flex h-[calc(100dvh-9rem)] max-sm:h-[calc(100dvh-10.5rem)] min-h-96 flex-col gap-4" aria-busy="true" data-loading="">
       <div className="flex items-center gap-3">
         <div className="skeleton h-12 w-12 shrink-0 rounded-full" />
         <div className="skeleton h-8 w-1/2" />
